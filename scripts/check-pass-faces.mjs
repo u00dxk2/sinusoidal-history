@@ -21,6 +21,20 @@
 // that failed to load or landed on another path; a page with no text probed) · 2 CANNOT JUDGE (a
 // page has no `[data-dp]` root, which means the flag is off on that origin).
 //
+// WHAT IT CLAIMS, and no more (narrowed after Codex r3 on 249928c; three rounds hardened it and
+// each found a new hostile construction, so per the lane's "stop patching on the second
+// appearance" rule the claim shrank instead): on THIS site's own markup and CSS, every text run is
+// drawn by a font file Chromium names "IBM Plex ...", with the file's SemiBold-ness matching a
+// 600/400 weight, upright. It is a regression check on our own pages, not a proof against a page
+// written to fool it. In particular it cannot tell:
+//   - CSS that styles the probe span differently from the text it wraps (`p > span { ... }`, or a
+//     `:first-child` that the inserted span now matches): the span is what gets measured;
+//   - which glyph fell back, when a run holds a known-absent character AND another face covers it
+//     (the allowance is a count per run);
+//   - the shipped file from any other face whose platform name starts "IBM Plex" (a local()
+//     install, a Light file declared 400, an Italic declared normal): the files themselves are
+//     owned by scripts/build_plex_subsets.py --check, and the site ships only three.
+// The JSON report omits legs that fail before the CDP read (load, status, empty population).
 // Blind to: states it does not open (hover, Methods' closed #cross-grid), text outside the
 // `[data-dp]` root (the site header and footer) and the root's own direct text, SVG text (skipped:
 // the cycle-page figures are judged by their own runners), generated text (::before, ::marker),

@@ -14,7 +14,13 @@
 //
 // Whose server answered is decided by content, before and after the legs: every /_next/static
 // asset the served page references must exist in this checkout's fresh .next (servedFromThisBuild).
+// That is a guard against the ordinary collision (another lane's or an orphaned server on the
+// port), not a proof of ownership: Codex r3 on 249928c built a server that serves this build's
+// asset references with different HTML while our child is paused before listen. Ownership is not
+// proved here, by decision (the lane's stop-patching rule after three rounds); the live reads after
+// the deploy are the evidence of record, and they have no port to share.
 // Blind to: a server of an IDENTICAL tree (it would serve the same output, so the evidence holds);
+// a server that serves this build's asset references with other HTML;
 // a server that swaps in between two legs and back; whether production is still the base tree when the snapshots are taken (read
 // check-deployed-sha-drift first); the error screen (nothing throws on demand); and production
 // folds after the deploy (run check-entry-folds live). Run it through heavy-run.mjs, one at a time.
