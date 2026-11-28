@@ -22,7 +22,7 @@ export default function GlobalError({
   // It names no cause: none can be known from this boundary.
   if (designVariant()) {
     return (
-      <div data-dp="" className="max-w-2xl mx-auto px-6 py-20">
+      <div data-dp="prose" className="max-w-2xl mx-auto px-6 py-20">
         <h1 className="text-[30px] sm:text-[40px] leading-[1.05] text-ink">
           {DP_ERROR_HEADING}
         </h1>

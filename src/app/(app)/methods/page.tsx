@@ -64,7 +64,7 @@ export default function Methods() {
     // docs/claims/probe-methods-fold.mjs: 18px spare at 320x568, 10px at 360x560. sm and up are
     // unchanged.
     <article
-      data-dp={designVariant() ? "" : undefined}
+      data-dp={designVariant() ? "prose" : undefined}
       className="max-w-3xl mx-auto px-5 max-[360px]:px-4 sm:px-8 pt-5 max-[360px]:pt-3 pb-12 sm:py-16 [&_p]:max-w-[68ch]"
     >
       <header className="mb-3 max-[360px]:mb-2 sm:mb-8">

@@ -301,6 +301,48 @@ body {
   font-feature-settings: normal;
 }
 
+/* The prose pages (I-093, 2026-11-28): /methods, /about, /colophon, the 404 and the error
+   screen carry `data-dp="prose"`. The rules above list elements, and a list missed these pages'
+   body text twice (batch 2 on 11-17, the I-092 correction on 11-27), so here the ROOT takes the
+   text face and everything inherits it. Only what names its own family or slant is mapped:
+   `.font-display` to the display face (an h1 keeps `[data-dp] h1` above, so its tracking and
+   the folds are untouched), the old serif utilities (`.font-display-italic`, Tailwind's
+   `.font-serif`) to the text face upright, and Tailwind's `.italic` upright, since no italic is
+   loaded. `.font-mono` already maps through `[data-dp] .font-mono`. Emphasis follows the
+   below-the-box rules: 500 goes to 600, and an em is marked by weight. Faces only: no word
+   changes, so the markdown mirrors stay.
+   NOT /cycles: measured on the flag-on build 2026-11-28, Plex Serif set its first entry's
+   description 18px below the 360x560 fold (41px spare before) and cut 320x568 from 30px to 11px
+   spare, so it keeps `data-dp=""` and stays on I-093 until its first screen is re-fitted.
+   Check: node scripts/check-pass-faces.mjs <origin> (0 off-face elements on these pages). */
+[data-dp="prose"] {
+  font-family: var(--dp-text);
+}
+[data-dp="prose"] .font-display:not(h1) {
+  font-family: var(--dp-display);
+  font-weight: 600;
+  font-variation-settings: normal;
+  font-feature-settings: "kern" on;
+  letter-spacing: -0.005em;
+}
+[data-dp="prose"] :is(.font-display-italic, .font-serif) {
+  font-family: var(--dp-text);
+  font-style: normal;
+  font-variation-settings: normal;
+  font-feature-settings: "kern" on;
+  letter-spacing: normal;
+}
+[data-dp="prose"] :is(strong, b, .font-medium) {
+  font-weight: 600;
+}
+[data-dp="prose"] :is(em, i) {
+  font-style: normal;
+  font-weight: 600;
+}
+[data-dp="prose"] .italic {
+  font-style: normal;
+}
+
 /* The home chart (I-087, 2026-11-26; docs/SCREENS.md "Home, the chart"). `[data-dp-chart]` wraps
    `Viz` on the home page, and only when the flag is set (src/app/(app)/page.tsx), so /embed,
    /poster and the flag-off build are untouched. Faces only: no word changes, so the chart's

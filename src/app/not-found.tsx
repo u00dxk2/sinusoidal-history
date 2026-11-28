@@ -11,7 +11,7 @@ export default function NotFound() {
   // happened, then the next step.
   if (designVariant()) {
     return (
-      <div data-dp="" className="max-w-2xl mx-auto px-6 py-20">
+      <div data-dp="prose" className="max-w-2xl mx-auto px-6 py-20">
         <h1 className="text-[30px] sm:text-[40px] leading-[1.05] text-ink">
           {DP_NOT_FOUND_HEADING}
         </h1>

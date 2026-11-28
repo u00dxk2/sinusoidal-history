@@ -18,7 +18,7 @@ export default function Colophon() {
     // data-dp: the design pass's faces (globals.css `[data-dp]`), only when its build-time flag
     // is set (src/lib/designPass.ts). Faces only: the words and public/colophon.md are unchanged.
     <article
-      data-dp={designVariant() ? "" : undefined}
+      data-dp={designVariant() ? "prose" : undefined}
       className="max-w-2xl mx-auto px-5 sm:px-8 py-12 sm:py-16"
     >
       <header className="mb-8">
