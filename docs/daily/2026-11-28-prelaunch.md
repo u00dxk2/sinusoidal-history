@@ -77,4 +77,26 @@
 
 ## State Appendix
 
-- Prior-day retro (c16a0a2b): one finding is "still on discipline" and bears on today: every Codex finding over the two 11-27 rounds was about this lane's own new instruments. So `check-pass-faces.mjs` is written red-armed before it is trusted, and goes to Codex with the diff. The CARRIED finding (give the batch runner a "the change is files X" mode) is not needed today: this change is `globals.css` plus four page files, so a base tree that restores named files is the one case it still lacks. P3 either adds it or runs before and after as two built trees in one admission.
+- Prior-day retro (c16a0a2b): one finding is "still on discipline" and bears on today: every Codex finding over the two 11-27 rounds was about this lane's own new instruments. So `check-pass-faces.mjs` is written red-armed before it is trusted, and goes to Codex with the diff. The CARRIED finding (give the batch runner a "the change is files X" mode) is not needed today: this change is `globals.css` plus four page files, so a base tree that restores named files is the one case it still lacks. P3 either adds it or runs before and after as two built trees in one admission. (P3 did neither: production was the before tree, in sync with the base, and `run-prose-faces.mjs` snapped it first.)
+- That finding recurred today, and harder: all of Codex's MEDIUM findings over three rounds were about the two new instruments again, not the product change. Round 2 found the same two defect classes as round 1, so the instruments were reshaped. Round 3 found new hostile constructions, and the claims were narrowed rather than the code grown again (portable rule 2).
+
+### Close
+
+ACTION: COMPLETED · item I-093 · P3 048ddfd7. The manager review (364d57a2) read it COMPLETED for /methods, /about, /colophon and the 404, with /cycles DEFERRED under the packet's own fold rule.
+
+- **Two acceptance legs were met differently from how they were written:**
+  - Leg 2 named `check-glyph-source --paths "/,/cycles,/methods"`. It ran on `/` and `/methods` only, because /cycles left the batch. /cycles' arrows still draw in Arial.
+  - Leg 5 said one heavy-gate admission at about 1.5 GB. That run was memory-killed at 2.1 GB mid-build and re-queued at 3 GB, where the build peaked at 1.9 GB. heavy-run now reserves at least 2.5 GB for this label on its own ("never lowered"), which covers the review's 3 GB suggestion with no code change.
+- **Changed since the P3 post:** nothing on the product. The report's one mistyped CI sha was corrected (35ef80f).
+- **Ledger delta** (`continuity/items.json`, via continuity-edit): I-093 stays open, nextEvaluation 2026-12-04 unchanged.
+  - The note records the four pages done (live a2cf3a12) and three carries: /cycles' first-screen re-fit (layout work, picked up in the next design-pass session, read due 2026-12-04), the error screen's unwalked faces, and the Δ/φ fallback.
+  - readCommand now reads /cycles: `check-pass-faces.mjs https://sinusoidalhistory.com --paths /cycles --expect-root prose`. It FAILs today, and passes only together with check-entry-folds at 320x568 and 360x560.
+- **Hygiene draft:** 0 lines (all inputs none). Checks: wait-justification PASS (35 of 101), engineering-zero PASS (0 findings, 0 unreadable). READ-MUTATED: none.
+- **Due gates:** `check-due-gates-dispositioned` reads CLEAR, snapshot CURRENT (taken 2026-11-28), 0 due at Phase 0.
+- **Pending reads:**
+  - 2026-12-02: I-086, I-087, I-071.
+  - 2026-12-04: I-093 (/cycles).
+  - 2026-12-16: I-091.
+  - About 2027-01-20: the 60-day baseline. The Search Console query read for keep-or-reuse demand repeats with it.
+- **Codex:** 3 calls (r1 on 5d98d14, r2 on 26aae50, r3 on 249928c), all gpt-6.2-sol at effort high, read-only, banner checked. Tokens 109,092 / 73,152 / 70,741. Dispositions: `docs/claims/2026-11-28-codex-i093.md`.
+- **Receipt:** unchanged from P3 048ddfd7.
