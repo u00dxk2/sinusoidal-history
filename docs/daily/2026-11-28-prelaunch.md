@@ -100,3 +100,12 @@ ACTION: COMPLETED · item I-093 · P3 048ddfd7. The manager review (364d57a2) re
   - About 2027-01-20: the 60-day baseline. The Search Console query read for keep-or-reuse demand repeats with it.
 - **Codex:** 3 calls (r1 on 5d98d14, r2 on 26aae50, r3 on 249928c), all gpt-6.2-sol at effort high, read-only, banner checked. Tokens 109,092 / 73,152 / 70,741. Dispositions: `docs/claims/2026-11-28-codex-i093.md`.
 - **Receipt:** unchanged from P3 048ddfd7.
+- **Day's record (close-session, 13:31 MT):**
+  - **Shipped live:** a2cf3a12 (the change is 5d98d14). A reader on /methods, /about, /colophon or the 404 sees every line in IBM Plex, and /methods' arrows draw in Plex, not Arial. Proved live by `check-pass-faces.mjs` (0 rejected text runs, 4 paths x 2 viewports), `check-glyph-source --paths "/,/methods"` (14 of 14 Plex), folds 13 of 13 at 320/360/390, and drift in-sync. Held commits: none.
+  - **Codex r1 on 5d98d14** (109,092 tokens): "meets the scoped CSS and copy contract, but the runner's build identity and the post-deploy fold gate remain unverified."
+  - **Codex r2 on 26aae50** (73,152 tokens): "changes requested. Both MEDIUM findings remain open."
+  - **Codex r3 on 249928c** (70,741 tokens): "changes requested. Both MEDIUM findings remain open." All three ran gpt-6.2-sol at reasoning effort high. r2 and r3 were about the instruments only; dispositions in `docs/claims/2026-11-28-codex-i093.md`.
+  - **David cards answered today for this lane:** none.
+  - **Engineering zero:** 0 findings, 0 unreadable (`check-engineering-zero --project sinusoidal-cycles`, after the last push).
+  - **Orchestrator notes:** P1 review f564aab9: the 404 and error screens took the prose value, and the HYPOTHESIS was checked and held. P3 review 364d57a2: the two legs are recorded as met differently, and I-093 is kept open with a dated trigger. P5 ack 82ae1fcf asked for a citation for the heavy-run claim: `skylark-site/scripts/lib/heavy-gate-reservation.mjs:133` and `heavy-run.mjs:65`.
+  - **Permission classifier:** refused nothing today.
