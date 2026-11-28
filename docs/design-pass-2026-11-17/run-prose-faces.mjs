@@ -12,13 +12,14 @@
 //    390x664, and scripts/check-rendered-text.mjs diff of each page against its production snapshot.
 // 4. Stops the server's whole process tree.
 //
-// Blind to: a process that binds the port during the build AND keeps our own server alive (it
-// refuses one that answers before the build, and fails when our child has exited, before or after
-// the legs); whether production is still the base tree when the snapshots are taken (read
+// Whose server answered is decided by content, before and after the legs: every /_next/static
+// asset the served page references must exist in this checkout's fresh .next (servedFromThisBuild).
+// Blind to: a server of an IDENTICAL tree (it would serve the same output, so the evidence holds);
+// a server that swaps in between two legs and back; whether production is still the base tree when the snapshots are taken (read
 // check-deployed-sha-drift first); the error screen (nothing throws on demand); and production
 // folds after the deploy (run check-entry-folds live). Run it through heavy-run.mjs, one at a time.
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,6 +49,24 @@ const stopTree = (pid) =>
     k.on("exit", () => done());
     k.on("error", () => done());
   });
+// Whose build is answering? The port says nothing (Codex r1 and r2: another server can bind it
+// during the build, or answer while our child is paused). So the rule is about CONTENT: every
+// /_next/static asset the served page references must exist in THIS checkout's .next/static, which
+// `next build` just rewrote (cleanDistDir). Another tree's build has other content hashes and fails;
+// an identical tree's build is the same output. A page that references no asset fails too.
+async function servedFromThisBuild(path) {
+  let html;
+  try {
+    html = await (await fetch(`${LOCAL}${path}`)).text();
+  } catch {
+    return { ok: false, why: "no answer" };
+  }
+  const assets = [...new Set(html.match(/\/_next\/static\/[^"'\s)?#\\]+/g) ?? [])];
+  const missing = assets.filter((a) => !existsSync(join(root, ".next", decodeURIComponent(a.slice("/_next/".length)))));
+  if (!assets.length) return { ok: false, why: "the page references no /_next/static asset" };
+  if (missing.length) return { ok: false, why: `${missing.length} of ${assets.length} asset(s) are not in this build, e.g. ${missing[0]}` };
+  return { ok: true, why: `${assets.length} asset(s), all in this build's .next/static` };
+}
 async function answers() {
   try {
     return (await fetch(`${LOCAL}/`)).ok;
@@ -80,12 +99,9 @@ try {
     if ((up = await answers())) break;
     await new Promise((r) => setTimeout(r, 500));
   }
-  // Something that bound the port DURING the build would answer while our own `next start` dies
-  // on EADDRINUSE (Codex r1 on 5d98d14). So the answer only counts if our child is still running a
-  // moment later, and again after the last leg.
-  if (up) await new Promise((r) => setTimeout(r, 3000));
-  codes.serve = up && server.exitCode === null ? 0 : 1;
-  if (codes.serve) console.log(`the server ${up ? `we started exited (code ${server.exitCode}); another process answered` : "did not answer"}; not measured`);
+  const ownStart = up ? await servedFromThisBuild("/about") : { ok: false, why: "did not answer" };
+  console.log(`serving this build (before the legs): ${ownStart.ok ? "yes" : "NO"} — ${ownStart.why}`);
+  codes.serve = ownStart.ok && server.exitCode === null ? 0 : 1;
   if (!codes.serve) {
     codes.faces = await run("pass faces (build)", [script("check-pass-faces.mjs"), LOCAL, "--json", join(out, "faces-build.json")]);
     // /cycles is out of the batch (its 360x560 fold, I-093), so its arrows still fall back here.
@@ -94,7 +110,9 @@ try {
       codes[`folds ${w}`] = await run(`entry folds ${w}x${h} (build)`, [script("check-entry-folds.mjs"), LOCAL, "--width", String(w), "--height", String(h)]);
     }
     for (const p of PAGES) codes[`text ${p}`] = await run(`rendered text ${p}: production -> build`, [script("check-rendered-text.mjs"), "diff", snapFile(p), LOCAL + p]);
-    codes.serveAtEnd = server.exitCode === null ? 0 : 1;
+    const ownEnd = await servedFromThisBuild("/methods");
+    console.log(`serving this build (after the legs): ${ownEnd.ok ? "yes" : "NO"} — ${ownEnd.why}`);
+    codes.serveAtEnd = ownEnd.ok ? 0 : 1;
   }
 } finally {
   await stopTree(server.pid);
