@@ -10,7 +10,12 @@
 // face (the first family in --font-dp-text) at 400 or 600 upright. Any other face (Geist, Fraunces,
 // a system font) fails, and so does a weight or a slant the browser would have to synthesise. The
 // family names are read from the page's own CSS variables, never typed here, because next/font
-// generates them.
+// generates them. Because those variables are the page's own answer key (Codex r1 on 5d98d14),
+// two checks do not trust them: each family/weight must have a LOADED upright face in
+// `document.fonts`, and Chromium is asked (CDP CSS.getPlatformFontsForNode) which font file drew
+// one plain-letter "witness" element of each family, which must be a web font named
+// --expect-family (default "IBM Plex"). So a variable pointed at Geist fails at the witness.
+// On the default paths the root must also read `data-dp="prose"` (--expect-root).
 //
 // Exits: 0 PASS · 1 FAIL (an element in another face, weight or style; a page that failed to load
 // or landed on another path; a page with no text probed) · 2 CANNOT JUDGE (a page has no
@@ -18,9 +23,12 @@
 //
 // Blind to: which font DRAWS each glyph (the browser falls back per glyph, so a Plex element can
 // still draw an arrow in Arial: scripts/check-glyph-source.mjs owns that), states it does not open
-// (hover, a 404 under another path), text outside the `[data-dp]` root (the site header and
-// footer), SVG text (skipped: the cycle-page figures are judged by their own runners), and whether
-// the face is the RIGHT one of the two for the element (docs/DESIGN.md, by hand).
+// (hover, a 404 under another path, Methods' closed #cross-grid), text outside the `[data-dp]`
+// root (the site header and footer) and the root's own direct text, SVG text (skipped: the
+// cycle-page figures are judged by their own runners), generated text (::before, ::marker), direct
+// text in a `display: contents` element (no box), clipping (it counts an opacity-0 or clipped
+// element as visible), and whether the face is the RIGHT one of the two for the element
+// (docs/DESIGN.md, by hand). The 404 leg compares the final pathname and status only.
 import { writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
@@ -38,6 +46,12 @@ if (!origin) {
 // (its first screen loses the 360x560 fold in Plex Serif, I-093); pass --paths to read it.
 const NOT_FOUND = "/no-such-page-check-pass-faces";
 const PATHS = (opt("--paths") ?? `/methods,/about,/colophon,${NOT_FOUND}`).split(",");
+// The root value every default path must carry; --expect-root "" (or any --paths) drops the check.
+const EXPECT_ROOT = opt("--expect-root") ?? (opt("--paths") ? "" : "prose");
+const EXPECT_FAMILY = opt("--expect-family") ?? "IBM Plex";
+// For red-arming only: a stylesheet injected after load (e.g. one that points the pass variables
+// and every element at Geist). Never used by a gate run.
+const INJECT_CSS = opt("--inject-css");
 // Git Bash rewrites an argument that starts with "/" into a Windows path. Refuse it.
 const badPath = PATHS.find((p) => !p.startsWith("/") || /^[A-Za-z]:/.test(p));
 if (badPath) {
@@ -53,14 +67,30 @@ const VIEWPORTS = [
 function census() {
   const root = document.querySelector("[data-dp]");
   if (!root) return { root: null };
-  const first = (list) => list.split(",")[0].trim().replace(/^["']|["']$/g, "");
+  // The first family of a CSS font-family list, honouring quotes (a comma inside a quoted name
+  // does not end it; Codex r1 on 5d98d14).
+  const first = (list) => {
+    const m = list.trim().match(/^\s*(?:"([^"]*)"|'([^']*)'|([^,]*))/);
+    return (m[1] ?? m[2] ?? m[3] ?? "").trim();
+  };
   const htmlStyle = getComputedStyle(document.documentElement);
   const displayVar = htmlStyle.getPropertyValue("--font-dp-display").trim();
   const textVar = htmlStyle.getPropertyValue("--font-dp-text").trim();
   if (!displayVar || !textVar) return { root: root.getAttribute("data-dp"), vars: false };
   const display = first(displayVar);
   const text = first(textVar);
-  const allowed = { [display]: ["600"], [text]: ["400", "600"] };
+  // The variables are the page's own answer key (Codex r1 on 5d98d14), so each family/weight they
+  // name must also be a FontFace the document actually LOADED from a file. A variable naming Geist,
+  // or a family with no loaded face, leaves that weight off the allowed list.
+  const loaded = new Set();
+  for (const f of document.fonts) {
+    if (f.status === "loaded") loaded.add(`${first(f.family)}|${String(f.weight)}|${f.style}`);
+  }
+  const keep = (fam, ws) => ws.filter((w) => loaded.has(`${fam}|${w}|normal`));
+  const allowed = { [display]: keep(display, ["600"]), [text]: keep(text, ["400", "600"]) };
+  if (!allowed[display].length || !allowed[text].length) {
+    return { root: root.getAttribute("data-dp"), vars: true, display, text, unloaded: true, loaded: [...loaded] };
+  }
   const bad = [];
   let probed = 0;
   for (const el of root.querySelectorAll("*")) {
@@ -82,6 +112,14 @@ function census() {
     if (why) {
       const cls = [...el.classList].slice(0, 3).join(".");
       bad.push({ why, el: `${el.tagName.toLowerCase()}${cls ? "." + cls : ""}`, text: el.textContent.trim().replace(/\s+/g, " ").slice(0, 50) });
+    } else {
+      // One witness element per pass family, for the CDP read below: the first passing element
+      // whose own text is plain letters (so every glyph is in the latin subset).
+      const role = fam === display ? "display" : "text";
+      const ownText = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+      if (!root.querySelector(`[data-pass-face-witness="${role}"]`) && /^[A-Za-z ]{4,}$/.test(ownText)) {
+        el.setAttribute("data-pass-face-witness", role);
+      }
     }
   }
   return { root: root.getAttribute("data-dp"), vars: true, display, text, probed, bad };
@@ -112,6 +150,7 @@ try {
         failed += 1;
         continue;
       }
+      if (INJECT_CSS) await page.addStyleTag({ content: INJECT_CSS });
       await page.evaluate(() => document.fonts.ready);
       const r = await page.evaluate(census);
       report.pages.push({ key, ...r });
@@ -125,13 +164,47 @@ try {
         cannot += 1;
         continue;
       }
+      if (r.unloaded) {
+        console.log(`${key}: FAIL — the pass families (display ${r.display}, text ${r.text}) have no loaded face at their weights; loaded: ${r.loaded.join(", ") || "none"}`);
+        failed += 1;
+        continue;
+      }
+      if (EXPECT_ROOT && r.root !== EXPECT_ROOT) {
+        console.log(`${key}: FAIL — [data-dp="${r.root}"], expected "${EXPECT_ROOT}"`);
+        failed += 1;
+        continue;
+      }
       probedAll += r.probed;
       if (r.probed === 0) {
         console.log(`${key}: FAIL — no text probed under [data-dp="${r.root}"]`);
         failed += 1;
         continue;
       }
-      console.log(`${key}: [data-dp="${r.root}"] ${r.probed} element(s), ${r.bad.length} off the pass faces (display ${r.display}, text ${r.text})`);
+      // The witness: the computed family names come from the page's own variables, so ask Chromium
+      // which font FILE drew one element of each pass family (CDP CSS.getPlatformFontsForNode).
+      // Each must be a web font whose name starts with --expect-family, or the variables are lying.
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("DOM.enable");
+      await cdp.send("CSS.enable");
+      const { root: doc } = await cdp.send("DOM.getDocument", { depth: -1 });
+      const { nodeIds } = await cdp.send("DOM.querySelectorAll", { nodeId: doc.nodeId, selector: "[data-pass-face-witness]" });
+      const witness = [];
+      for (const nodeId of nodeIds) {
+        const attrs = (await cdp.send("DOM.getAttributes", { nodeId })).attributes;
+        const role = attrs[attrs.indexOf("data-pass-face-witness") + 1];
+        const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+        const ok = fonts.length > 0 && fonts.every((f) => f.isCustomFont && f.familyName.startsWith(EXPECT_FAMILY));
+        witness.push({ role, ok, fonts: fonts.map((f) => `${f.familyName}${f.isCustomFont ? " (web)" : " (SYSTEM)"}`).join(" + ") });
+      }
+      await cdp.detach();
+      r.witness = witness;
+      const badWitness = witness.filter((w) => !w.ok);
+      if (!witness.length || badWitness.length) {
+        console.log(`${key}: FAIL — the drawing font does not confirm the pass families: ${witness.length ? badWitness.map((w) => `${w.role} drawn by ${w.fonts}`).join("; ") : "no witness element found"}`);
+        failed += 1;
+        continue;
+      }
+      console.log(`${key}: [data-dp="${r.root}"] ${r.probed} element(s), ${r.bad.length} off the pass faces (display ${r.display}, text ${r.text}; drawn by ${witness.map((w) => `${w.role}: ${w.fonts}`).join(", ")})`);
       const groups = new Map();
       for (const b of r.bad) groups.set(b.why, [...(groups.get(b.why) ?? []), b]);
       for (const [why, list] of groups) {

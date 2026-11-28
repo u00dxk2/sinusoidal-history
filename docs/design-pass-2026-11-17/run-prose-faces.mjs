@@ -7,14 +7,16 @@
 // 2. Builds the working tree with the flag on (`next build`, NEXT_PUBLIC_DESIGN_PASS_VARIANT=a) and
 //    serves it on 127.0.0.1:3932.
 // 3. On the build: scripts/check-pass-faces.mjs (every text element in a loaded pass face),
-//    scripts/check-glyph-source.mjs on /, /cycles and /methods (which font draws each probed
-//    character), scripts/check-entry-folds.mjs at 320x568, 360x560 and 390x664, and
-//    scripts/check-rendered-text.mjs diff of each page against its production snapshot.
+//    scripts/check-glyph-source.mjs on / and /methods (which font draws each probed character;
+//    /cycles is out of this batch, I-093), scripts/check-entry-folds.mjs at 320x568, 360x560 and
+//    390x664, and scripts/check-rendered-text.mjs diff of each page against its production snapshot.
 // 4. Stops the server's whole process tree.
 //
-// Blind to: which process answered on the port (it refuses to start if something answers BEFORE
-// the build, not one that binds during it); the error screen (nothing throws on demand: its markup
-// is the 404's shape and carries the same attribute). Run it through heavy-run.mjs, one at a time.
+// Blind to: a process that binds the port during the build AND keeps our own server alive (it
+// refuses one that answers before the build, and fails when our child has exited, before or after
+// the legs); whether production is still the base tree when the snapshots are taken (read
+// check-deployed-sha-drift first); the error screen (nothing throws on demand); and production
+// folds after the deploy (run check-entry-folds live). Run it through heavy-run.mjs, one at a time.
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -78,8 +80,13 @@ try {
     if ((up = await answers())) break;
     await new Promise((r) => setTimeout(r, 500));
   }
-  codes.serve = up ? 0 : 1;
-  if (up) {
+  // Something that bound the port DURING the build would answer while our own `next start` dies
+  // on EADDRINUSE (Codex r1 on 5d98d14). So the answer only counts if our child is still running a
+  // moment later, and again after the last leg.
+  if (up) await new Promise((r) => setTimeout(r, 3000));
+  codes.serve = up && server.exitCode === null ? 0 : 1;
+  if (codes.serve) console.log(`the server ${up ? `we started exited (code ${server.exitCode}); another process answered` : "did not answer"}; not measured`);
+  if (!codes.serve) {
     codes.faces = await run("pass faces (build)", [script("check-pass-faces.mjs"), LOCAL, "--json", join(out, "faces-build.json")]);
     // /cycles is out of the batch (its 360x560 fold, I-093), so its arrows still fall back here.
     codes.glyphs = await run("glyph source (build)", [script("check-glyph-source.mjs"), LOCAL, "--paths", "/,/methods", "--json", join(out, "glyphs-build.json")]);
@@ -87,15 +94,14 @@ try {
       codes[`folds ${w}`] = await run(`entry folds ${w}x${h} (build)`, [script("check-entry-folds.mjs"), LOCAL, "--width", String(w), "--height", String(h)]);
     }
     for (const p of PAGES) codes[`text ${p}`] = await run(`rendered text ${p}: production -> build`, [script("check-rendered-text.mjs"), "diff", snapFile(p), LOCAL + p]);
-  } else {
-    console.log("the server did not answer; the build was not measured");
+    codes.serveAtEnd = server.exitCode === null ? 0 : 1;
   }
 } finally {
   await stopTree(server.pid);
   console.log(`stopped server tree ${server.pid}`);
 }
 console.log(`\nexits: ${JSON.stringify(codes)}`);
-const required = ["build", "serve", "faces", "glyphs", "folds 320", "folds 360", "folds 390", ...PAGES.map((p) => `text ${p}`)];
+const required = ["build", "serve", "serveAtEnd", "faces", "glyphs", "folds 320", "folds 360", "folds 390", ...PAGES.map((p) => `text ${p}`)];
 const missing = required.filter((k) => !(k in codes));
 if (missing.length) console.log(`not run: ${missing.join(", ")}`);
 const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);
