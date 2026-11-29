@@ -163,6 +163,11 @@ try {
         await page.close();
         continue;
       }
+      // Codex r2 on 3accaa5: a missing verdict printed "null" with the whole viewport spare.
+      if (r.verdictBottom === null) {
+        problems += 1;
+        console.log(`${w}x${h} ${name}: first [data-entry-verdict] MISSING (verdict leg UNREAD)`);
+      }
       const room = h - r.bottom;
       const exp = EXPECT[`${w}x${h}`][name];
       let control = "";
