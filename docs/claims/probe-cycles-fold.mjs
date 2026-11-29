@@ -51,6 +51,24 @@ CANDIDATES.nameFlex = `${PHONE} {
     ${R} > ul > li > div > div > h2 + span { flex-basis: 100% !important; }
   }`;
 CANDIDATES.nameFlexSpacing = CANDIDATES.nameFlex + CANDIDATES.spacing;
+// Run 4 (P3, Codex r1 on d22b68a). "shipped" = d22b68a: name fix and spacing both below 390.
+// "revised" = name fix below 390, spacing below sm, and the header's bottom margin 12px, not 8px,
+// so the collapsed gap above the list stays 12px (r1 finding 3: the header link's 13px padding).
+const B390 = "@media (max-width: 389.98px)";
+const nameFix390 = `${B390} {
+    ${R} > ul > li > div > div > h2 { flex: 1 1 0% !important; }
+    ${R} > ul > li > div > div > h2 + span { flex-basis: 100% !important; }
+  }`;
+const spacingWith = (media, headerMb) => `${media} {
+    ${R} { padding-top: 8px !important; }
+    ${R} > header { margin-bottom: ${headerMb}px !important; }
+    ${R} > header > h1 { margin-top: 4px !important; }
+    ${R} > header > .editorial-rule { margin-top: 8px !important; }
+    ${R} > header > p:nth-of-type(2) { margin-top: 8px !important; }
+    ${R} > ul { margin-top: 8px !important; }
+  }`;
+CANDIDATES.shipped = nameFix390 + spacingWith(B390, 8);
+CANDIDATES.revised = nameFix390 + spacingWith(PHONE, 12);
 CANDIDATES.all =CANDIDATES.spacing + CANDIDATES.ledeLead + CANDIDATES.h1 + CANDIDATES.descLead;
 CANDIDATES.spacingLede = CANDIDATES.spacing + CANDIDATES.ledeLead;
 
@@ -58,12 +76,13 @@ const EXPECT = {
   "320x568": { served: 30, baseline: 11 },
   "360x560": { served: 41, baseline: -18 },
   "390x664": {}, // no recorded reading to reproduce; read only
+  "390x490": {}, // r1 finding 2's shorter screen; read only
 };
 
 const browser = await chromium.launch();
 let problems = 0;
 try {
-  for (const [w, h] of [[320, 568], [360, 560], [390, 664]]) {
+  for (const [w, h] of [[320, 568], [360, 560], [390, 664], [390, 490]]) {
     for (const [name, css] of Object.entries(CANDIDATES)) {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
       await page.goto(URL, { waitUntil: "load" });
@@ -106,7 +125,27 @@ try {
               return `${k}@${Math.round(b.top + scrollY)}+${Math.round(b.height)}`;
             })
             .join(" ");
+          // Run 4: the first verdict line's bottom (r1 finding 1), and which link a tap at the
+          // header link's lower edge reaches (r1 finding 3): 1, 3 and 5px above its padded bottom.
+          const verdict = root.querySelector("[data-entry-verdict]");
+          const hash = root.querySelector('header a[href="#does-any-hold-up"]');
+          let edge = "no link";
+          if (hash) {
+            const rects = [...hash.getClientRects()];
+            const lr = rects[rects.length - 1];
+            const x = lr.left + lr.width / 2;
+            edge = [1, 3, 5]
+              .map((d) => {
+                const y = lr.bottom - d;
+                if (y < 0 || y > innerHeight) return `-${d}:offscreen`;
+                const a = document.elementFromPoint(x, y)?.closest("a");
+                return `-${d}:${a === hash ? "header" : a ? a.getAttribute("href") : "none"}`;
+              })
+              .join(",");
+          }
           return {
+            verdictBottom: verdict ? Math.round(verdict.getBoundingClientRect().bottom + scrollY) : null,
+            edge,
             geo,
             servedValue,
             bottom: Math.round(box.bottom + scrollY),
@@ -137,7 +176,7 @@ try {
         control += ` · served data-dp="${r.servedValue}", expected ""`;
       }
       console.log(
-        `${w}x${h} ${name.padEnd(11)} answer bottom ${r.bottom} -> ${room >= 0 ? `${room}px spare` : `CUT ${-room}px`} · lede ${r.ledeLines} line(s) in ${r.ledeFace} · desc ${r.descLines} line(s) in ${r.descFace}${control}`,
+        `${w}x${h} ${name.padEnd(11)} answer bottom ${r.bottom} -> ${room >= 0 ? `${room}px spare` : `CUT ${-room}px`} · lede ${r.ledeLines} line(s) in ${r.ledeFace} · desc ${r.descLines} line(s) in ${r.descFace}${control} · verdict bottom ${r.verdictBottom} (${h - r.verdictBottom >= 0 ? `${h - r.verdictBottom}px spare` : `CUT ${r.verdictBottom - h}px`}) · link edge ${r.edge}`,
       );
       if (["served", "baseline", "nameFlex"].includes(name)) console.log(`    ${r.geo}`);
       await page.close();
