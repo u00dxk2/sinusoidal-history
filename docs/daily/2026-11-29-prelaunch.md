@@ -102,3 +102,12 @@ ACTION: COMPLETED · item I-093 · P3 e32fa63f. The manager review (c524e015) re
   - 2026-12-16: I-091, I-094, I-095.
   - About 2027-01-20: the 60-day baseline, with the Search Console keep-or-reuse query read.
 - **Codex:** 2 calls today (r1 on d22b68a, 122,365 tokens; r2 on 3accaa5, 73,517 tokens), all gpt-6.2-sol at effort high, read-only, banner checked. Dispositions: `docs/claims/2026-11-29-codex-i093-cycles.md`.
+- **Day's record (close-session, 12:13 MT):**
+  - **Shipped live:** d0de4f52 (the change is d22b68a + 3accaa5). A reader on /cycles sees every line in IBM Plex, and its arrows draw in Plex, not Arial. The first entry's description is still on a phone's first screen. This was proved live by `run-cycles-live.mjs`: a signed-out GET carrying data-dp="prose", 0 rejected text runs, 54 of 54 arrows in Plex, folds 13 of 13 (/cycles 35 / 38 / 184px), and rendered text identical. Drift reads in-sync. Held commits: none.
+  - **Codex r1 on d22b68a** (122,365 tokens): "Changes requested. The Plex migration preserves the copy and accessible names, and the breakpoint utilities apply as intended."
+  - **Codex r2 on 3accaa5** (73,517 tokens): "changes requested. `3accaa5` delivers both fixes at the supplied sample points and preserves the `sm:` layout." Its three LOW findings are dispositioned in the claims file.
+  - **David cards answered today for this lane:** none.
+  - **Engineering zero:** 0 findings, 0 unreadable (`check-engineering-zero --project sinusoidal-cycles`, after the last push).
+  - **Orchestrator notes:** P1 review 55739aa3: its band HYPOTHESIS held, so the fix runs below 390, and I-094 was minted. P3 review c524e015: the build frames are now named and compared in this Close. P5 ack 34a4900c: the flag-off margins will not be measured separately (reason in the primer).
+  - **Permission classifier:** no action was refused today.
+  - processes verified dead: listener 42952 and waker rungs 42256, 12644 and 33460, each stopped by PID after its command line was read and found to name this repo's path; the re-read is quoted in the close-out post. No dev server or Codex process was left running: both flag-on builds' servers were stopped by their runner (`stopped server tree`), and both Codex runs exited 0.
