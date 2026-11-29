@@ -203,13 +203,20 @@ export default function CyclesIndex() {
   return (
     // Below sm the space above the roster is tighter than at sm and up (spacing,
     // H1 and lede type), each value with an sm: twin, so the first entry clears a
-    // 360x560 phone screen: it was 71px below on 2026-09-25. Re-check with
+    // 360x560 phone screen: it was 71px below on 2026-09-25. Below 390 it is
+    // tighter again (I-093, 2026-11-29): the root, header, h1, rule, lede and list
+    // margins each take a max-[390px] (width < 390) value, 28px in all, so the
+    // first entry's description keeps its fold in the pass's text face.
+    // Re-check with
     //   node scripts/check-entry-folds.mjs --width 360 --height 560
     // data-dp: the design pass's faces (globals.css `[data-dp]`), present only when its
     // build-time flag is set (src/lib/designPass.ts). Unset, the attribute is absent.
+    // "prose" (I-093, 2026-11-29): the root takes the text face and everything on the
+    // page inherits it, as on /methods, /about and /colophon (globals.css
+    // `[data-dp="prose"]`).
     <div
-      data-dp={designVariant() ? "" : undefined}
-      className="max-w-3xl mx-auto px-5 sm:px-8 pt-4 pb-6 sm:py-16"
+      data-dp={designVariant() ? "prose" : undefined}
+      className="max-w-3xl mx-auto px-5 sm:px-8 pt-4 max-[390px]:pt-2 pb-6 sm:py-16"
     >
       <script
         type="application/ld+json"
@@ -234,15 +241,15 @@ export default function CyclesIndex() {
           production and against .next/server/app/cycles.html, then the two
           snapshots sorted and compared — 216 lines and 166 distinct both sides,
           identical. Re-run it that way, not with `diff`. */}
-      <header className="mb-4 sm:mb-6">
+      <header className="mb-4 max-[390px]:mb-2 sm:mb-6">
         <p className="text-[11px] sm:text-[11px] tracking-[0.32em] uppercase text-ink-soft font-medium">
           Index · By ascending period
         </p>
-        <h1 className="font-display mt-2 sm:mt-3 text-ink leading-[0.98] tracking-[-0.015em] text-[34px] sm:text-[clamp(40px,6vw,56px)]">
+        <h1 className="font-display mt-2 max-[390px]:mt-1 sm:mt-3 text-ink leading-[0.98] tracking-[-0.015em] text-[34px] sm:text-[clamp(40px,6vw,56px)]">
           {H1}
         </h1>
-        <div className="editorial-rule mt-3 sm:mt-4" />
-        <p className="mt-3 sm:mt-4 text-[15px] leading-[1.55] sm:text-[16px] sm:leading-[1.6] text-ink/85">
+        <div className="editorial-rule mt-3 max-[390px]:mt-2 sm:mt-4" />
+        <p className="mt-3 max-[390px]:mt-2 sm:mt-4 text-[15px] leading-[1.55] sm:text-[16px] sm:leading-[1.6] text-ink/85">
           {`By this site's own test, ${spectralHeadline.eligible_primary} of the ${spectralHeadline.total_primary} paired theories have a record long enough to check at the period this site uses for each — that takes at least three full cycles of data.`}{" "}
           {/* An in-page link to the per-cycle verdicts, which sit below all ten
               entries — 3103px down at 390x664 before this (I-015, cold walk
@@ -263,7 +270,7 @@ export default function CyclesIndex() {
         </p>
       </header>
 
-      <ul className="mt-3 sm:mt-5">
+      <ul className="mt-3 max-[390px]:mt-2 sm:mt-5">
         {byPeriod.map((cycle) => {
           const series = seriesForCycle(cycle);
           const more = MORE[cycle.id];
@@ -281,13 +288,20 @@ export default function CyclesIndex() {
                   "The longer story" is OUTSIDE this block, so the overlay cannot
                   swallow its taps. */}
               <div className="group relative">
-                {/* max-[360px] (width < 360): the name's max-content is wider
+                {/* max-[390px] (width < 390): the name's max-content is wider
                     than the row, so it wrapped off the color bar and left the
                     bar alone on a line of its own — 32px of nothing above the
                     first entry, which put its description 2px below a 320x568
                     screen (2026-09-26). flex-1 keeps the name beside its bar;
                     basis-full keeps the period/peak tag on its own line, as
-                    it already falls. 360 and up are unchanged. */}
+                    it already falls below 390. It was max-[360px] until
+                    I-093 (2026-11-29): in the pass's display face the same
+                    wrap left the bar alone at 360 and 375 (Schlesinger Jr.,
+                    Perez, Modelski) and cut /cycles' 360x560 fold by 18px.
+                    Not max-sm: from 430 to 639 the tag shares the name's line
+                    (8 of 10 at 600), and basis-full would break all of them
+                    (docs/claims/probe-cycles-band.mjs). 390 and up are
+                    unchanged. */}
                 <div className="flex items-baseline gap-3 flex-wrap">
                   <span
                     aria-hidden
@@ -298,7 +312,7 @@ export default function CyclesIndex() {
                       visible link affordance at rest or on hover — cold
                       readers took the entries for headings. Journey-walk
                       2026-08-24, J11. */}
-                  <h2 className="max-[360px]:flex-1 font-display text-[18px] sm:text-[20px] tracking-tight text-ink font-medium">
+                  <h2 className="max-[390px]:flex-1 font-display text-[18px] sm:text-[20px] tracking-tight text-ink font-medium">
                     <Link
                       href={cycleRoutePath(cycle)}
                       className="after:absolute after:inset-0 group-hover:underline focus-visible:underline decoration-ink/30 underline-offset-[3px] transition-colors"
@@ -306,7 +320,7 @@ export default function CyclesIndex() {
                       {cycle.name}
                     </Link>
                   </h2>
-                  <span className="max-[360px]:basis-full font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft/85">
+                  <span className="max-[390px]:basis-full font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft/85">
                     {cycle.period_years}y · peak {cycle.reference_peak_year} ·{" "}
                     {/* A real link, not a hover tooltip: a title= tooltip was
                         tried and reverted 2026-09-20 because it does nothing on

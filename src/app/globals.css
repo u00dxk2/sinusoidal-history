@@ -301,8 +301,8 @@ body {
   font-feature-settings: normal;
 }
 
-/* The prose pages (I-093, 2026-11-28): /methods, /about, /colophon, the 404 and the error
-   screen carry `data-dp="prose"`. The rules above list elements, and a list missed these pages'
+/* The prose pages (I-093, 2026-11-28): /methods, /about, /colophon, /cycles (2026-11-29), the 404
+   and the error screen carry `data-dp="prose"`. The rules above list elements, and a list missed these pages'
    body text twice (batch 2 on 11-17, the I-092 correction on 11-27), so here the ROOT takes the
    text face and everything inherits it. Only what names its own family or slant is mapped:
    `.font-display` to the display face (an h1 keeps `[data-dp] h1` above, so its tracking and
@@ -311,9 +311,10 @@ body {
    loaded. `.font-mono` already maps through `[data-dp] .font-mono`. Emphasis follows the
    below-the-box rules: 500 goes to 600, and an em is marked by weight. Faces only: no word
    changes, so the markdown mirrors stay.
-   NOT /cycles: measured on the flag-on build 2026-11-28, Plex Serif set its first entry's
-   description 18px below the 360x560 fold (41px spare before) and cut 320x568 from 30px to 11px
-   spare, so it keeps `data-dp=""` and stays on I-093 until its first screen is re-fitted.
+   /cycles joined a day later: on 2026-11-28 this rule put its first entry's description 18px
+   below the 360x560 fold, because the first cycle's name wrapped in the display face and left its
+   color bar alone on a line. Its name-row fix now runs below 390 and its phone header is tighter
+   (src/app/(app)/cycles/page.tsx), so the fold holds.
    Check: node scripts/check-pass-faces.mjs <origin> (0 off-face elements on these pages). */
 [data-dp="prose"] {
   font-family: var(--dp-text);

@@ -1,4 +1,6 @@
 // I-093 (2026-11-28): every check for the prose-page face move in ONE heavy-gate admission.
+// 2026-11-29: /cycles is in the batch (its first screen re-fitted), so the glyph leg reads / and
+// /cycles as well as /methods, and check-pass-faces' default paths include it.
 //
 //   node docs/design-pass-2026-11-17/run-prose-faces.mjs
 //
@@ -7,8 +9,8 @@
 // 2. Builds the working tree with the flag on (`next build`, NEXT_PUBLIC_DESIGN_PASS_VARIANT=a) and
 //    serves it on 127.0.0.1:3932.
 // 3. On the build: scripts/check-pass-faces.mjs (every text element in a loaded pass face),
-//    scripts/check-glyph-source.mjs on / and /methods (which font draws each probed character;
-//    /cycles is out of this batch, I-093), scripts/check-entry-folds.mjs at 320x568, 360x560 and
+//    scripts/check-glyph-source.mjs on /, /cycles and /methods (which font draws each probed
+//    character), scripts/check-entry-folds.mjs at 320x568, 360x560 and
 //    390x664, and scripts/check-rendered-text.mjs diff of each page against its production snapshot.
 // 4. Stops the server's whole process tree.
 //
@@ -110,10 +112,29 @@ try {
   codes.serve = ownStart.ok && server.exitCode === null ? 0 : 1;
   if (!codes.serve) {
     codes.faces = await run("pass faces (build)", [script("check-pass-faces.mjs"), LOCAL, "--json", join(out, "faces-build.json")]);
-    // /cycles is out of the batch (its 360x560 fold, I-093), so its arrows still fall back here.
-    codes.glyphs = await run("glyph source (build)", [script("check-glyph-source.mjs"), LOCAL, "--paths", "/,/methods", "--json", join(out, "glyphs-build.json")]);
+    codes.glyphs = await run("glyph source (build)", [script("check-glyph-source.mjs"), LOCAL, "--paths", "/,/cycles,/methods", "--json", join(out, "glyphs-build.json")]);
     for (const [w, h] of [[320, 568], [360, 560], [390, 664]]) {
       codes[`folds ${w}`] = await run(`entry folds ${w}x${h} (build)`, [script("check-entry-folds.mjs"), LOCAL, "--width", String(w), "--height", String(h)]);
+    }
+    // First-screen frames of /cycles for a human frame read (2026-11-29 manager review): a
+    // geometry number is not a frame read. Saved under tmp/prose-faces/, judged by eye.
+    try {
+      const { chromium } = await import("playwright");
+      const browser = await chromium.launch();
+      for (const [w, h] of [[320, 568], [360, 560], [390, 664], [600, 800]]) {
+        const page = await browser.newPage({ viewport: { width: w, height: h } });
+        await page.goto(`${LOCAL}/cycles`, { waitUntil: "load" });
+        await page.evaluate(() => document.fonts.ready);
+        const file = join(out, `frame-build-cycles-${w}x${h}.png`);
+        await page.screenshot({ path: file });
+        console.log(`frame ${file}`);
+        await page.close();
+      }
+      await browser.close();
+      codes.frames = 0;
+    } catch (e) {
+      console.log(`frames failed: ${e.message}`);
+      codes.frames = 1;
     }
     for (const p of PAGES) codes[`text ${p}`] = await run(`rendered text ${p}: production -> build`, [script("check-rendered-text.mjs"), "diff", snapFile(p), LOCAL + p]);
     const ownEnd = await servedFromThisBuild("/methods");
@@ -125,7 +146,7 @@ try {
   console.log(`stopped server tree ${server.pid}`);
 }
 console.log(`\nexits: ${JSON.stringify(codes)}`);
-const required = ["build", "serve", "serveAtEnd", "faces", "glyphs", "folds 320", "folds 360", "folds 390", ...PAGES.map((p) => `text ${p}`)];
+const required = ["build", "serve", "serveAtEnd", "faces", "glyphs", "frames", "folds 320", "folds 360", "folds 390", ...PAGES.map((p) => `text ${p}`)];
 const missing = required.filter((k) => !(k in codes));
 if (missing.length) console.log(`not run: ${missing.join(", ")}`);
 const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);

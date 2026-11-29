@@ -56,10 +56,10 @@ if (!origin) {
   console.log("usage: node scripts/check-pass-faces.mjs <origin> [--paths /cycles,/methods] [--json <file>]");
   process.exit(2);
 }
-// The prose pages that carry data-dp="prose", plus a path that 404s. /cycles is not one yet
-// (its first screen loses the 360x560 fold in Plex Serif, I-093); pass --paths to read it.
+// The prose pages that carry data-dp="prose", plus a path that 404s. /cycles joined on 2026-11-29
+// (I-093), once its first screen was re-fitted to keep its phone folds.
 const NOT_FOUND = "/no-such-page-check-pass-faces";
-const PATHS = (opt("--paths") ?? `/methods,/about,/colophon,${NOT_FOUND}`).split(",");
+const PATHS = (opt("--paths") ?? `/cycles,/methods,/about,/colophon,${NOT_FOUND}`).split(",");
 // The root value every default path must carry; any --paths drops the check unless --expect-root.
 const EXPECT_ROOT = opt("--expect-root") ?? (opt("--paths") ? "" : "prose");
 const EXPECT_FAMILY = opt("--expect-family") ?? "IBM Plex";
