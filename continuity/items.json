@@ -2771,6 +2771,21 @@
       "notes": "2026-11-27 (P5, manager review 44bbe418): minted from the I-092 P3 correction (report docs/daily/2026-11-27-prelaunch.md, findings block). docs/SCREENS.md marks /cycles (batch 2, 571a31a) and /methods (8245d1d) DONE, but the flag-scoped rules in src/app/globals.css move headings, .font-mono and header text, not body prose or inline links. Measured on the flag-on build 2026-11-27 (run-arrow-glyphs.mjs): 60 of 60 probed characters on /cycles and /methods drawn by Arial under an element whose own face is Geist; computed font-family on production: Geist, \"Geist Fallback\", system-ui (p.mt-1.5 cycle descriptions, a.underline links, /methods p). Geist's subset lacks U+2192 too, so re-subsetting Plex cannot reach these. Fix is a face move, not a font file: extend the [data-dp] text rules to the prose and links on these two pages, and correct SCREENS.md's DONE rows to say what moved.\n\n2026-11-28 (P5, manager review 364d57a2 COMPLETED for the shipped pages): DONE for /methods, /about, /colophon and the 404. Live at a2cf3a12 (commit 5d98d14: one inheriting `[data-dp=\"prose\"]` root rule in globals.css, plus the attribute on the four pages and on error.tsx; instruments 26aae50, 249928c, a2cf3a1). CI ci.yml green on a2cf3a122e; check-deployed-sha-drift --service sinusoidal-history in-sync. Live check-pass-faces.mjs PASS: 0 rejected text runs on 4 paths x 2 viewports. check-glyph-source --paths /,/methods 14 of 14 Plex. Folds 13 of 13 at 320/360/390. Rendered text identical. Codex: 3 rounds, docs/claims/2026-11-28-codex-i093.md. STILL OPEN on this row: (1) /cycles, whose first screen needs a re-fit. Measured on the flag-on build with data-dp=\"prose\": its first entry's description fell 18px below the 360x560 fold (41px spare as served) and 320x568 went 30px -> 11px spare. It stays on data-dp=\"\" (Geist body, Arial arrows) until a layout change makes it fit at 320x568 and 360x560; that is layout work, not a face move. Picked up in the next design-pass session, read due 2026-12-04. (2) The error screen's rendered faces were never walked (nothing throws on demand). (3) Δ and φ on /methods fall back (2 Arial + 4 Times New Roman glyphs per viewport): upstream Plex has no glyph for them. Batch memory: the first run at 1.5 GB was memory-killed at 2.1 GB; heavy-run now reserves at least 2.5 GB for the label sinusoidal-prose-faces on its own (\"never lowered\"). Run it at 3 GB.",
       "created": "2026-11-27",
       "updated": "2026-11-28"
+    },
+    {
+      "id": "I-094",
+      "type": "issue",
+      "priority": "P3",
+      "status": "open",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-11-29",
+      "title": "The root layout still loads Geist, Geist Mono and Fraunces through next/font/google, a build-time fetch from Google, after the design pass moved most screens to the self-hosted Plex faces",
+      "notes": "2026-11-29 (P3, minted on the manager review of P1 3c71b28b): OBSERVED src/app/layout.tsx:2 imports Geist, Geist_Mono and Fraunces from next/font/google (layout.tsx:11-28). next/font downloads them from Google at build time and serves them from this site's own origin, so a reader's browser makes no Google request; the cost is a build that depends on Google being reachable, and three font families shipped beside Plex. They cannot go yet: the flag-off build (the tested rollback, docs/SCREENS.md) and the screens still in the old faces (embed, embed docs, poster, share image, and /cycles until I-093 closes) use them. Not fixed today, by the review's instruction. Next: when the SCREENS.md NEXT list is empty, decide whether the rollback keeps the old faces (then self-host them with next/font/local) or retires them with the flag.",
+      "nextEvaluation": "2026-12-16",
+      "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n \"next/font/google\" -- src — the old faces' Google build-time load; 1 line (src/app/layout.tsx:2) on 2026-11-29. Closes when it reads 0 lines, or when a dated decision keeps it on purpose.",
+      "closeWhen": "src no longer imports next/font/google, or a dated decision in this row's notes keeps the old faces for the flag-off rollback and says how they are loaded.",
+      "created": "2026-11-29",
+      "updated": "2026-11-29"
     }
   ],
   "knownPatterns": [
