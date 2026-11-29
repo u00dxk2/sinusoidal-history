@@ -83,3 +83,22 @@
 
 - Codex at P1: 0 calls (probed, declined: nothing to review before P3). At P3: 2 calls (r1, r2).
 - The probe ran three times in three light admissions, each admitted after 0s in the queue. Runs 2 and 3 added the per-block geometry, the name-row candidate and the 390x664 rows; the controls reproduced on every run.
+
+### Close
+
+ACTION: COMPLETED · item I-093 · P3 e32fa63f. The manager review (c524e015) read it COMPLETED, with acceptance met and one reporting gap, which is closed below.
+
+- **Frames, build and live (the review's defect 3).** Build frames, taken on the flag-on build of 3accaa5 by `run-prose-faces.mjs`: `tmp/prose-faces/frame-build-cycles-320x568.png`, `-360x560.png`, `-390x664.png`, `-600x800.png`. Live frames, taken on d0de4f52 by `run-cycles-live.mjs`: `tmp/prose-faces/frame-live-cycles-320x568.png`, `-360x560.png`, `-390x664.png`. The build frames match the live ones at 320, 360 and 390. The line breaks are the same: at 320 "Schlesinger Jr. —" / "liberal/conservative cycle" beside the bar, at 360 "Schlesinger Jr. — liberal/conservative" / "cycle" beside the bar, at 390 one line. The fold falls in the same place: after "Paired data · US Policy Mood (Stimson)" at 320 and 360, with the verdict line cut, and after Turchin's name and tag at 390. The 600x800 frame exists for the build only. There, each name shares its line with its tag.
+- **Changed since the P3 post:** nothing on the product.
+- **Hygiene draft:** 0 lines — 0 accepted · 0 amended · 0 rejected (all inputs none). READ-MUTATED: none, 0 reads guarded. Checks, from the helper: wait-justification PASS (35 of 102 rows carry one, 0 warn); engineering-zero PASS (0 findings, 0 unreadable).
+- **Due gates:** `check-due-gates-dispositioned` verdict CLEAR, snapshot CURRENT (taken 2026-11-29), 0 due at Phase 0, 103 rows swept.
+- **Ledger delta** (`continuity/items.json`, via continuity-edit, committed in 370e985 and 90d81ae):
+  - I-093 closed: /cycles live at d0de4f52, with the live proof on the row.
+  - I-094 minted: the old faces' build-time Google font load, read 2026-12-16.
+  - I-095 minted: the first verdict line on a phone's first screen, read 2026-12-16.
+- **Receipt:** unchanged from P3 e32fa63f.
+- **Pending reads, dates kept as they stand:**
+  - 2026-12-02: I-086, I-087, I-071.
+  - 2026-12-16: I-091, I-094, I-095.
+  - About 2027-01-20: the 60-day baseline, with the Search Console keep-or-reuse query read.
+- **Codex:** 2 calls today (r1 on d22b68a, 122,365 tokens; r2 on 3accaa5, 73,517 tokens), all gpt-6.2-sol at effort high, read-only, banner checked. Dispositions: `docs/claims/2026-11-29-codex-i093-cycles.md`.
