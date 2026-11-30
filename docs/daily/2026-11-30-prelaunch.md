@@ -94,5 +94,26 @@
 
 - Codex at P1: 0 calls (probed, declined: nothing to review before P3). At P3: 2 calls (r1 on ae42eee, r2 on 35bc3a2), both reviews.
 - Hygiene helper: dispatched at the start of P3. The draft is `tmp/hygiene-draft-sinusoidal-cycles-2026-11-30.md` (21 lines; drafts: none). Wait-justification PASS (35 of 104), engineering-zero PASS (0 findings, 0 unreadable).
-- Heavy runs, one at a time: gates (waited 5m38s, held 3m24s); the build runner (8m49s, 4m34s); two short test reruns (6m03s and 10m53s waits); the live runner (10m43s, 2m27s).
+- Heavy runs, one at a time (wait, then hold): gates (waited 5m38s, held 3m24s); the build runner (8m49s, 4m34s); two short test reruns (6m03s and 10m53s waits); the live runner (10m43s, 2m27s).
 - The kickoff's HEAD CI line read UNKNOWN (a 10 s gh timeout at compose). The live `check-ci-status` read GREEN on the same sha. The live read outranks the rendering.
+
+### Close
+
+ACTION: COMPLETED · item I-096 · P3 ba27255a. The manager review (c975362e) read it COMPLETED: acceptance items 1-12 were met live, and no defects were found.
+
+- **Changed since the P3 post:** nothing on the product. The ledger moved, below.
+- **Hygiene draft:** 0 lines — 0 accepted · 0 amended · 0 rejected (every input was none). READ-MUTATED: none, 0 reads guarded. Checks, from the helper: wait-justification PASS (35 of 104 rows carry one, 0 warn); engineering-zero PASS (0 findings, 0 unreadable).
+- **Due gates:** `check-due-gates-dispositioned` verdict CLEAR, snapshot CURRENT (taken 2026-11-30), 0 due at Phase 0, 105 rows swept.
+- **Ledger delta** (`continuity/items.json`, via continuity-edit):
+  - I-096 minted at P1 and closed at P5, on its live closeWhen. The live evidence is on the row. Its readCommand was corrected at P3 (the wrong literal; see the correction above).
+  - I-097 minted at P3: the curve file's encounter is blind. Its readCommand is the request-log read, `scripts/crawl-read.mjs --days 14`. That read names paths for crawlers only, so the first read on 2026-12-16 adds a path leg for `/cycles/*/curve.svg` before reading.
+- **Receipt:** unchanged from P3 ba27255a.
+- **Carried, not built:**
+  - The per-cycle share card (`/og?cycle=<slug>`) drawing the record too: the manager's suggestion, with the larger reach.
+  - A declared limit: around 1 January, Perez's and Turchin's curves can end one year apart between the page and the file until both regenerate (`src/app/(app)/cycles/[id]/curve.svg/route.ts`, its revalidate comment).
+- **Pending reads, dates kept as they stand:**
+  - 2026-12-02: I-086, I-087, I-071.
+  - 2026-12-16: I-091, I-094, I-095, I-097.
+  - About 2027-01-20: the 60-day baseline.
+- **Codex:** 2 calls today (r1 on ae42eee, r2 on 35bc3a2), both gpt-6.2-sol at effort high, read-only, banner checked. Dispositions: `docs/claims/2026-11-30-codex-i096-curve-file.md`.
+- **Primer:** `docs/cold-starts/2026-11-30.md` (banner 1,220 characters).
