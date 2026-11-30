@@ -7,7 +7,10 @@ const LINK_CLASS =
 
 /** Rasterise a same-origin SVG through a canvas and hand it back as a PNG. */
 async function svgToPngBlob(svgUrl: string, scale = 2): Promise<Blob> {
-  const svgText = await fetch(svgUrl).then((r) => r.text());
+  const res = await fetch(svgUrl);
+  // An error page is not a figure (Codex r1 on ae42eee): fail here, not in the decoder.
+  if (!res.ok) throw new Error(`figure answered HTTP ${res.status}`);
+  const svgText = await res.text();
   const blobUrl = URL.createObjectURL(
     new Blob([svgText], { type: "image/svg+xml" })
   );

@@ -83,6 +83,8 @@ describe("I-096: the per-cycle curve file", () => {
       expect(text, cycle.id).toContain(cycle.name.replace(/&/g, "&amp;"));
       expect(text, cycle.id).toContain(`reference peak ${cycle.reference_peak_year}`);
       expect(text, cycle.id).toContain("drawn below on its own scale");
+      // Off the page, the curve over the record must not read as a fit (Codex r1).
+      expect(text, cycle.id).toContain(`${cycle.period_years}-year sinusoid drawn by this site, not fitted to the record`);
       expect(text, cycle.id).toMatch(/^Data: /m);
       expect(text, cycle.id).toMatch(/^Data license: /m);
       expect(text, cycle.id).toContain(`sinusoidalhistory.com${curveFilePath(cycle).replace(/\/curve\.svg$/, "")}`);

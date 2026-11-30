@@ -8,7 +8,12 @@ import { cycleSlug, findCycleBySlug } from "@/lib/cycleRoutes";
  */
 export const dynamicParams = false;
 
-/** Re-rendered once a day, like its page: the drawn period is cut at the current year. */
+/**
+ * The drawn period is cut at the current year, so the file may regenerate: the first request
+ * after 86400 s triggers it, and that request still gets the old file. The page has its own
+ * cache entry, so around 1 January the page and its file can end Perez's and Turchin's curves
+ * one year apart until both have regenerated (Codex r1 on ae42eee; a declared limit).
+ */
 export const revalidate = 86400;
 
 export function generateStaticParams() {

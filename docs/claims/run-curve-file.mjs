@@ -22,7 +22,7 @@
 // a person (the frames are judged by eye, saved under tmp/curve-file/); viewers other than Chromium;
 // the PNG button on a browser that refuses canvas export. Run it through heavy-run.mjs.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -126,7 +126,8 @@ async function legs(codes) {
     }
     codes.frames = 0;
 
-    // The PNG the button saves, on one hatched page and one with no hatch.
+    // The PNG the button saves, on two pages (both hatched: every paired verdict is
+    // not testable on 2026-11-30, so no unhatched case exists to sample).
     let pngFails = 0;
     for (const slug of ["khaldun", "kondratiev"]) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
@@ -214,7 +215,14 @@ try {
     if (!LIVE) {
       let textFails = 0;
       for (const c of list) {
-        await run(`snap build /cycles/${c.slug}`, [script("check-rendered-text.mjs"), "snap", `${BASE}/cycles/${c.slug}`, snapFile(c.slug, "after")]);
+        // A failed snap must not leave an earlier run's file to compare (Codex r1 on ae42eee).
+        rmSync(snapFile(c.slug, "after"), { force: true });
+        const snapCode = await run(`snap build /cycles/${c.slug}`, [script("check-rendered-text.mjs"), "snap", `${BASE}/cycles/${c.slug}`, snapFile(c.slug, "after")]);
+        if (snapCode !== 0 || !existsSync(snapFile(c.slug, "after"))) {
+          console.log(`text ${c.slug}: the build snapshot failed (exit ${snapCode}) -> FAIL`);
+          textFails++;
+          continue;
+        }
         const { added, removed } = multisetDelta(readFileSync(snapFile(c.slug, "before"), "utf8"), readFileSync(snapFile(c.slug, "after"), "utf8"));
         const expected = c.paired ? ["Curve PNG ↓", "Curve SVG ↓"] : [];
         const ok = removed.length === 0 && JSON.stringify([...added].sort()) === JSON.stringify(expected);

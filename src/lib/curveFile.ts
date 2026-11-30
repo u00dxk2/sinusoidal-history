@@ -49,10 +49,15 @@ export function curveFileWords(
     title: cycle.name,
     // The page's own caption under its figure (CycleCurveFigure figcaption).
     subtitle: `Reference peak ${cycle.reference_peak_year} · period ${cycle.period_years} years`,
-    curveKey: `${cycle.period_years}-year sinusoid`,
+    // Off the page, the record strip under a curve can read as the curve fitted to it
+    // (Codex r1 on ae42eee: Modelski's 1945 peak sits on the record's maximum). The curve
+    // is drawn from the stored period and peak alone (sampleDrawnPeriod), never from the data.
+    curveKey: `${cycle.period_years}-year sinusoid drawn by this site, not fitted to the record`,
     peakKey: `reference peak ${cycle.reference_peak_year}`,
     recordKey: judged ? `${judged.keyName}, drawn below on its own scale` : null,
-    hatchKey: hatched ? "years missing from the record" : null,
+    // Not the page's "years missing from the record": off the page "the record" reads as the
+    // whole paired file, and Turchin's has five points before its 1913 cut (Codex r1).
+    hatchKey: hatched ? "years before the record drawn here begins" : null,
     credit: series ? `Data: ${seriesCredit(series)}` : null,
     license: series ? `Data license: ${series.license}` : null,
     address: `${SITE_NAME} · ${SITE_DOMAIN}${cycleRoutePath(cycle)}`,
