@@ -117,3 +117,17 @@ ACTION: COMPLETED · item I-096 · P3 ba27255a. The manager review (c975362e) re
   - About 2027-01-20: the 60-day baseline.
 - **Codex:** 2 calls today (r1 on ae42eee, r2 on 35bc3a2), both gpt-6.2-sol at effort high, read-only, banner checked. Dispositions: `docs/claims/2026-11-30-codex-i096-curve-file.md`.
 - **Primer:** `docs/cold-starts/2026-11-30.md` (banner 1,220 characters).
+- **Day's record (close-session, 11:00 MT):**
+  - **Shipped live:** 35f612b (the change is ae42eee, 35bc3a2 and 35f612b).
+    - What a user can do: on 9 cycle pages, save the page's figure as an SVG or PNG.
+    - Proved live by `run-curve-file.mjs --origin https://sinusoidalhistory.com`: RESULT PASS, 9 files at 200 `image/svg+xml` 1200x606, 404 on the unpaired page, the PNG 2400x1212, folds 13 of 13.
+    - Drift reads in-sync. Held commits: none.
+  - **Codex r1 on ae42eee** (91,062 tokens): "Request changes for rollover parity and clearer detached-file wording. I-096's live close condition remains unverified."
+  - **Codex r2 on 35bc3a2** (88,264 tokens): "Pass on static review. Both keys hold across all nine files, and the PNG fallback message is the only non-blocking finding."
+  - **David cards answered today for this lane:** none.
+  - **Engineering zero:** 0 findings, 0 unreadable (`check-engineering-zero --project sinusoidal-cycles`, after the last push).
+  - **Orchestrator notes:**
+    - P1 review 2df607f8: items 9-12, all met live.
+    - P3 review c975362e: close I-096 and date I-097's read, both done in 78497b5.
+    - P5 ack 2d5c1e69: I-097 now names the owner of the path leg and its order, in 34a729e.
+  - **Permission classifier:** no action was refused today. A hook did refuse one: the inline-corruption guard refused one `git commit -m` with an inline multi-line message, which was re-run as a here-string.
