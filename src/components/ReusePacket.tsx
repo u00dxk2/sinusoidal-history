@@ -51,9 +51,15 @@ function saveBlob(blob: Blob, filename: string) {
 export function FigureDownloads({
   svgHref,
   slug,
+  label = "Figure",
+  fileStem = "spectral",
 }: {
   svgHref: string;
   slug: string;
+  /** The links' first word: "Figure" for the spectral figure, "Curve" for the cycle's own (I-096). */
+  label?: string;
+  /** The saved files' suffix: <slug>-<fileStem>.svg / .png. */
+  fileStem?: string;
 }) {
   const [pngState, setPngState] = useState<"idle" | "working" | "failed">(
     "idle"
@@ -62,7 +68,7 @@ export function FigureDownloads({
   async function downloadPng() {
     setPngState("working");
     try {
-      saveBlob(await svgToPngBlob(svgHref), `${slug}-spectral.png`);
+      saveBlob(await svgToPngBlob(svgHref), `${slug}-${fileStem}.png`);
       setPngState("idle");
     } catch {
       setPngState("failed");
@@ -76,13 +82,13 @@ export function FigureDownloads({
   return (
     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-0 text-[12px] uppercase tracking-[0.16em] font-mono [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-11 [&_button]:inline-flex [&_button]:items-center [&_button]:min-h-11 [&_button]:uppercase">
       <li>
-        <a href={svgHref} download={`${slug}-spectral.svg`} className={LINK_CLASS}>
-          Figure SVG ↓
+        <a href={svgHref} download={`${slug}-${fileStem}.svg`} className={LINK_CLASS}>
+          {label} SVG ↓
         </a>
       </li>
       <li>
         <button type="button" onClick={downloadPng} className={LINK_CLASS}>
-          {pngState === "working" ? "Rendering…" : "Figure PNG ↓"}
+          {pngState === "working" ? "Rendering…" : `${label} PNG ↓`}
         </button>
         {pngState === "failed" && (
           <span className="ml-2 normal-case tracking-normal text-ink-soft">

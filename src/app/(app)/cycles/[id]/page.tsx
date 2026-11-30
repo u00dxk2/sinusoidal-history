@@ -29,6 +29,7 @@ import { CopyAttribution, FigureDownloads } from "@/components/ReusePacket";
 import WorkedExample from "@/components/WorkedExample";
 import FigureScroller from "@/components/FigureScroller";
 import CurveFigure from "@/components/CycleCurveFigure";
+import { curveFilePath } from "@/lib/curveFile";
 import { DEFAULT_YEAR_RANGE, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 import {
   SPECTRAL_STATE_LABELS,
@@ -672,6 +673,16 @@ export default async function CyclePage({ params }: Params) {
                 </li>
               )}
             </ul>
+            {/* The figure above as a file to keep, with its years, key, credit and
+                address drawn inside it (I-096). Only where the figure draws the record. */}
+            {judged && overlay.length > 1 && (
+              <FigureDownloads
+                svgHref={curveFilePath(cycle)}
+                slug={cycleSlug(cycle)}
+                label="Curve"
+                fileStem="curve"
+              />
+            )}
           </div>
         </section>
       )}
