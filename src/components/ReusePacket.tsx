@@ -95,7 +95,8 @@ export function FigureDownloads({
         </button>
         {pngState === "failed" && (
           <span className="ml-2 normal-case tracking-normal text-ink-soft">
-            PNG export failed — the SVG link still works.
+            {/* No promise about the SVG link: both use the same URL (Codex r2, I-096). */}
+            PNG export failed.
           </span>
         )}
       </li>
