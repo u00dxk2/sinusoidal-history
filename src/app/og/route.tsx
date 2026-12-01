@@ -3,7 +3,7 @@ import { cycles } from "@/data/cycles";
 import type { Cycle } from "@/data/types";
 import { sampleDrawnPeriod } from "@/lib/cycleMath";
 import { clampCycleOverride } from "@/lib/cycleOverrides";
-import { cardCurve } from "@/lib/cardCurve";
+import { cardCurve, cardRecordStats } from "@/lib/cardCurve";
 import {
   CALIBRATED_CARD_NOTE,
   MAIN_CARD_EYEBROW,
@@ -15,7 +15,6 @@ import {
   confidenceLabel,
   cycleTheorist,
   findCycleBySlug,
-  seriesForCycle,
 } from "@/lib/cycleRoutes";
 import {
   DEFAULT_YEAR_RANGE,
@@ -303,7 +302,6 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
  * SVG rather than inline SVG elements, which Satori renders reliably.
  */
 function cycleCard(cycle: Cycle) {
-  const series = seriesForCycle(cycle);
   const theorist = cycleTheorist(cycle);
   const subtitle = cycle.name.includes("—")
     ? (cycle.name.split("—")[1]?.trim() ?? "")
@@ -315,10 +313,7 @@ function cycleCard(cycle: Cycle) {
   const stats: [string, string][] = [
     ["Period", `${cycle.period_years} years`],
     ["Reference peak", String(cycle.reference_peak_year)],
-    [
-      "Paired data",
-      series ? (series.legend_short ?? series.name) : "None this round",
-    ],
+    ...cardRecordStats(cycle),
   ];
 
   return new ImageResponse(

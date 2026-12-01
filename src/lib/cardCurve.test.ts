@@ -8,7 +8,9 @@ import {
   CARD_CURVE_HEIGHT_PAIRED,
   CARD_CURVE_WIDTH,
   cardCurve,
+  cardRecordStats,
 } from "@/lib/cardCurve";
+import { judgedCut } from "@/lib/testedSeries";
 import { FIGURE_WIDTH } from "@/lib/curveGeometry";
 import { seriesForCycle } from "@/lib/cycleRoutes";
 import { DEFAULT_YEAR_RANGE } from "@/lib/siteConfig";
@@ -96,6 +98,30 @@ describe("I-098: the per-cycle share card's curve", () => {
       // The strip is the judged record (a cut on Kondratiev and Turchin), and the key names it.
       expect(keys.recordKey, cycle.id).toBe(`${judgedRecord(cycle)!.keyName}, drawn below on its own scale`);
     }
+  });
+
+  it("names the drawn cut in the stats where the verdict counts one, as the page does (Codex r1)", () => {
+    const withCut: string[] = [];
+    for (const cycle of cycles) {
+      const stats = cardRecordStats(cycle);
+      const series = seriesForCycle(cycle);
+      expect(stats[0], cycle.id).toEqual([
+        "Paired data",
+        series ? (series.legend_short ?? series.name) : "None this round",
+      ]);
+      const cut = judgedCut(series?.id, spectralVerdictForCycle(cycle.id)?.series_id);
+      if (cut) {
+        withCut.push(cycle.id);
+        expect(stats[1], cycle.id).toEqual(["Judged on", cut.judgedOn]);
+        // The strip's key names that same cut.
+        expect(cardCurve(cycle, YEAR, "#000").keys?.recordKey, cycle.id).toBe(
+          `${cut.name}, drawn below on its own scale`,
+        );
+      } else {
+        expect(stats, cycle.id).toHaveLength(1);
+      }
+    }
+    expect(withCut).toEqual(["kondratiev", "turchin"]);
   });
 
   it("makes no verdict or testability claim and says nothing about the present", () => {

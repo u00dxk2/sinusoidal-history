@@ -5,6 +5,23 @@ import { seriesForCycle } from "@/lib/cycleRoutes";
 import { DEFAULT_YEAR_RANGE } from "@/lib/siteConfig";
 import { spectralVerdictForCycle } from "@/lib/spectral";
 import { chartLinePoints, judgedRecord } from "@/lib/seriesOverlay";
+import { judgedCut } from "@/lib/testedSeries";
+
+/**
+ * The card's record stats, the same pair the page's stats line carries (cycles/[id]/page.tsx,
+ * "Paired data" and "Judged on"). Where the verdict counts a different cut of the paired series
+ * (Kondratiev, Turchin), the strip draws that cut, so the card names it beside "Paired data";
+ * without it the big "TFP growth · 5-yr" read as the name of an annual line (Codex r1 on I-098).
+ */
+export function cardRecordStats(cycle: Cycle): [string, string][] {
+  const series = seriesForCycle(cycle);
+  const stats: [string, string][] = [
+    ["Paired data", series ? (series.legend_short ?? series.name) : "None this round"],
+  ];
+  const cut = judgedCut(series?.id, spectralVerdictForCycle(cycle.id)?.series_id);
+  if (cut) stats.push(["Judged on", cut.judgedOn]);
+  return stats;
+}
 
 /**
  * The share card's curve (/og?cycle=<slug>, I-098): the page figure's own geometry
