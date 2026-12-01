@@ -993,7 +993,7 @@
       "hypothesis": "David's ruling on I-013 (board card c55395fc, 2026-10-03T17:10:23Z, verbatim in docs/answers/2026-10-03.md): \"Wording only for 2026. Keep the band; make the line say why. Revisit the band for the 2027 edition.\" The 2026 fix (b26cb2c, 8b28be4, 12c21f3) explains the band on each row near a turning point; it does not change it. /state/2027 renders by itself on 2027-01-01 UTC (parseYear in src/app/(app)/state/[year]/page.tsx), and a state-2027.csv would be frozen at publication, so the band question has to be put to David before then. Evidence to bring: W-004's cold-walk answer (2026-10-07) on whether Rising and Peaking near the top now read as one rule, and any later walk.",
       "onTrigger": "On 2026-12-01: file a needs-decision card to David with the options (keep ±3% of a period; a fixed width in years; a cos threshold) and, for each, which 2027 rows change label and what it does to /methods, /api/v1/state and the chart. Changing PEAK_BAND/TROUGH_BAND changes the stated method and the API: it is David's decision, never the lane's. state-2026.csv stays frozen whatever is chosen.",
       "closeWhen": "David has ruled on the band for the 2027 edition and the ruling is banked verbatim in a dated answers file; if it changes, the change is shipped and /methods plus public/methods.md say so before /state/2027 is frozen.",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -1012,7 +1012,10 @@
         "12c21f3"
       ],
       "created": "2026-10-03",
-      "updated": "2026-10-03"
+      "updated": "2026-12-01",
+      "closedAt": "2026-12-01",
+      "lastEvaluated": "2026-12-01",
+      "notes": " | 2026-12-01 (P5): closed as superseded by I-061 (hygiene draft ACCEPTED). David's I-061 ruling, 2026-10-21, verbatim in AGENTS.md: \"one wave per cycle, stop at today, retire the yearly state pages\". /state/<year> redirects to /cycles (5b2e7c9) and the phase classifier that applied the band was deleted (a327700); Grep PEAK_BAND|TROUGH_BAND over C:/dev/skylark/sinusoidal-cycles/src = 0 matches. No 2027 edition renders, so the band question has no surface to change, and no card was filed: it would ask David to rule on a page he retired. This close rests on the I-061 ruling, not on a band ruling."
     },
     {
       "id": "I-026",
@@ -1541,23 +1544,24 @@
       "identified": "2026-10-13",
       "hypothesis": "Found by two cold walkers on 2026-10-13 (docs/walks/2026-10-13-i041.md, walk B and walk C: 'a 84-year claim (y 512, y 3532) should be an 84-year claim'). The lane-fixable instances were fixed at the 2026-10-13 close with one shared helper (src/lib/article.ts): the 'Does it hold up?' box (page.tsx:287), the figure aria-label (page.tsx:959), the /state reason line (stateOfCycles.ts:219), and Modelski's meta description, which read 'An 110-year'. The remaining instance is generated text inside public/data/spectral/verdicts.json, which is manifest-frozen (AGENTS.md: never hand-edit verdicts.json). The fix is in scripts/spectral_verdict.py's lay_text template, and it ships only with the next re-freeze (--write-manifest, --selftest, --run, re-commit public/data/spectral/).",
       "closeWhen": "A spectral re-freeze ships and live /cycles/strauss-howe has no 'a 84-year' anywhere in its rendered text; or a recorded decision that no re-freeze is coming and the slip stays.",
-      "nextEvaluation": "2026-12-01",
+      "nextEvaluation": "2026-12-15",
       "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https://sinusoidalhistory.com/cycles/strauss-howe C:/dev/skylark/sinusoidal-cycles/tmp/i042-strauss.txt",
       "waitJustification": {
         "unWaitOn": "the next spectral re-freeze (any cycle, pairing, period or inference-CSV change: AGENTS.md 'The spectral verdict is manifested')",
         "loadBearing": "verdicts.json and its lay_text are manifest-frozen; a hand edit breaks the sha-pinned manifest the run enforces",
         "owner": "sinusoidal-cycles"
       },
-      "notes": "2026-10-13 (P5 close, day round): minted as residue disposition (2) of manager review 091238b5. Dated with I-025 (2026-12-01), the other row that waits on a /state or spectral freeze.",
+      "notes": "2026-10-13 (P5 close, day round): minted as residue disposition (2) of manager review 091238b5. Dated with I-025 (2026-12-01), the other row that waits on a /state or spectral freeze.\n\n | 2026-12-01 (P5): re-dated 12-01 -> 12-15 (hygiene draft ACCEPTED). --run I-042 exit 0; live /cycles/strauss-howe snapshot line 106 still reads 'before testing a 84-year claim' (frozen lay_text); no spectral re-freeze is scheduled. The date is the next honest look, not a trigger.",
       "created": "2026-10-13",
-      "updated": "2026-10-13",
+      "updated": "2026-12-01",
       "readCommandLastRun": "2026-12-01T15:50:11.411Z",
       "readCommandLastExit": 0,
       "readCommandLastDurationMs": 2242,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "64255973a89d55df"
-      }
+      },
+      "lastEvaluated": "2026-12-01"
     },
     {
       "id": "I-043",
@@ -2285,18 +2289,19 @@
       "identified": "2026-10-31",
       "description": "I-072 (34f2e56, live 1b0681e6) removed the selection-effect explanation from every site surface, because the cycles.json rationales record where each anchor came from, not a selection rule (Codex r2 on I-063: UNVERIFIABLE). CITATION.cff still carries it: line 21, abstract, 'it makes the role of calibration, theorist motivation, and selection effect visible by construction', and line 34, keyword 'selection effect'. CITATION.cff is outward metadata: GitHub's 'Cite this repository' box reads it from main, and Zenodo reads it at the next tagged release.",
       "closeWhen": "CITATION.cff's abstract no longer claims the site makes a selection effect visible (it states what the site shows: calibration and peak-year choice), the keyword is dropped or justified, and a claims pass by the other model family returns no REFUTED-AS-WRITTEN; or a recorded decision that the line stays.",
-      "nextEvaluation": "2026-12-01",
+      "nextEvaluation": "2026-12-08",
       "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n -i \"selection effect\" -- CITATION.cff",
-      "notes": "2026-10-31 (P5): minted on the manager review (a1ed6b53, SUGGESTION: 'give it a dated row of its own'). Trigger: the next Zenodo release, or 2026-12-01, whichever comes first. Not changed on 10-31: it is outward archive metadata and a change carries its own claims pass.",
+      "notes": "2026-10-31 (P5): minted on the manager review (a1ed6b53, SUGGESTION: 'give it a dated row of its own'). Trigger: the next Zenodo release, or 2026-12-01, whichever comes first. Not changed on 10-31: it is outward archive metadata and a change carries its own claims pass.\n\n | 2026-12-01 (P5): re-dated 12-01 -> 12-08 (hygiene draft ACCEPTED). --run I-073 exit 0: CITATION.cff:21 and :34 still say 'selection effect'. Not fixed today: the share card was the day's work, and the fix needs its own Codex claims pass. Drafted replacement for lines 20-21, from public/about.md:21: 'it shows how much each curve's fit to data depends on the reference peak year chosen for it.'; drop the line-34 keyword.",
       "created": "2026-10-31",
-      "updated": "2026-10-31",
+      "updated": "2026-12-01",
       "readCommandLastRun": "2026-12-01T15:50:24.101Z",
       "readCommandLastExit": 0,
       "readCommandLastDurationMs": 1640,
       "readCommandLastOutputRef": {
         "lines": 2,
         "sha256": "426b6423c2c36989"
-      }
+      },
+      "lastEvaluated": "2026-12-01"
     },
     {
       "id": "I-074",
@@ -2853,7 +2858,7 @@
     {
       "id": "I-098",
       "title": "The per-cycle share card (/og?cycle=<slug>) draws the curve with no record under it; the page and the curve file draw both",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P2",
       "owner": "sinusoidal-cycles",
@@ -2862,9 +2867,11 @@
       "hypothesis": "The share card is what a friend sees first when a cycle page is sent to them. It draws curveDataUri(cycle) (src/app/og/route.tsx:562-589): one period, a peak marker and a midline, and no record, although its 'Paired data' stat names one. The page figure and the curve file (I-096) draw the curve and the record's own strip from curveGeometry (src/lib/curveGeometry.ts:23). Drawing the strip on the card through the same function shows the friend what the site compares, not a wave alone. Demand is UNMEASURED: no client analytics; whether crawl-read.mjs can see link-preview fetches of /og is UNREAD.",
       "closeWhen": "On production /og?cycle=<slug> draws the record strip under the curve on the 9 paired cycles and the curve alone on turchin-fathers-sons, 1200x630, no clipped text (frames read); a test pins the card's polylines to curveGeometry's and is red-armed; no new verdict or present-position words; Codex code review and claims pass dispositioned; CI green and drift in-sync on the shipped sha.",
       "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n -c \"curveGeometry\" -- src/app/og/route.tsx src/lib/curveFile.ts src/components/CycleCurveFigure.tsx — route.tsx absent from the output (0) on 2026-12-01; curveFile.ts 3 and CycleCurveFigure.tsx 3 are the positive controls",
-      "notes": "2026-12-01 (P1): minted when P1 selected it. Origin: the 11-30 manager review's SUGGESTION (c975362e) and the 11-30 retro Q10 lead (a). Packet: docs/daily/2026-12-01-prelaunch.md, Recommendation.",
+      "notes": "2026-12-01 (P1): minted when P1 selected it. Origin: the 11-30 manager review's SUGGESTION (c975362e) and the 11-30 retro Q10 lead (a). Packet: docs/daily/2026-12-01-prelaunch.md, Recommendation. | 2026-12-01 (P5): closed; closeWhen met live at 149f0559, 2026-12-01T16:45Z. node fetch of /og?cycle=<slug> on all 10 cycles: 200 image/png 1200x630 for a Chrome UA, Twitterbot/1.0 and facebookexternalhit/1.1 (same bytes, cf-cache-status DYNAMIC). Live frames read by eye: Kondratiev draws the strip, both keys and \"Judged on: Annual figures\"; turchin-fathers-sons draws the curve alone. check-deployed-sha-drift --service sinusoidal-history: in-sync live 149f0559 = head; CI ci.yml green on 149f055914. Tests: cardCurve.test.ts 5/5 (drawing test red-armed by an sy skew, khaldun failed; Judged-on test red-armed at the close by swapping judgedOn for name, kondratiev failed; both restored). Codex r1 on 6bfa40d REQUEST CHANGES (1 Medium fixed in 149f055), r2 on 149f055 PASS. Commits 6bfa40d, 149f055; report ec29d33; P3 bus message f079a76d-c3e3-4a97-8af8-eaace8d3024f; manager review bus message 000deb3f-17b7-494e-b950-c6f641f2afae, COMPLETED. The encounter read (link-preview bot fetches of /og?cycle=) lives on I-097, dated 2026-12-16.",
       "created": "2026-12-01",
-      "updated": "2026-12-01"
+      "updated": "2026-12-01",
+      "closedAt": "2026-12-01",
+      "lastEvaluated": "2026-12-01"
     }
   ],
   "knownPatterns": [

@@ -91,3 +91,21 @@
 - Codex at P1: 0 calls (probe GREEN on the kickoff; declined, because nothing needs review before P3). At P3: 2 calls (r1 on 6bfa40d, r2 on 149f055), both reviews.
 - Hygiene helper: dispatched at P3 start. Draft `tmp/hygiene-draft-sinusoidal-cycles-2026-12-01.md`, 3 drafts (I-025 close as superseded, I-042 re-date, I-073 re-date with replacement text), no production lines, engineering-zero 0 findings.
 - Heavy-gate: typecheck waited 4m35s; the test-and-render batch 12m07s; lint 4m33s. The short lane ran the first test runs and one lint at once; the lint overran its 60s declaration (held 1m40s, MIS-DECLARED).
+
+### Close
+
+- ACTION: COMPLETED · item I-098 · P3 f079a76d. The acceptance in force (the P1 packet plus the review's "not fitted" key) was met live at 149f0559 (manager review 000deb3f, COMPLETED).
+- Since the P3 post: the manager review's SUGGESTION is done. The "Judged on" test was red-armed by swapping `judgedOn` for `name`, which failed on kondratiev ("expected 'Annual figures'"). It was restored, and the test went back to 5 of 5, with `src` clean.
+- Hygiene draft, 3 lines, all ACCEPTED:
+  - I-025 closed as superseded by I-061, with no card.
+  - I-042 re-dated to 2026-12-15 (still "a 84-year" on live strauss-howe, waits on a re-freeze).
+  - I-073 re-dated to 2026-12-08 (CITATION.cff still says "selection effect"; the drafted replacement text is on the row).
+  - READ-MUTATED: none. check-wait-justification: PASS, 0 warn. check-engineering-zero: PASS, 0 findings, 0 unreadable.
+- Ledger delta:
+  - I-098 minted and closed (live read).
+  - I-025 closed.
+  - I-042 and I-073 re-dated.
+  - I-097 gained the link-preview leg and today's probe windows.
+- Due gates: `check-due-gates-dispositioned` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-01, 3 rows).
+- Pending reads: 2026-12-02 I-086, I-087, I-071 · 2026-12-08 I-073 · 2026-12-15 I-042 · 2026-12-16 I-091, I-094, I-095, I-097 · about 2027-01-20 the 60-day baseline.
+- The receipt is unchanged from the P3 post (f079a76d). The encounter stays blind until I-097's leg is built.
