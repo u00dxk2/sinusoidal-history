@@ -1,0 +1,8 @@
+# read-output sidecar for I-073 — written by check-due-gates-dispositioned --run
+# readCommand: git -C C:/dev/skylark/sinusoidal-cycles grep -n -i "selection effect" -- CITATION.cff
+# ran: 2026-12-01T15:50:24.101Z · exit: 0
+# lines: 2 · sha256: 426b6423c2c36989 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+CITATION.cff:21:  selection effect visible by construction. Data sources are documented on
+CITATION.cff:34:  - selection effect

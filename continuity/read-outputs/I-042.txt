@@ -1,0 +1,7 @@
+# read-output sidecar for I-042 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https://sinusoidalhistory.com/cycles/strauss-howe C:/dev/skylark/sinusoidal-cycles/tmp/i042-strauss.txt
+# ran: 2026-12-01T15:50:11.411Z · exit: 0
+# lines: 1 · sha256: 64255973a89d55df (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+snap: https://sinusoidalhistory.com/cycles/strauss-howe -> C:/dev/skylark/sinusoidal-cycles/tmp/i042-strauss.txt (135 lines)
