@@ -3,6 +3,7 @@ import { cycles } from "@/data/cycles";
 import type { Cycle } from "@/data/types";
 import { sampleDrawnPeriod } from "@/lib/cycleMath";
 import { clampCycleOverride } from "@/lib/cycleOverrides";
+import { cardCurve } from "@/lib/cardCurve";
 import {
   CALIBRATED_CARD_NOTE,
   MAIN_CARD_EYEBROW,
@@ -309,6 +310,7 @@ function cycleCard(cycle: Cycle) {
     : "";
   const idx = cycles.findIndex((c) => c.id === cycle.id) + 1;
   const holdsUp = holdsUpCard(cycle);
+  const curve = cardCurve(cycle, new Date().getUTCFullYear(), RULE);
 
   const stats: [string, string][] = [
     ["Period", `${cycle.period_years} years`],
@@ -405,9 +407,41 @@ function cycleCard(cycle: Cycle) {
             paddingBottom: 8,
           }}
         >
-          {/* Satori renders a plain <img>; next/image has no meaning here. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={curveDataUri(cycle)} width={1088} height={148} alt="" />
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            {/* Satori renders a plain <img>; next/image has no meaning here. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={curve.uri} width={curve.width} height={curve.height} alt="" />
+            {/* The record under the curve, and what each line is (I-098). The same two
+                reviewed lines the curve file carries: off the page, a record under a
+                curve reads as a fit unless something says it is not. */}
+            {curve.keys ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  height: 18,
+                  fontSize: 13,
+                  color: INK_SOFT,
+                  fontFamily: "system-ui, -apple-system, sans-serif",
+                }}
+              >
+                <div style={{ display: "flex", width: 18, height: 3, background: curve.keys.curveColor }} />
+                <div style={{ display: "flex" }}>{curve.keys.curveKey}</div>
+                <div
+                  style={{
+                    display: "flex",
+                    width: 18,
+                    height: 2,
+                    marginLeft: 14,
+                    background: curve.keys.recordColor,
+                    opacity: 0.75,
+                  }}
+                />
+                <div style={{ display: "flex" }}>{curve.keys.recordKey}</div>
+              </div>
+            ) : null}
+          </div>
         </div>
 
         {/* Stats */}
@@ -552,40 +586,6 @@ function truncate(text: string, max: number): string {
   const cut = text.slice(0, max);
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:·\s]+$/, "")}…`;
-}
-
-/**
- * The cycle's one drawn period (cycleMath `drawnPeriod`, I-061) on the site's
- * 1600–2050 axis, as an inline data-URI SVG. It drew the repeating wave across
- * the whole axis until 2026-10-21.
- */
-function curveDataUri(cycle: Cycle): string {
-  const start = DEFAULT_YEAR_RANGE.start;
-  const end = DEFAULT_YEAR_RANGE.end;
-  const w = 1088;
-  const h = 148;
-  const pad = 12;
-
-  const points = sampleDrawnPeriod(cycle, start, end, new Date().getUTCFullYear(), 1).map(
-    (p) =>
-      `${(((p.year - start) / (end - start)) * w).toFixed(1)},${(h / 2 - p.value * (h / 2 - pad)).toFixed(1)}`
-  );
-
-  const peakX = ((cycle.reference_peak_year - start) / (end - start)) * w;
-  const inRange =
-    cycle.reference_peak_year >= start && cycle.reference_peak_year <= end;
-
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
-    `<line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="${RULE}" stroke-width="1" opacity="0.2"/>` +
-    (inRange
-      ? `<line x1="${peakX.toFixed(1)}" y1="0" x2="${peakX.toFixed(1)}" y2="${h}" stroke="${cycle.color}" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>` +
-        `<circle cx="${peakX.toFixed(1)}" cy="${pad}" r="4" fill="${cycle.color}"/>`
-      : "") +
-    `<polyline points="${points.join(" ")}" fill="none" stroke="${cycle.color}" stroke-width="2.5" stroke-linejoin="round"/>` +
-    `</svg>`;
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
 /** A row's one drawn period on the shared 1600–present axis, as a data-URI SVG. */
