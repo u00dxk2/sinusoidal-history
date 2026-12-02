@@ -2226,9 +2226,9 @@
       "notes": "2026-10-25 (day round 1, P5): minted at the close on the manager review's instruction (f845a41f). Folds two minor walk residuals (off-by-one year, no left axis label). The hint pill not returning after 'All' was NOT minted: it is dismissed once per browser by design (sh.brushHintSeen).\n\n2026-10-27 (light day, P5): readCommand run and stamped (continuity/read-outputs/). Not closed: this row's proof is a walk, a decision or a build, and none ran on David's light day (\"today is another light day please. save tokens.\"). Re-dated to 2026-10-28.\n\n2026-10-27 (close-session): moved 10-28 → 10-29 to break the due-date wall (continuity-check DUE_DATE_CONCENTRATION, 10 of 18 on 10-28). The five zoom-strip residuals (I-067..I-071) are one batch on one surface; they follow the 10-28 copy batch (I-065) rather than landing beside it.\n\n | 2026-10-29 (full day, P5): re-dated to 2026-11-04 on the hygiene draft (ACCEPTED). readCommand stamped: TimeRangeBrush.tsx:121-122 still rounds with Math.round(xScale.invert(...)). The row closes on two recorded decisions (snap drag ends; label the left edge), neither made yet.\n\n | 2026-11-04 (full day, P5): re-dated 11-04 → 11-18 on the hygiene draft (ACCEPTED). Read: --run I-071 exit 0, TimeRangeBrush.tsx:121-122 still rounds with Math.round(xScale.invert(...)). Neither decision (snap drag ends; label the left edge) is made; today's product change was W-005 and I-079.\n\n | 2026-11-18 (P5): re-dated 11-18 → 11-25 on the hygiene draft (ACCEPTED). Read: --run I-071 exit 0, TimeRangeBrush.tsx:131-132 still rounds with Math.round(xScale.invert(...)). Neither decision is made (snap drag ends to round years; label the zoomed axis's left edge). Reason for the date: the strip sits on the home chart, which is HOLD until I-077/I-078's words land on 11-19 (SCREENS.md), and today's product change was I-087 batch 3. Owner sinusoidal-cycles; proof is a recorded decision.\n\n\n\n | 2026-11-25 (P5): re-dated 11-25 -> 12-02 (hygiene draft ACCEPTED). --run I-071 exit 0, TimeRangeBrush.tsx:131-132 still Math.round(xScale.invert(...)); neither decision (snap drag ends; label the zoomed axis's left edge) recorded. Not worked today.",
       "created": "2026-10-25",
       "updated": "2026-11-25",
-      "readCommandLastRun": "2026-12-02T16:02:31.111Z",
+      "readCommandLastRun": "2026-12-02T16:54:58.095Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 1810,
+      "readCommandLastDurationMs": 10347,
       "readCommandLastOutputRef": {
         "lines": 2,
         "sha256": "2b4c4237325dd883"
@@ -2639,7 +2639,17 @@
         "lines": 83,
         "sha256": "c1dba2bdeb4280d9"
       },
-      "lastEvaluated": "2026-11-25"
+      "lastEvaluated": "2026-11-25",
+      "readCommandLastTimeout": {
+        "at": "2026-12-02T17:00:02.558Z",
+        "capMs": 180000,
+        "bytesBeforeKill": 2379,
+        "command": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com"
+      },
+      "readCommandUnstampable": {
+        "at": "2026-12-02T17:00:02.558Z",
+        "reason": "over-cap 184265ms vs 180000ms — the child was KILLED at the cap after 184265ms with 2379 byte(s) of partial output. A partial capture is an UNFINISHED read, not a short one. Raise readCommandTimeoutMs (cap 600000ms), split the command, or make it cheaper."
+      }
     },
     {
       "id": "I-087",
@@ -2910,7 +2920,7 @@
     {
       "id": "I-100",
       "title": "With the design-pass flag on, the cycle page's figure key (CycleCurveFigure.tsx:241, data-key=\"paired-series\") gets no pass rule and falls back to Geist",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -2918,10 +2928,12 @@
       "description": "Surfaced by Codex r1 on 34ef00e (I-099, M2, DELIBERATE on the card). The key under the curve figure on /cycles/<slug> is a <p data-key=\"paired-series\"> inside the figure, which sits ABOVE #does-it-hold-up on non-claim pages, so none of globals.css's [data-dp] face rules reach it and it renders in the base Geist Sans with the flag on. The share card (I-099) sets the same key lines in Plex Sans Condensed 600 (keys are labels in the pass map), so page and card disagree. STATIC finding; the computed face on the live page is UNREAD.",
       "closeWhen": "On production with the flag on, the figure key on a paired /cycles/<slug> page computes to a pass face (scripts/check-pass-faces.mjs reads 0 off-face elements on that page, or a computed-style read of [data-key=\"paired-series\"]), with no change to the phone first-screen folds (check-entry-folds 13/13 at 320x568).",
       "nextEvaluation": "2026-12-04",
-      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com — read the off-face list for the figure key on a paired cycle page",
-      "notes": "2026-12-01 (P5 round 2): minted at the close on the manager review c3460211 ('give the figure-key row a date'). Dated 2026-12-04: first read whether check-pass-faces already counts the key (if it reads 0 off-face there, find why before fixing).",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com --cycles — the 10 cycle pages; 0 off-face runs is the pass (the default paths hold no cycle page)",
+      "notes": "2026-12-01 (P5 round 2): minted at the close on the manager review c3460211 ('give the figure-key row a date'). Dated 2026-12-04: first read whether check-pass-faces already counts the key (if it reads 0 off-face there, find why before fixing). | 2026-12-02 (P3): closed, live at 188416b4. The change is 2b74787, with the Codex fixes in 838f8e6 and a96bf4b; 188416b is an empty CI re-trigger after the GitHub Actions outage. Widened from the key to the whole figure, under [data-dp]: the ring caption and hatch label in Plex Sans Condensed 600 upright, the key in Plex Serif 400 upright. That is the manager review's HYPOTHESIS: the key is a sentence. It held, because /cycles/perez kept 0px at 320x568. So the page key (Serif) still differs from the share card's key (Condensed 600, I-099); DELIBERATE, since the card's keys are image labels and the page's is a sentence. Cost: /cycles/modelski at 320x568 went from 17px to 0px spare. Reads:\n- live before (pre-fix production): check-pass-faces --cycles FAIL 20 of 20 legs (10 Geist runs per paired page, 6 on turchin-fathers-sons);\n- live after: 19 of 20 PASS plus 1 load timeout, re-read PASS, so 20 of 20 with 0 off-face runs;\n- check-entry-folds 320x568: 13 of 13 live;\n- local flag-on 360x560 and 390x664: 13 of 13.\nCI ci.yml green on 188416b; drift in-sync, live 188416b4 = head. Codex gpt-6.2-sol read-only: r1 PASS with 2 Lows, r2 2 Lows, r3 PASS. readCommand now carries --cycles.",
       "created": "2026-12-01",
-      "updated": "2026-12-01"
+      "updated": "2026-12-02",
+      "closedAt": "2026-12-02",
+      "lastEvaluated": "2026-12-02"
     }
   ],
   "knownPatterns": [

@@ -2,6 +2,14 @@
 
 ## BLUF
 
+**Shipped: every cycle page's figure is now set in the site's own faces (I-100, live at 188416b4; the change is 2b74787).** Under the design-pass flag, which is on in production:
+- The ring caption ("Reference peak 1973 · period 54 years") and the hatch label ("years missing from the record") take Plex Sans Condensed 600. Before, they were Geist with a synthesised italic.
+- The key under the strip takes Plex Serif 400. Before, it was upright Geist.
+
+All three are upright now, and no word changed. On production, `check-pass-faces --cycles` went from FAIL on 20 of 20 legs to 0 off-face runs on 20 of 20. Every entry page still answers on a 320x568 first screen (13 of 13). The one cost: /cycles/modelski went from 17px to 0px spare there.
+
+A GitHub Actions major outage held the deploy. CI made no run for a96bf4b or for the re-trigger 188416b until GitHub's backlog cleared. The run then went green and Render deployed it. Nobody is measured seeing the change (no client analytics).
+
 **P1 picked the cycle-page figure's faces (I-100, widened).** With the design-pass flag on, which it is in production, every cycle page still draws three pieces of text under the curve in Geist, with a synthesised italic:
 - the figure key ("54-year sinusoid … A shape that looks alike is not a test.");
 - the peak-ring caption ("Reference peak 1973 · period 54 years");
@@ -11,6 +19,42 @@ The live `check-pass-faces` read on Kondratiev: 10 of 148 text runs are off the 
 
 ## What changed
 
+- **Shipped (P3, live at 188416b4): the curve figure in the pass faces (I-100, closed).**
+  - **Commits:**
+    - 2b74787 is the change: `src/app/globals.css` gains two rules under `[data-dp]`, and `scripts/check-pass-faces.mjs` gains `--cycles` (the 10 paths from `cycles.json`).
+    - 838f8e6 and a96bf4b are the Codex fixes.
+    - 188416b is an empty commit that re-triggered CI.
+  - **Faces:**
+    - The ring caption (`figcaption > .font-sans`) and the hatch label (`[data-key="missing-years"]`) take the display face at 600, upright, as the caption's axis years already did.
+    - The key (`[data-key="paired-series"]`) takes the text face at 400, upright.
+    - The manager review's HYPOTHESIS, Serif for the key because it is a sentence, held: /cycles/perez kept its fold (0px at 320x568, unchanged). So the page key (Serif) still differs from the share card's key (Condensed, I-099). That is DELIBERATE: the card's keys are image labels.
+  - **Before, on production:** `check-pass-faces https://sinusoidalhistory.com --cycles` read FAIL on 20 of 20 legs. Each of the 9 paired pages had 10 Geist runs (the key, the caption and the hatch label); turchin-fathers-sons had 6 (the caption). The three claim pages, where the figure sits below the verdict box, failed the same way, which confirms the P1 CSS hypothesis on all 10.
+  - **After, on a local flag-on build:** 20 of 20 PASS, 0 off-face runs, 2830 runs (the same count as before: no text added or lost). The default prose paths PASS.
+  - **Folds:** `check-entry-folds` 13 of 13 at 320x568, 360x560 and 390x664. /cycles/modelski at 320x568 went from 17px to 0px spare, because the Serif key wraps one more line; Perez stayed at 0px.
+  - **Frames read by eye** (1280 and 320): Kondratiev, Perez, Modelski, Turchin (claim page) and turchin-fathers-sons (caption only).
+  - **After, on production:**
+    - CI ci.yml green on 188416b.
+    - `check-deployed-sha-drift --service sinusoidal-history --wait`: in-sync, live 188416b4 = head.
+    - `check-pass-faces --cycles`: 19 of 20 PASS plus one load timeout (turchin-fathers-sons at 390x664). Re-read alone: PASS at both viewports. So 20 of 20 read 0 off-face.
+    - `check-entry-folds` 320x568: 13 of 13, the same spares as local.
+  - **Strings:** the diff touches no `.tsx` or `.ts` under `src` (`git diff --stat`: `globals.css` and the check script only), so the rendered text cannot change. The 2830-run count is the same before and after. The rendered-text gate was not run; this is by inspection.
+  - **Flag off:** every new selector starts with `[data-dp]`, which is absent without the flag.
+  - **Codex** (gpt-6.2-sol, read-only, banner workdir checked each round):
+    - r1 on 2b74787 (high): PASS with 2 Lows.
+      - `--cycles` with `--paths` let `--paths` win: CONFIRMED, fixed in 838f8e6.
+      - The comment and the message said all three were italic: CONFIRMED, corrected in 838f8e6 (the key was upright Geist).
+    - r2 on 838f8e6 (medium): REQUEST CHANGES, 2 Lows.
+      - A trailing or empty `--paths` slipped past the guard: CONFIRMED. This was the second round on the same parse, so the guard changed shape to a presence test in a96bf4b. Four edge cases reproduced, each exit 2.
+      - SCREENS.md repeated the italic error: CONFIRMED, fixed in a96bf4b.
+    - r3 on a96bf4b (low): PASS.
+  - **Red arm:** `node scripts/check-pass-faces.mjs https://sinusoidalhistory.com --cycles` against pre-fix production printed "RESULT: FAIL — 20 page/viewport leg(s) with text not drawn in the pass faces, or not loaded (exit 1)".
+  - **The CI outage:**
+    - GitHub created no run for a96bf4b, nor for the empty re-trigger 188416b. githubstatus.com, fetched at 17:58:50Z, read "Actions: major_outage (updated 12/02/2026 16:50:17)" and "Webhooks: degraded_performance".
+    - The orchestrator confirmed it fleet-wide (bus f85ba406).
+    - The run for 188416b was created later, stamped 17:52:05Z, and went green; Render then deployed it.
+    - The re-trigger commit was made before the status page was read. Once it had been read, no further re-trigger was pushed.
+  - **Ledger:** I-100 closed with the live reads. Its readCommand now carries `--cycles`: the old command read no cycle page and could not see this defect. SCREENS.md's cycle-page row names the figure text and the check.
+  - Receipt: USER-VISIBLE: on all 10 cycle pages, the curve figure's ring caption, hatch label and key are set in the site's Plex faces, upright, instead of Geist with a synthesised italic on the two labels — 2b74787 [proof: production check-pass-faces --cycles FAIL 20 of 20 legs (10 and 6 Geist runs) before → 0 off-face runs on 20 of 20 after; live 188416b4 = head, check-deployed-sha-drift in-sync] [coverage: Search Console page-only · last good read 2026-12-02 · founder+test excluded no] [exposure: blind — no client analytics or visitor instrument by standing choice; Search Console shows impressions, never a read · bug row I-087]
 - Section 0:
   - Primer: `docs/cold-starts/2026-12-01.md` (no 12-02 file). Its first action, the snapshot, matched: 3 due today (I-071, I-086, I-087).
   - Listener: 🟢 SSE alive. The session-start hook restarted the listener at 2026-12-02T15:33:07Z (pid 45628), followed by hello and a replay of 0. The loop is armed by `ScheduleWakeup`. All three waker rungs ran; rank 1 fired a wake-shorten for this kickoff and was relaunched.
