@@ -66,6 +66,12 @@ const NOT_FOUND = "/no-such-page-check-pass-faces";
 // figure's key, caption and hatch label sat in Geist under the flag and nothing counted them.
 // A cycle page's root is `data-dp=""`, so the prose-root check is dropped for these paths.
 const CYCLES = argv.includes("--cycles");
+// Codex r1 Low on 2b74787: with both, --paths won and the ten cycle pages were skipped while the
+// run still passed. They are alternatives, so the pair is refused before a browser starts.
+if (CYCLES && opt("--paths")) {
+  console.log("RESULT: CANNOT JUDGE — --cycles and --paths are alternatives; pass one (exit 2)");
+  process.exit(2);
+}
 const cyclePaths = () =>
   JSON.parse(readFileSync(new URL("../src/data/cycles.json", import.meta.url), "utf8"))
     .map((c) => `/cycles/${c.id.replace(/_/g, "-")}`)
