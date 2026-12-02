@@ -116,3 +116,31 @@ The packet as posted is `tmp/p1-packet-2026-12-02.md`. Its substance:
 - HEAD f7263e5 at P1. Live f7263e58.
 - Snapshot: `tmp/due-gates-snapshot.json` (3 due).
 - Live faces read: the JSON is at `C:\Users\david\AppData\Local\Temp\claude\17513fc36ecaa17b\41ea52f8-a69a-4589-86cc-1a9ee26c0597\scratchpad\pass-faces-live.json` (session scratch, not durable). The counts above are copied from it.
+
+### Close
+
+- ACTION: COMPLETED · item I-100 · P3 73acdd3a. The manager review (efce469e) read COMPLETED and found no defect in the shipped work.
+- **Since the P3 post:** the manager's drift read shows live a23e010c = head, which descends from 188416b4. Nothing user-facing changed after P3.
+- **Rendered-text gate (acceptance item 2):** not run, and replaced by inspection. The diff is CSS-only (`globals.css` and the check script, no `.tsx` or `.ts` under `src`), adds no `content:` or `text-transform` (the manager's read), and the 2830-run count is the same before and after.
+- **Hygiene draft:** 2 lines, both accepted.
+  - I-071 re-dated to 12-09. This is the sixth re-date, and its proof is a decision that is still not recorded.
+  - I-086: `readCommandTimeoutMs` set to 600000 (stored as a number; the first write stored it as a string, so I re-set it), and re-dated to 12-09.
+  - The helper's READ-MUTATED lines (`globals.css` and `check-pass-faces.mjs`) were this lane's own I-100 edits, as status 31aa0e32 said.
+  - Checks: wait-justification "RESULT: PASS — 35 of 109 row(s) carry `waitJustification`; 0 warn / 0 info"; engineering-zero "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable".
+  - The untracked `continuity/read-outputs/I-086.partial.txt` (the helper's timed-out read; its own header says it is not a reading) was deleted.
+- **Ledger delta:**
+  - I-100 closed in P3.
+  - I-087 re-dated to 12-09. Its notes name the Modelski fold cost (17px to 0px at 320x568) and the skipped text gate.
+  - Minted I-102, /poster into the pass, dated 12-09: it needs its own SVG runner.
+  - Minted I-103, /embed/docs into the pass, dated 12-14: a code face is decided first.
+  - SCREENS.md's Embed docs and Poster rows now carry those dates.
+- **Due gates:** `node C:/dev/skylark/skylark-site/scripts/check-due-gates-dispositioned.mjs` read "verdict: CLEAR — every gate due at Phase 0 was dispositioned", with "snapshot CURRENT: taken today (2026-12-02)".
+- **Pending reads:**
+  - 12-08: I-073.
+  - 12-09: I-071, I-086, I-087, I-102.
+  - 12-14: I-103.
+  - 12-15: I-042.
+  - 12-16: I-091, I-094, I-095, I-097.
+  - 12-17: I-101.
+  - About 2027-01-20: the 60-day baseline.
+- Receipt: P3's line stands; nothing in it changed.
