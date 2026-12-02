@@ -301,6 +301,31 @@ body {
   font-feature-settings: normal;
 }
 
+/* The curve figure's own text (I-100, 2026-12-02; src/components/CycleCurveFigure.tsx). It sits
+   above the verdict box on seven pages and below it on the three claim pages, so no rule above
+   reached it the same way on all ten, and its key, ring caption and hatch label were set in
+   Geist with a synthesised italic. Faces only: no word changes.
+   - The ring caption ("Reference peak 1973 · period 54 years") and the hatch label are labels, so
+     they take the display face at 600, upright, as the caption's start and end years already do
+     through `[data-dp] .font-mono`.
+   - The key under the strip is a sentence, so it takes the text face at 400, upright.
+   Check: node scripts/check-pass-faces.mjs <origin> --cycles. */
+[data-dp] figcaption > .font-sans,
+[data-dp] [data-key="missing-years"] {
+  font-family: var(--dp-display);
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings: normal;
+  font-feature-settings: "tnum" on, "kern" on;
+}
+[data-dp] [data-key="paired-series"] {
+  font-family: var(--dp-text);
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: normal;
+  font-feature-settings: "kern" on;
+}
+
 /* The prose pages (I-093, 2026-11-28): /methods, /about, /colophon, /cycles (2026-11-29), the 404
    and the error screen carry `data-dp="prose"`. The rules above list elements, and a list missed these pages'
    body text twice (batch 2 on 11-17, the I-092 correction on 11-27), so here the ROOT takes the

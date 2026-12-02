@@ -1,7 +1,9 @@
 // check-pass-faces.mjs (I-093, 2026-11-28): is every piece of text on the design pass's prose
 // pages DRAWN by a font file the pass ships, at a weight and slant it ships?
 //
-//   node scripts/check-pass-faces.mjs <origin> [--paths /cycles,/methods] [--json <file>]
+//   node scripts/check-pass-faces.mjs <origin> [--paths /cycles,/methods | --cycles] [--json <file>]
+//
+// --cycles reads the 10 cycle pages (I-100): run it beside the default prose paths.
 //
 // For each page and viewport it takes the page's `[data-dp]` root and every visible element in it
 // that has a non-whitespace text node of its own, wraps each such text node in a probe span, and
@@ -43,7 +45,7 @@
 // (docs/DESIGN.md, by hand), and a file NAMED "IBM Plex" that is not the shipped one
 // (scripts/build_plex_subsets.py --check owns the files). The 404 leg compares the final pathname
 // and status only.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const argv = process.argv.slice(2);
@@ -53,15 +55,24 @@ const opt = (name) => {
   return i > -1 ? argv[i + 1] : null;
 };
 if (!origin) {
-  console.log("usage: node scripts/check-pass-faces.mjs <origin> [--paths /cycles,/methods] [--json <file>]");
+  console.log("usage: node scripts/check-pass-faces.mjs <origin> [--paths /cycles,/methods | --cycles] [--json <file>]");
   process.exit(2);
 }
 // The prose pages that carry data-dp="prose", plus a path that 404s. /cycles joined on 2026-11-29
 // (I-093), once its first screen was re-fitted to keep its phone folds.
 const NOT_FOUND = "/no-such-page-check-pass-faces";
-const PATHS = (opt("--paths") ?? `/cycles,/methods,/about,/colophon,${NOT_FOUND}`).split(",");
-// The root value every default path must carry; any --paths drops the check unless --expect-root.
-const EXPECT_ROOT = opt("--expect-root") ?? (opt("--paths") ? "" : "prose");
+// --cycles (I-100, 2026-12-02): every /cycles/<slug> page, read from src/data/cycles.json (the
+// slug is the id with "_" as "-"). The default paths never held a cycle page, so the curve
+// figure's key, caption and hatch label sat in Geist under the flag and nothing counted them.
+// A cycle page's root is `data-dp=""`, so the prose-root check is dropped for these paths.
+const CYCLES = argv.includes("--cycles");
+const cyclePaths = () =>
+  JSON.parse(readFileSync(new URL("../src/data/cycles.json", import.meta.url), "utf8"))
+    .map((c) => `/cycles/${c.id.replace(/_/g, "-")}`)
+    .join(",");
+const PATHS = (opt("--paths") ?? (CYCLES ? cyclePaths() : `/cycles,/methods,/about,/colophon,${NOT_FOUND}`)).split(",");
+// The root value every default path must carry; --paths or --cycles drops the check unless --expect-root.
+const EXPECT_ROOT = opt("--expect-root") ?? (opt("--paths") || CYCLES ? "" : "prose");
 const EXPECT_FAMILY = opt("--expect-family") ?? "IBM Plex";
 // KNOWN_ABSENT: characters upstream IBM Plex Sans Condensed and Plex Serif do not carry (Δ φ ▾,
 // read in the I-092 work, scripts/build_plex_subsets.py). They always fall back, so they are
