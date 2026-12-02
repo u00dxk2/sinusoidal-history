@@ -144,3 +144,24 @@ The packet as posted is `tmp/p1-packet-2026-12-02.md`. Its substance:
   - 12-17: I-101.
   - About 2027-01-20: the 60-day baseline.
 - Receipt: P3's line stands; nothing in it changed.
+
+### Close-out
+
+- **Shipped live:** 188416b4 (the change is 2b74787). A reader on any cycle page now sees the chart's caption, hatch label and key in the same faces as the rest of the page. Proved live with `check-pass-faces https://sinusoidalhistory.com --cycles` (0 off-face on 20 of 20 legs) and `check-deployed-sha-drift` (in-sync).
+- **Held commits:** none.
+- **Codex runs** (all gpt-6.2-sol, read-only, workdir C:\dev\skylark\sinusoidal-cycles):
+
+  | Round | Reviewed | Effort | Verdict | Tokens used |
+  |---|---|---|---|---|
+  | r1 | 2b74787 | high | PASS (2 Lows) | 107,195 |
+  | r2 | 838f8e6 | medium | REQUEST CHANGES (2 Lows) | 54,213 |
+  | r3 | a96bf4b | low | PASS | 32,688 |
+
+- **David cards:** none answered or open for this lane.
+- **Orchestrator notes:**
+  - The P1 review's Serif HYPOTHESIS was measured and taken.
+  - The CI-incident note (f85ba406) matched my own diagnosis (0a739336); no further re-trigger was pushed.
+  - The P3 review's carries (the Modelski cost, the skipped text gate, the I-102 and I-103 dates) are in I-087 and in the ledger.
+- **Permission classifier:** refused nothing. One `npx eslint` from Bash parked for its 120s timeout and then exited 0.
+- **Engineering zero:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable" (`check-engineering-zero --project sinusoidal-cycles`), and 0 open Dependabot alerts by the direct API read.
+- Customer impact today: on every cycle page, the chart's labels and key now read in the site's own typefaces instead of a fallback font.
