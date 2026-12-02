@@ -181,3 +181,25 @@ Round 1 (I-098) shipped the record strip on the share card, live at 149f055. Rou
 - Due gates: `check-due-gates-dispositioned` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-01, 3 rows).
 - Pending reads: 2026-12-02 I-086, I-087, I-071 · 2026-12-08 I-073 · 2026-12-15 I-042 · 2026-12-16 I-091, I-094, I-095, I-097 · about 2027-01-20 the 60-day baseline.
 - The receipt is unchanged from the P3 post (f079a76d). The encounter stays blind until I-097's leg is built.
+
+### Close, round 2
+
+- ACTION: COMPLETED · item I-099 · P3 3de4c3e3. The acceptance in force (the round-2 packet as approved, 3b5489e7) was met live at b3bacfb3 (manager review c3460211, COMPLETED). Acceptance 1 read 0 for `route.tsx` because the faces live in `src/lib/ogFonts.ts` (3); I-099's readCommand points there.
+- Since the P3 post: nothing changed in code. Origin's head is 17c5ffe, the doc-only report commit, so the served code is b3bacfb's.
+- Hygiene draft (`tmp/hygiene-draft-sinusoidal-cycles-2026-12-01-r2.md`): 0 lines, so 0 accepted, 0 amended, 0 rejected. READ-MUTATED: none. check-wait-justification: PASS, 0 warn. check-engineering-zero: PASS, 0 findings. That covers Dependabot only; no Sentry project is registered for this lane.
+- Ledger delta:
+  - I-099 minted and closed. The encounter is blind until I-097's preview-bot leg, read 2026-12-16.
+  - I-100 minted, dated 2026-12-04: the page's figure key falls back to Geist under the flag.
+  - I-101 minted, dated 2026-12-17: an og:image version query, decided after I-097's read.
+  - I-097 gained this round's probe window.
+- Process slip, recorded: the first test batch (3 files, 16s) ran outside heavy-run.
+- Due gates: `check-due-gates-dispositioned` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-01, 3 rows).
+- Pending reads:
+  - 2026-12-02: I-086, I-087, I-071.
+  - 2026-12-04: I-100.
+  - 2026-12-08: I-073.
+  - 2026-12-15: I-042.
+  - 2026-12-16: I-091, I-094, I-095, I-097.
+  - 2026-12-17: I-101.
+  - About 2027-01-20: the 60-day baseline.
+- The receipt is unchanged from the P3 post (3de4c3e3).
