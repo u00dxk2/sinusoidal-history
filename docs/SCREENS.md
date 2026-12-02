@@ -30,7 +30,7 @@ moves into the system, and when a NEXT date passes.
 | Embed (iframe widget) | `/embed` (rewrite) | visitor on another site | One cycle or the overlay inside someone else's page | success | 2026-09-09 | NEXT 2026-11-24: it renders inside other sites, so a face change ships with its own check |
 | Embed docs | `/embed/docs` | visitor (site owners) | How to embed | success | 2026-10-21 | NEXT 2026-11-24 |
 | Poster | `/poster` | visitor | Printable chart | success | 2026-10-24 | NEXT 2026-11-24 |
-| Share image | `/og` | anyone a link is shared to | The preview card in chats and social posts | success | 2026-11-04 | NEXT 2026-11-24: changing it changes the preview of every link already shared, so it is decided on its own |
+| Share image | `/og` | anyone a link is shared to | The preview card in chats and social posts | success | 2026-12-01 (`og/route.tsx`, `lib/ogFonts.ts`) | DONE (flag on, I-099): the main card and the 10 cycle cards are set in the pass faces, Plex Sans Condensed 600 for titles, names, labels and keys, Plex Serif upright for prose, verdict lines and values, with no word changed. next/og has no system fonts, so before this every line drew in its one built-in sans. Flag off, all 11 PNGs are byte-identical to the cards before (sha256). Decided on its own: platforms keep an old preview until they re-fetch |
 | Retired yearly state pages | `/state`, `/state/<year>` | visitor with an old link | 308 redirect to `/cycles` (I-061) | redirect | `next.config.ts` | N/A (redirect) |
 | Markdown mirrors | `/about.md`, `/methods.md`, `/colophon.md` | agent | Plain-text copies of the prose pages | — | 2026-11-08 | N/A (text; kept in step with their pages, AGENTS.md) |
 | `llms.txt` | `/llms.txt` | agent | Site summary for LLM tools | — | 2026-11-15 | N/A (text) |
@@ -38,6 +38,8 @@ moves into the system, and when a NEXT date passes.
 | API | `/api/v1/cycles`, `/api/v1/series`; `/api/v1/state` answers 410 | agent | JSON | — | 2026-08-18, 2026-10-29 | N/A (JSON) |
 | robots, sitemap | `/robots.txt`, `/sitemap.xml` (`robots.ts`, `sitemap.ts`) | crawler | Crawl rules and the URL list | — | — | N/A (machine files) |
 | Favicon | `/favicon.ico` | visitor | Tab icon | — | — | N/A for tonight; no design-pass icon exists |
+
+**Counts (2026-12-01, after the share image, I-099):** 21 rows. DONE 11 · NEXT 3 (embed, embed docs, poster) · HOLD 0 · N/A 7 · UNREACHED 0.
 
 **Counts (2026-11-29, after /cycles joined the prose pages, I-093):** 21 rows. DONE 10 · NEXT 4 (embed, embed docs, poster, share image) · HOLD 0 · N/A 7 · UNREACHED 0.
 

@@ -2872,6 +2872,22 @@
       "updated": "2026-12-01",
       "closedAt": "2026-12-01",
       "lastEvaluated": "2026-12-01"
+    },
+    {
+      "id": "I-099",
+      "title": "The share card (/og, main + 10 cycle cards) is set in the site's Plex faces under the design-pass flag; before it, every line drew in next/og's one built-in sans",
+      "status": "open",
+      "type": "improvement",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-01",
+      "description": "Round 2 of 2026-12-01 (P1 d3d0a4dd, manager review APPROVE 3b5489e7). next/og draws text only with the fonts it is given and has no system fonts; src/app/og/route.tsx named Georgia and system-ui and passed no `fonts` option, so the title, values and the lines set italic all rendered in one upright built-in sans (frame tmp/og-cards/r2-kondratiev.png). The fix gives ImageResponse the site's own three Plex subsets (src/fonts, converted woff2 -> ttf because next/og reads ttf/otf/woff only, image-response.md:52) only when NEXT_PUBLIC_DESIGN_PASS_VARIANT=a, mapped as the flag-on pages map them (globals.css [data-dp]): display face for titles, names, labels, keys; text face upright for prose, verdict lines, values. src/lib/ogFonts.ts holds the map. SCREENS.md 'Share image' row, NEXT since 2026-11-24.",
+      "closeWhen": "On production with the flag on: /og and /og?cycle=<slug> for all 10 cycles answer 200 image/png 1200x630 to a Chrome UA, Twitterbot/1.0 and facebookexternalhit/1.1, and the frames read by eye show the Plex faces with no clipped text; check-deployed-sha-drift reads in-sync on the shipped sha; CI green.",
+      "nextEvaluation": "2026-12-01",
+      "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n -c \"ibm-plex\" -- src/app/og/route.tsx src/lib/ogFonts.ts src/lib/designPassFonts.ts — route.tsx absent (0) by design (the faces live in ogFonts.ts); ogFonts.ts 3 and designPassFonts.ts 3 are the positive reads",
+      "notes": "2026-12-01 (P3): minted at P3 as the P1 packet said. Local: flag off, all 11 PNGs byte-identical to before (sha256, tmp/og-r2/before-off vs after-off); flag on, all 11 change and all 11 frames were read by eye. src/lib/ogFonts.test.ts 4/4, red-armed by pointing the display face at its .woff2 (readUInt32BE 2001684018 = 'wOF2' vs 65536), restored 4/4. Font files 55,812 + 57,352 + 57,864 = 171,028 bytes.",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
     }
   ],
   "knownPatterns": [

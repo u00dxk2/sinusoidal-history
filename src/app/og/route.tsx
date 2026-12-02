@@ -10,6 +10,8 @@ import {
   holdsUpCard,
 } from "@/lib/holdsUp";
 import { ogMainStandfirst } from "@/lib/countWords";
+import { designVariant } from "@/lib/designPass";
+import { ogFaces, ogFontOptions } from "@/lib/ogFonts";
 import { customCard, memoCard } from "@/lib/ogCardCache";
 import {
   confidenceLabel,
@@ -33,6 +35,16 @@ const PAPER = "#fafaf6";
 const INK = "#1a1a1a";
 const INK_SOFT = "#4a4a48";
 const RULE = "#2a2a2a";
+
+// The card's faces (I-099). Flag off, F holds the strings the route used before and the card
+// is given no fonts, so it is unchanged; flag on, the site's own Plex faces (src/lib/ogFonts.ts).
+const VARIANT = designVariant();
+const F = ogFaces(VARIANT);
+/** Spread into ImageResponse's options: adds `fonts` only with the flag on. */
+function fontsOption() {
+  const fonts = ogFontOptions(VARIANT);
+  return fonts ? { fonts } : {};
+}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -121,7 +133,7 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
           padding: "44px 56px 36px 56px",
           display: "flex",
           flexDirection: "column",
-          fontFamily: "Georgia, 'Times New Roman', Times, serif",
+          fontFamily: F.serif,
         }}
       >
         {/* Eyebrow */}
@@ -134,8 +146,8 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
             letterSpacing: "0.36em",
             textTransform: "uppercase",
             color: INK_SOFT,
-            fontFamily: "system-ui, -apple-system, sans-serif",
-            fontWeight: 500,
+            fontFamily: F.sans,
+            fontWeight: F.labelWeight,
             marginBottom: 14,
           }}
         >
@@ -163,6 +175,7 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
           <div
             style={{
               display: "flex",
+              ...F.display,
               fontSize: 84,
               fontWeight: 600,
               letterSpacing: "-0.025em",
@@ -193,7 +206,7 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
                 fontSize: 18,
                 color: INK_SOFT,
                 marginTop: 8,
-                fontStyle: "italic",
+                fontStyle: F.italic,
               }}
             >
               {CALIBRATED_CARD_NOTE}
@@ -207,8 +220,8 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
               marginTop: 8,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              fontFamily: "system-ui, -apple-system, sans-serif",
-              fontWeight: 500,
+              fontFamily: F.sans,
+              fontWeight: F.labelWeight,
               opacity: 0.85,
             }}
           >
@@ -263,7 +276,7 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
             justifyContent: "space-between",
             fontSize: 12,
             color: INK_SOFT,
-            fontFamily: "system-ui, -apple-system, sans-serif",
+            fontFamily: F.sans,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
           }}
@@ -274,11 +287,11 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
           <div
             style={{
               display: "flex",
-              fontStyle: "italic",
+              fontStyle: F.italic,
               textTransform: "none",
               letterSpacing: 0,
               fontSize: 14,
-              fontFamily: "Georgia, serif",
+              fontFamily: F.byline,
               color: INK,
             }}
           >
@@ -290,6 +303,7 @@ function snapshotCard(effective: Cycle[], calibrated: boolean) {
     {
       width: WIDTH,
       height: HEIGHT,
+      ...fontsOption(),
       headers: {
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
       },
@@ -327,7 +341,7 @@ function cycleCard(cycle: Cycle) {
           padding: "44px 56px 36px 56px",
           display: "flex",
           flexDirection: "column",
-          fontFamily: "Georgia, 'Times New Roman', Times, serif",
+          fontFamily: F.serif,
         }}
       >
         {/* Eyebrow */}
@@ -340,8 +354,8 @@ function cycleCard(cycle: Cycle) {
             letterSpacing: "0.36em",
             textTransform: "uppercase",
             color: INK_SOFT,
-            fontFamily: "system-ui, -apple-system, sans-serif",
-            fontWeight: 500,
+            fontFamily: F.sans,
+            fontWeight: F.labelWeight,
             marginBottom: 18,
           }}
         >
@@ -367,6 +381,7 @@ function cycleCard(cycle: Cycle) {
           <div
             style={{
               display: "flex",
+              ...F.display,
               fontSize: theorist.length > 18 ? 68 : 82,
               fontWeight: 600,
               letterSpacing: "-0.025em",
@@ -383,7 +398,7 @@ function cycleCard(cycle: Cycle) {
                 fontSize: 26,
                 color: INK_SOFT,
                 marginTop: 10,
-                fontStyle: "italic",
+                fontStyle: F.italic,
               }}
             >
               {subtitle}
@@ -418,7 +433,7 @@ function cycleCard(cycle: Cycle) {
                   height: 18,
                   fontSize: 13,
                   color: INK_SOFT,
-                  fontFamily: "system-ui, -apple-system, sans-serif",
+                  fontFamily: F.sans,
                 }}
               >
                 <div style={{ display: "flex", width: 18, height: 3, background: curve.keys.curveColor }} />
@@ -460,8 +475,8 @@ function cycleCard(cycle: Cycle) {
                   letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   color: INK_SOFT,
-                  fontFamily: "system-ui, -apple-system, sans-serif",
-                  fontWeight: 500,
+                  fontFamily: F.sans,
+                  fontWeight: F.labelWeight,
                 }}
               >
                 {label}
@@ -494,8 +509,8 @@ function cycleCard(cycle: Cycle) {
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
                 color: INK_SOFT,
-                fontFamily: "system-ui, -apple-system, sans-serif",
-                fontWeight: 500,
+                fontFamily: F.sans,
+                fontWeight: F.labelWeight,
               }}
             >
               Does it hold up?
@@ -509,7 +524,7 @@ function cycleCard(cycle: Cycle) {
                 fontSize: 18,
                 lineHeight: 1.3,
                 color: INK_SOFT,
-                fontStyle: "italic",
+                fontStyle: F.italic,
               }}
             >
               {holdsUp.detail}
@@ -525,7 +540,7 @@ function cycleCard(cycle: Cycle) {
               fontSize: 19,
               lineHeight: 1.4,
               color: INK_SOFT,
-              fontStyle: "italic",
+              fontStyle: F.italic,
             }}
           >
             {truncate(cycle.short_description, 150)}
@@ -542,7 +557,7 @@ function cycleCard(cycle: Cycle) {
             justifyContent: "space-between",
             fontSize: 12,
             color: INK_SOFT,
-            fontFamily: "system-ui, -apple-system, sans-serif",
+            fontFamily: F.sans,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
           }}
@@ -553,11 +568,11 @@ function cycleCard(cycle: Cycle) {
           <div
             style={{
               display: "flex",
-              fontStyle: "italic",
+              fontStyle: F.italic,
               textTransform: "none",
               letterSpacing: 0,
               fontSize: 14,
-              fontFamily: "Georgia, serif",
+              fontFamily: F.byline,
               color: INK,
             }}
           >
@@ -569,6 +584,7 @@ function cycleCard(cycle: Cycle) {
     {
       width: WIDTH,
       height: HEIGHT,
+      ...fontsOption(),
       headers: {
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
       },
@@ -638,7 +654,7 @@ function PeriodRow({
             style={{
               display: "flex",
               fontSize: 11,
-              fontFamily: "system-ui, sans-serif",
+              fontFamily: F.sansShort,
               color: INK_SOFT,
               opacity: 0.6,
               letterSpacing: "0.18em",
@@ -657,6 +673,7 @@ function PeriodRow({
           <div
             style={{
               display: "flex",
+              ...F.display,
               fontSize: 22,
               fontWeight: 600,
               letterSpacing: "-0.015em",
@@ -669,9 +686,10 @@ function PeriodRow({
         <div
           style={{
             display: "flex",
+            ...F.display,
             fontSize: 14,
-            fontWeight: 500,
-            fontStyle: "italic",
+            fontWeight: F.labelWeight,
+            fontStyle: F.italic,
             letterSpacing: "-0.01em",
             color,
           }}
