@@ -2,12 +2,43 @@
 
 ## BLUF
 
+**Round 2 shipped: the share card is now set in the site's own faces (I-099, live at b3bacfb3; the change is 34ef00e, the review fix 0f0717a).** A shared cycle link's preview, and the main card, used to draw every line in next/og's one built-in sans. They now use the pass faces: Plex Sans Condensed 600 for the titles, labels, keys and stat values, and Plex Serif, upright, for the verdict lines and the dek. No word changed. With the flag off, all 11 cards are byte-identical to before. Production answers 33 of 33 fetches (11 cards × a browser, Twitterbot and facebookexternalhit) with 200 `image/png` 1200x630, and every byte matches the local flag-on render. Codex: r1 REQUEST CHANGES (2 Medium, 2 Low, dispositioned below), r2 PASS. Nothing measures a person who sees a card (I-097).
+
+**Round 2 P1 picked the share card's faces (I-099, to be minted at P3).** Every line on the share card is drawn today in one fallback sans. The code asks for Georgia and system-ui, but the card renderer has no system fonts and is given none. P3 would set the card in the site's own Plex faces, behind the design-pass flag, with no word changed. That moves the last high-reach NEXT row in `docs/SCREENS.md` to DONE. The packet is under Recommendation, "P1 selection packet, round 2", and waits for the manager review. Nothing is committed.
+
 **Shipped: when a cycle page is shared, the preview card now shows the cycle's curve over the record it is judged on, not the curve alone (I-098, live at 149f055).** All 9 paired cards draw the record's own strip under the curve, from the same geometry as the page figure and the curve file. Under the strip, two key lines say the curve is "drawn by this site, not fitted to the record" and name the record, "drawn below on its own scale". On Kondratiev and Turchin, where the verdict counts a cut of the paired series, the card now also carries the page's own "Judged on" stat ("Annual figures", "1913 onward"), because Codex found the big "Paired data: TFP growth · 5-yr" read as the name of the annual strip. Production serves all 10 cards at 200 `image/png` 1200x630 to a browser, to Twitterbot and to facebookexternalhit, and the unpaired card keeps the curve alone. Nothing measures a person who sees a card; a link-preview bot's fetch is the readable sign of a share (I-097).
 
 **P1 picked the per-cycle share card (I-098, minted today).** The card is the preview a friend sees when someone sends them a cycle page, and today it draws the cycle's curve with no record under it. The page and the saved curve file (I-096, live since 11-30) both draw the curve over the record it is judged on. P3 would draw the record's strip on the card too, through the same `src/lib/curveGeometry.ts`, on the 9 paired cycles. This is the reach step that follows the 11-30 file. Demand is unmeasured. The packet is under Recommendation and waits for the manager review. Nothing is committed.
 
 ## What changed
 
+- **Shipped (round 2 P3, live at b3bacfb3): the share card in the site's faces (I-099).**
+  - **Commits:**
+    - 34ef00e is the change: `src/lib/ogFonts.ts` holds the face map and the font loader, `src/app/og/route.tsx` reads every family, the italic and the label weight from it, and `src/fonts/*.ttf` are the site's three woff2 subsets converted with fontTools, because next/og reads only ttf, otf and woff. Sizes: 55,812 + 57,352 + 57,864 = 171,028 bytes, against the 500KB note on `image-response.md:51`.
+    - 0f0717a is the Codex r1 fix: the stat values take the display face, the fonts are read when the module loads, and a route wiring test is added.
+    - b3bacfb fixes the ledger description (the r2 Low).
+  - **Face map, checked against the flag-on page element by element:**
+    - Display face: the eyebrow (`header > p`), the title (`h1`), the "Does it hold up?" label (`h2.font-mono`), the stat labels and values (`dl.font-mono`, which sits beside the verdict box, not inside it), the keys and the footer domain.
+    - Text face: the verdict lines (`#does-it-hold-up p`), the dek and "by Skylark Creations", all upright, because no italic face is loaded.
+    - The manager's italic HYPOTHESIS: the lines once set italic now draw upright Plex Serif. That is the pass's own rule, and they read right in all 11 frames.
+  - **Flag off:** `ogFaces(null)` returns the exact strings the route used before, and no `fonts` key is passed. The 11 PNGs are sha256-identical to the cards rendered from 3889e0f, before the change and again after 0f0717a. Codex r1 reproduced the same identity independently.
+  - **Live read** (`tmp/fetch-cards-r2.mjs`, 2026-12-02T01:24:02-01:24:11Z): 33 of 33 answer 200 `image/png` 1200x630 with `cf-cache-status: DYNAMIC`. Every sha256 equals the local flag-on render of 0f0717a, so production serves the Plex card and the flag is on there. I read the live Turchin frame by eye.
+  - **CI and deploy:** CI ci.yml green on b3bacfb3bb (`check-ci-status --wait`, 3 polls, 79s). `check-deployed-sha-drift --service sinusoidal-history --wait` reads in-sync, live b3bacfb3 = head.
+  - **Tests:**
+    - `src/lib/ogFonts.test.ts` (4) is red-armed by pointing the display face at its `.woff2`. The red read 2001684018, which is the "wOF2" magic, against 65536 for TrueType.
+    - `src/app/og/routeFonts.test.ts` (2) is red-armed by making `fontsOption` return `{}`, which gave a TypeError on `fonts.map`. Both were restored.
+    - The batch with cardCurve and holdsUp: 42 of 42.
+    - Lint on the touched files and `tsc -p tsconfig.test.json` exit 0.
+    - One slip: the first test batch ran directly, not through heavy-run. It was 3 files and 16 seconds. Every later run went through heavy-run (the short lane, or the queue for the typecheck).
+  - **Codex** (gpt-6.2-sol, read-only, banner workdir checked each time):
+    - r1 on 34ef00e (effort high, 94,375 tokens): REQUEST CHANGES.
+      - M1, the stat values set in Plex Serif against the page's display face: CONFIRMED and fixed in 0f0717a.
+      - M2, the card's keys in the display face against the page's figure key in Geist: DELIBERATE. Keys are labels in the pass map, and the page key is the one missing a rule; carried below.
+      - L1, the source-pattern test passed with the flag disconnected: fixed.
+      - L2, the fonts were read on first render, not at module load: fixed.
+    - r2 on 0f0717a (effort medium, 43,306 tokens): PASS, with one Low, the I-099 description; fixed in b3bacfb.
+  - **Sibling sweep for M1** (any other element whose face differs from its page counterpart): 7 elements compared, against the eyebrow, h1, BoxLabel, verdict p, stats dt/dd, the dek and the footer. One mismatch was found, M1. The dek is DELIBERATE: the page sets it inside the H1, while on the card it is a soft dek line, so it takes the text face.
+  - **Ledger:** I-099 minted, with the live read noted and to be closed at the close. I-097 gained this round's probe window.
 - **Shipped (P3, live at 149f055): the share card draws the record (I-098).**
   - **Commits:** 6bfa40d is the change: `src/lib/cardCurve.ts` (the card's curve image from `curveGeometry`, x and y scaled apart into the 1088-wide box, no hatch), `src/app/og/route.tsx` (`cycleCard` uses it and carries the key row; `curveDataUri` removed), and `src/lib/cardCurve.test.ts`. 149f055 is the Codex r1 fix: `cardRecordStats` adds the page's "Judged on" stat on the two cut cycles.
   - **CI and deploy:** CI ci.yml green on 149f055914 (`check-ci-status --wait`, GREEN after 2 polls, 65s). `check-deployed-sha-drift --service sinusoidal-history --wait` reads in-sync, live 149f0559 = head.
@@ -84,12 +115,53 @@
 **Corrections to the packet (P3, 2026-12-01).**
 - The packet said the card "names the record in its Paired data stat". On Kondratiev and Turchin it names the paired series, while the strip draws the cut the verdict counts. That is the manager's hypothesis, measured true, and fixed in 149f055.
 - The packet guessed `curveGeometry` might need a height option. It did not: the card scales the geometry's points itself.
+
+**Corrections to the round-2 packet (P3, I-099).**
+- The packet put the stat values in Plex Serif. The page's stats `<dl>` (page.tsx:440) sits beside `#does-it-hold-up`, not inside it, so `.font-mono` gives its values the display face (Codex r1 M1). They are in display now.
+- Acceptance 1 expected `ibm-plex` in `route.tsx`. The faces live in `src/lib/ogFonts.ts`, which the route imports, so `route.tsx` still reads 0 by design. The red read now counts `ogFonts.ts` 3 (the I-099 readCommand).
+- A page residual this surfaced, not fixed today: the cycle page's figure key (`CycleCurveFigure.tsx:241`, `data-key="paired-series"`) gets no pass rule and falls back to Geist with the flag on. It is proposed for a row at the close.
 <!-- findings:end -->
+
+### P1 selection packet, round 2
+
+Round 1 (I-098) shipped the record strip on the share card, live at 149f055. Round 2 picks the next face on the same surface. The packet as posted is in `tmp/p1-packet-2026-12-01-r2.md`. Its substance:
+
+- **Outcome + item:** the share card (`/og`, the main card and the 10 cycle cards) is set in IBM Plex Sans Condensed 600 and Plex Serif, behind the design-pass flag (I-099, minted at P3; SCREENS.md "Share image", NEXT since 2026-11-24). The user problem is a HYPOTHESIS: "the preview looked like a generic chart card, and the page I clicked through to looks like a different site."
+- **Evidence:**
+  - OBSERVED · frame `tmp/og-cards/r2-kondratiev.png`: the title, the values and the two italic-coded lines all render in one upright sans. The code asks for Georgia and system-ui (`route.tsx:124`, `:137`, `:330`, `:343`), and the route passes no `fonts` option.
+  - OBSERVED · `image-response.md:52`: only ttf, otf and woff are supported, and the site's Plex files are woff2 (`designPassFonts.ts:11-21`). P3 vendors a woff or ttf latin subset.
+  - OBSERVED · the red read: `ibm-plex` is absent from `route.tsx`; its control counts 3.
+  - MISSING · shares, preview-bot fetches (I-097, 12-16), and any reader's reaction to the look.
+- **Why this one:** the only NEXT face that reaches people who never opened the site. I-073 keeps its 12-08 date and its pinned claims pass. I-086 (due 12-02) reaches only readers who drag the slider.
+- **Revenue:** no step this session; the card is reach. The demand read stays at about 2027-01-20.
+- **Permission:** lane-owned, inside the live design-pass system (I-087). The card is gated on `NEXT_PUBLIC_DESIGN_PASS_VARIANT === "a"`, so the tested rollback covers it. It changes no words, so no claims pass is owed. It still gets a Codex code review (rule 3).
+- **Next action (improve):** load the three faces at module scope and pass `fonts` to `ImageResponse` when the flag reads `a`. Map labels, keys and the title to Sans Condensed 600, and values and prose to Serif 400/600, upright. Flag off, the bytes stay the same.
+
+  ```
+  git -C C:/dev/skylark/sinusoidal-cycles grep -n -c "ibm-plex" -- src/app/og/route.tsx src/lib/designPassFonts.ts
+  ```
+
+- **Acceptance:**
+  1. The red read prints 1 or more for route.tsx, and the control still prints 3.
+  2. Production, flag on: all 11 cards answer 200 png 1200x630 to Chrome, Twitterbot and facebookexternalhit, and I read every frame by eye.
+  3. Flag off: all 11 PNGs are byte-identical to the round-1 cards.
+  4. Every string is unchanged.
+  5. A red-armed test pins fonts on with the flag and none without it.
+  6. A Codex code review, with each finding dispositioned.
+  7. CI is green and the drift row reads in-sync.
+  8. The SCREENS.md row moves to DONE.
+- **Delivery and encounter:** delivery is items 2 and 7. The card is cached for a day (`s-maxage=86400`). The encounter leg is on I-097, and with N about zero it is reported as unmeasured.
+- **USER-FACING: yes.** `src/app/og/route.tsx`, new `src/fonts/*` (3 files), maybe `src/lib/ogFonts.ts` and a test, `docs/SCREENS.md`, `continuity/items.json`. The mirrors name no fonts (grep 0).
+- **HYGIENE INPUTS:**
+  - (a) None due: "dated gates due today: 0", and the verify leg reads CLEAR 3 of 3.
+  - (b) None: 0 of 860 rows owed.
+  - (c) 2 CROSSED reads. Cards: 4 riders, 0 new. HEAD CI: UNKNOWN at compose, re-read GREEN on 3889e0f81a, and drift is in-sync.
 
 ## State Appendix
 
 - Codex at P1: 0 calls (probe GREEN on the kickoff; declined, because nothing needs review before P3). At P3: 2 calls (r1 on 6bfa40d, r2 on 149f055), both reviews.
 - Hygiene helper: dispatched at P3 start. Draft `tmp/hygiene-draft-sinusoidal-cycles-2026-12-01.md`, 3 drafts (I-025 close as superseded, I-042 re-date, I-073 re-date with replacement text), no production lines, engineering-zero 0 findings.
+- Round 2: Codex at P1 0 calls (probe GREEN, declined). At P3 2 calls, both reviews (r1 on 34ef00e, r2 on 0f0717a). Hygiene helper dispatched at P3 start: draft `tmp/hygiene-draft-sinusoidal-cycles-2026-12-01-r2.md`, 0 lines. check-wait-justification PASS (0 warn); check-engineering-zero PASS (0 findings; it searched no Sentry project, so this covers Dependabot only). Heavy-run: typecheck waited 0s twice (held 15.7s, then 5.8s); the short lane ran lint and tests with no wait.
 - Heavy-gate: typecheck waited 4m35s; the test-and-render batch 12m07s; lint 4m33s. The short lane ran the first test runs and one lint at once; the lint overran its 60s declaration (held 1m40s, MIS-DECLARED).
 
 ### Close
