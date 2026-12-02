@@ -67,8 +67,10 @@ const NOT_FOUND = "/no-such-page-check-pass-faces";
 // A cycle page's root is `data-dp=""`, so the prose-root check is dropped for these paths.
 const CYCLES = argv.includes("--cycles");
 // Codex r1 Low on 2b74787: with both, --paths won and the ten cycle pages were skipped while the
-// run still passed. They are alternatives, so the pair is refused before a browser starts.
-if (CYCLES && opt("--paths")) {
+// run still passed. They are alternatives, so the pair is refused before a browser starts. The
+// rule is presence, not value (Codex r2: a trailing or empty `--paths` read as absent and slipped
+// past a value test).
+if (CYCLES && argv.includes("--paths")) {
   console.log("RESULT: CANNOT JUDGE — --cycles and --paths are alternatives; pass one (exit 2)");
   process.exit(2);
 }
