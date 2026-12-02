@@ -40,10 +40,11 @@ const RULE = "#2a2a2a";
 // is given no fonts, so it is unchanged; flag on, the site's own Plex faces (src/lib/ogFonts.ts).
 const VARIANT = designVariant();
 const F = ogFaces(VARIANT);
+// Read once, when the module loads (next/og's custom-fonts guidance); none with the flag off.
+const FONTS = ogFontOptions(VARIANT);
 /** Spread into ImageResponse's options: adds `fonts` only with the flag on. */
 function fontsOption() {
-  const fonts = ogFontOptions(VARIANT);
-  return fonts ? { fonts } : {};
+  return FONTS ? { fonts: FONTS } : {};
 }
 
 export async function GET(request: Request) {
@@ -481,7 +482,8 @@ function cycleCard(cycle: Cycle) {
               >
                 {label}
               </div>
-              <div style={{ display: "flex", fontSize: 25, color: INK }}>
+              {/* Display face, as the page's stats line sets its values (Codex r1 on 34ef00e). */}
+              <div style={{ display: "flex", ...F.display, fontSize: 25, color: INK }}>
                 {value}
               </div>
             </div>

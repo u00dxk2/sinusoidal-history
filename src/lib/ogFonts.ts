@@ -4,8 +4,9 @@
 // line of the card rendered in its one built-in sans, whatever family the route named. Flag on
 // (`designVariant() === "a"`), the card is given the site's own faces and set the way the
 // flag-on pages set them (src/app/globals.css, the [data-dp] rules):
-//   - display, IBM Plex Sans Condensed 600: titles, names, labels, uppercase lines, keys;
-//   - text, IBM Plex Serif 400/600, upright: prose, the verdict lines, the stat values.
+//   - display, IBM Plex Sans Condensed 600: titles, names, labels, uppercase lines, keys and
+//     the stat values (the page's stats line is .font-mono beside the verdict box, so display);
+//   - text, IBM Plex Serif 400/600, upright: prose and the verdict lines.
 // No italic face is loaded (docs/DESIGN.md: italic only for cited-work titles), so lines the
 // route sets italic are drawn upright, and a 500 weight goes to 600, as on the pages.
 //
