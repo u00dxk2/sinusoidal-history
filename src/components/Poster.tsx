@@ -6,6 +6,7 @@ import type { Cycle } from "@/data/types";
 import { periodCutAtToday, sampleDrawnPeriod } from "@/lib/cycleMath";
 import { confidenceLabel } from "@/lib/cycleRoutes";
 import { posterStandfirst } from "@/lib/countWords";
+import { designVariant } from "@/lib/designPass";
 import {
   DEFAULT_YEAR_RANGE,
   SITE_DOMAIN,
@@ -41,6 +42,11 @@ export default function Poster({ cycles }: PosterProps) {
   );
 
   const currentYear = new Date().getUTCFullYear();
+  // The design pass (I-102, 2026-12-03): with the build-time flag set, the whole page, the control
+  // bar included, carries data-dp="poster" and takes the pass faces (globals.css). Unset, nothing
+  // here changes. The h1's inline italic is dropped under the flag, because no italic face is
+  // loaded and a stylesheet rule cannot override an inline style.
+  const dp = designVariant();
 
   const posterRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
@@ -67,7 +73,10 @@ export default function Poster({ cycles }: PosterProps) {
   };
 
   return (
-    <div className="min-h-screen bg-ink/[0.04] py-10 px-4 flex flex-col items-center">
+    <div
+      data-dp={dp ? "poster" : undefined}
+      className="min-h-screen bg-ink/[0.04] py-10 px-4 flex flex-col items-center"
+    >
       <div className="w-full max-w-[1240px] mb-5 flex items-baseline justify-end gap-4 print:hidden">
         <Link
           href="/"
@@ -113,7 +122,7 @@ export default function Poster({ cycles }: PosterProps) {
               The cycles, <br />
               <span
                 className="font-display-italic text-ink-soft"
-                style={{ fontStyle: "italic" }}
+                style={dp ? undefined : { fontStyle: "italic" }}
               >
                 each drawn once
               </span>

@@ -370,6 +370,52 @@ body {
   font-style: normal;
 }
 
+/* The poster (I-102, 2026-12-03; src/components/Poster.tsx, docs/SCREENS.md "Poster"). The whole
+   page, its control bar included, carries `data-dp="poster"` only when the flag is set. The
+   strip SVG draws no text, so every word here is HTML and check-pass-faces reads it. Faces only:
+   no word changes, so the sheet's textContent is identical.
+   - The root takes the text face: the standfirst, the row descriptions, the second line of the
+     title and the maker line read as text, upright (no italic is loaded; the h1's inline italic
+     is dropped under the flag in Poster.tsx, which a rule here could not override).
+   - Names and labels take the display face at 600: the row names (`.font-display`), the numbers
+     and the axis years (`.font-mono`, through `[data-dp] .font-mono` above), the h1 (through
+     `[data-dp] h1`), the controls, and everything the markup set in tracked uppercase.
+   - Tracked uppercase shows the words as the source writes them, as on the home chart
+     (DESIGN.md: no monospace and no tracked uppercase in the pass).
+   - A 500 goes to 600, as everywhere else in the pass.
+   Check: node scripts/check-pass-faces.mjs <origin> --paths /poster. */
+[data-dp="poster"] {
+  font-family: var(--dp-text);
+}
+[data-dp="poster"] :is(.font-display:not(h1), .uppercase, button, a) {
+  font-family: var(--dp-display);
+  font-weight: 600;
+  font-variation-settings: normal;
+  font-feature-settings: "tnum" on, "kern" on;
+}
+[data-dp="poster"] :is(.uppercase, .font-mono) {
+  text-transform: none;
+  letter-spacing: normal;
+}
+[data-dp="poster"] :is(.font-display-italic, .italic) {
+  font-family: var(--dp-text);
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: normal;
+  font-feature-settings: "kern" on;
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-dp="poster"] :is(strong, b, .font-medium) {
+  font-weight: 600;
+}
+/* The title's second line, in Plex Serif upright at the h1's 92px, set about 730px against the
+   ~700px its 8-of-12 column leaves, so "once" wrapped onto a third line alone (measured on the
+   flag-on build, 2026-12-03, in the saved PNG). At 0.88em it is about 640px and stays on one. */
+[data-dp="poster"] h1 .font-display-italic {
+  font-size: 0.88em;
+}
+
 /* The home chart (I-087, 2026-11-26; docs/SCREENS.md "Home, the chart"). `[data-dp-chart]` wraps
    `Viz` on the home page, and only when the flag is set (src/app/(app)/page.tsx), so /embed,
    /poster and the flag-off build are untouched. Faces only: no word changes, so the chart's

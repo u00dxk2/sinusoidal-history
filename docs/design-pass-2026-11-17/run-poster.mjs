@@ -1,0 +1,221 @@
+// I-102 (2026-12-03): every check for moving /poster into the design pass, in ONE heavy-gate
+// admission.
+//
+//   node docs/design-pass-2026-11-17/run-poster.mjs                 BUILD run (via heavy-run.mjs)
+//   node docs/design-pass-2026-11-17/run-poster.mjs --origin <url>  LIVE run, after the deploy
+//
+// BUILD run:
+// 1. Measures production's /poster as the "before" (production is in sync with the base tree:
+//    check-deployed-sha-drift at the start of the day).
+// 2. Builds the working tree with the flag on (NEXT_PUBLIC_DESIGN_PASS_VARIANT=a, as production)
+//    and serves it on 127.0.0.1:3934.
+// 3. Measures the build the same way, and compares: the page's whole textContent (whitespace
+//    collapsed) must be identical, and no `.truncate` row description may be newly cut.
+// 4. On the build: check-pass-faces --paths /poster, the PNG the "Download PNG" button saves (its
+//    pixel size, and a copy kept for a read by eye), full-page frames at 1280 and 390, and
+//    check-entry-folds at 320x568, 360x560 and 390x664.
+// LIVE run: the same legs against <origin>, with no build and no before/after compare (the build
+// run already compared the text; production IS the after).
+//
+// Blind to: how the faces LOOK (the frames and the PNG are read by eye, under tmp/poster/);
+// whether the PNG's glyphs are Plex (html-to-image re-embeds the fonts; only the eye-read sees a
+// fallback); a synthesised slant that check-pass-faces would not see (the eye-read again; the
+// computed style is printed per element); the flag-off build (judged by inspection: every new
+// selector starts `[data-dp="poster"]`, and the inline italic is kept when the flag is unset).
+// Whose server answered is decided by content (servedFromThisBuild), as in run-curve-file.mjs.
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..", "..");
+const next = join(root, "node_modules/next/dist/bin/next");
+const script = (name) => join(root, "scripts", name);
+const PROD = "https://sinusoidalhistory.com";
+const PORT = 3934;
+const originArg = process.argv.indexOf("--origin");
+const LIVE = originArg > 0 ? process.argv[originArg + 1] : null;
+const BASE = LIVE ?? `http://127.0.0.1:${PORT}`;
+const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
+const out = join(root, "tmp", "poster");
+mkdirSync(out, { recursive: true });
+const tag = LIVE ? "live" : "build";
+
+function run(label, args, env = {}) {
+  return new Promise((done) => {
+    console.log(`\n--- ${label}`);
+    const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, ...env }, stdio: "inherit" });
+    child.on("exit", (code) => done(code ?? 1));
+  });
+}
+const stopTree = (pid) =>
+  new Promise((done) => {
+    const k = spawn("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    k.on("exit", () => done());
+    k.on("error", () => done());
+  });
+async function answers() {
+  try {
+    return (await fetch(`${BASE}/`)).ok;
+  } catch {
+    return false;
+  }
+}
+async function servedFromThisBuild(path) {
+  let html;
+  try {
+    html = await (await fetch(`${BASE}${path}`)).text();
+  } catch {
+    return { ok: false, why: "no answer" };
+  }
+  const assets = [...new Set(html.match(/\/_next\/static\/[^"'\s)?#\\]+/g) ?? [])];
+  const missing = assets.filter((a) => !existsSync(join(root, ".next", decodeURIComponent(a.slice("/_next/".length)))));
+  if (!assets.length) return { ok: false, why: "the page references no /_next/static asset" };
+  if (missing.length) return { ok: false, why: `${missing.length} of ${assets.length} asset(s) are not in this build` };
+  return { ok: true, why: `${assets.length} asset(s), all in this build's .next/static` };
+}
+
+// Runs in the page. The page root is the element holding the Download PNG button (the same on
+// both trees, so the before needs no attribute).
+function measurePage() {
+  const button = [...document.querySelectorAll("button")].find((b) => /Download PNG/.test(b.textContent));
+  const pageRoot = button?.closest(".min-h-screen");
+  if (!pageRoot) return { error: "no poster root" };
+  const whole = pageRoot.textContent.replace(/\s+/g, " ").trim();
+  const visible = (el) => el.getClientRects().length > 0;
+  const truncated = [...pageRoot.querySelectorAll(".truncate")]
+    .filter((el) => visible(el) && el.scrollWidth > el.clientWidth + 1)
+    .map((el) => el.textContent.trim().slice(0, 60));
+  const truncateCount = pageRoot.querySelectorAll(".truncate").length;
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const faces = [...pageRoot.querySelectorAll("*")]
+    .filter((el) => own(el) && visible(el) && !el.closest("svg"))
+    .map((el) => {
+      const cs = getComputedStyle(el);
+      return `${cs.fontFamily.split(",")[0].replace(/["']/g, "").trim()} ${cs.fontWeight} ${cs.fontStyle} ${cs.textTransform} | ${el.textContent.trim().replace(/\s+/g, " ").slice(0, 40)}`;
+    });
+  return { root: pageRoot.getAttribute("data-dp"), whole, truncated, truncateCount, faces };
+}
+
+async function measure(base, label, browser) {
+  const res = {};
+  for (const [w, h] of [[1280, 900], [390, 664]]) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    await page.goto(`${base}/poster`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    res[`${w}`] = await page.evaluate(measurePage);
+    const file = join(out, `frame-${label}-${w}.png`);
+    await page.screenshot({ path: file, fullPage: true });
+    console.log(`${label} ${w}x${h}: root ${JSON.stringify(res[`${w}`].root)}, ${res[`${w}`].whole?.length} chars, ${res[`${w}`].truncated?.length} of ${res[`${w}`].truncateCount} truncate rows cut · frame ${file}`);
+    await page.close();
+  }
+  writeFileSync(join(out, `measure-${label}.json`), JSON.stringify(res, null, 1));
+  return res;
+}
+
+async function legs(codes, browser) {
+  codes.faces = await run(`check-pass-faces --paths /poster (${tag})`, [script("check-pass-faces.mjs"), BASE, "--paths", "/poster"]);
+
+  // The PNG the button saves: 2x the 1200px sheet.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  await page.goto(`${BASE}/poster`, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  const button = page.getByRole("button", { name: "Download PNG" });
+  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), button.click()]);
+  const path = join(out, `saved-${tag}-${download.suggestedFilename()}`);
+  await download.saveAs(path);
+  const png = readFileSync(path);
+  const w = png.readUInt32BE(16);
+  const h = png.readUInt32BE(20);
+  const ok = /^sinusoidal-history-\d{4}\.png$/.test(download.suggestedFilename()) && w === 2400 && h >= 1600 && png.length > 50000;
+  console.log(`png: ${download.suggestedFilename()} ${w}x${h} ${png.length} bytes -> ${ok ? "ok" : "FAIL"} (saved ${path}; read it by eye)`);
+  codes.png = ok ? 0 : 1;
+  await page.close();
+
+  for (const [fw, fh] of [[320, 568], [360, 560], [390, 664]]) {
+    codes[`folds ${fw}`] = await run(`entry folds ${fw}x${fh} (${tag})`, [script("check-entry-folds.mjs"), BASE, "--width", String(fw), "--height", String(fh)]);
+  }
+}
+
+const codes = {};
+let server = null;
+const { chromium } = await import("playwright");
+const browser = await chromium.launch();
+try {
+  let before = null;
+  if (!LIVE) {
+    before = await measure(PROD, "before", browser);
+    if (await answers()) {
+      console.log(`RESULT: FAIL — something already answers on ${BASE}; refusing to read evidence from it`);
+      process.exit(1);
+    }
+    codes.build = await run("next build (flag ON, a)", [next, "build"], ENV);
+    if (codes.build) throw new Error("the build failed");
+    server = spawn(process.execPath, [next, "start", "-p", String(PORT), "-H", "127.0.0.1"], {
+      cwd: root,
+      env: { ...process.env, ...ENV },
+      stdio: "ignore",
+    });
+    console.log(`server pid ${server.pid}`);
+    const until = Date.now() + 60000;
+    let up = false;
+    while (Date.now() < until && server.exitCode === null) {
+      if ((up = await answers())) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    const own = up ? await servedFromThisBuild("/poster") : { ok: false, why: "did not answer" };
+    console.log(`serving this build (before the legs): ${own.ok ? "yes" : "NO"} — ${own.why}`);
+    codes.serve = own.ok && server.exitCode === null ? 0 : 1;
+    if (codes.serve) throw new Error("not serving this build");
+  }
+  const after = await measure(BASE, tag, browser);
+  if (before) {
+    let fails = 0;
+    for (const k of Object.keys(before)) {
+      const a = before[k];
+      const b = after[k];
+      if (a.error || b.error) {
+        console.log(`compare ${k}: ${a.error ?? ""} ${b.error ?? ""} -> FAIL`);
+        fails++;
+        continue;
+      }
+      const same = a.whole === b.whole;
+      console.log(`compare ${k}: whole textContent ${same ? "identical" : "DIFFERENT"} (${a.whole.length} -> ${b.whole.length} chars)`);
+      if (!same) fails++;
+      const was = new Set(a.truncated);
+      const newly = b.truncated.filter((t) => !was.has(t));
+      console.log(`compare ${k}: truncate rows cut ${a.truncated.length} -> ${b.truncated.length} of ${b.truncateCount}, newly cut ${newly.length}${newly.length ? ` ${JSON.stringify(newly)}` : ""}`);
+      if (newly.length) fails++;
+      if (b.root !== "poster") {
+        console.log(`compare ${k}: the build's root is ${JSON.stringify(b.root)}, wanted "poster" -> FAIL`);
+        fails++;
+      }
+    }
+    codes.compare = fails ? 1 : 0;
+  }
+  console.log(`\n--- faces on ${tag} (1280; family weight style transform | text)`);
+  for (const f of after["1280"].faces ?? []) console.log(`  ${f}`);
+  await legs(codes, browser);
+  if (server) {
+    const ownEnd = await servedFromThisBuild("/poster");
+    console.log(`serving this build (after the legs): ${ownEnd.ok ? "yes" : "NO"} — ${ownEnd.why}`);
+    codes.serveAtEnd = ownEnd.ok ? 0 : 1;
+  }
+} catch (e) {
+  console.log(`leg threw: ${e.message}`);
+  codes.threw = 1;
+} finally {
+  await browser.close();
+  if (server) {
+    await stopTree(server.pid);
+    console.log(`stopped server tree ${server.pid}`);
+  }
+}
+console.log(`\nexits: ${JSON.stringify(codes)}`);
+const required = ["faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
+const missing = required.filter((k) => !(k in codes));
+if (missing.length) console.log(`not run: ${missing.join(", ")}`);
+const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);
+console.log(`RESULT: ${ok ? "PASS" : "FAIL"}`);
+process.exit(ok ? 0 : 1);
