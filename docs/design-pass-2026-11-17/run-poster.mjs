@@ -22,7 +22,15 @@
 // fallback); a synthesised slant that check-pass-faces would not see (the eye-read again; the
 // computed style is printed per element); the flag-off build (judged by inspection: every new
 // selector starts `[data-dp="poster"]`, and the inline italic is kept when the flag is unset).
-// Whose server answered is decided by content (servedFromThisBuild), as in run-curve-file.mjs.
+// Whose server answered is decided by content (servedFromThisBuild), as in run-curve-file.mjs: a
+// guard against a collision on the port, not a proof of ownership; a stale flag-on server whose
+// assets happen to be in .next would pass it, and the build run refuses to start if anything
+// already answers on the port. The LIVE run has no identity check: pair it with
+// check-deployed-sha-drift, and note that check-pass-faces compares the final pathname and status
+// only, so a redirect to another host ending at /poster would be read (Codex r1, recorded).
+// textContent is compared whitespace-collapsed over the whole page, controls included, so a space
+// swapped for a no-break space would read identical (Codex r1 LOW, recorded; the diff edits no
+// text node).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -115,7 +123,8 @@ async function measure(base, label, browser) {
 }
 
 async function legs(codes, browser) {
-  codes.faces = await run(`check-pass-faces --paths /poster (${tag})`, [script("check-pass-faces.mjs"), BASE, "--paths", "/poster"]);
+  // --expect-root poster: a page with another root, or none, fails instead of passing (Codex r1).
+  codes.faces = await run(`check-pass-faces --paths /poster (${tag})`, [script("check-pass-faces.mjs"), BASE, "--paths", "/poster", "--expect-root", "poster"]);
 
   // The PNG the button saves: 2x the 1200px sheet.
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
@@ -170,6 +179,15 @@ try {
     if (codes.serve) throw new Error("not serving this build");
   }
   const after = await measure(BASE, tag, browser);
+  // The measured page itself is gated in BOTH modes (Codex r1 MEDIUM: the live run never checked
+  // that it found the poster, or that the poster carried its root).
+  let found = 0;
+  for (const [k, m] of Object.entries(after)) {
+    const ok = !m.error && m.root === "poster";
+    console.log(`measured ${tag} ${k}: ${m.error ?? `root ${JSON.stringify(m.root)}`} -> ${ok ? "ok" : "FAIL"}`);
+    if (!ok) found++;
+  }
+  codes.measured = found ? 1 : 0;
   if (before) {
     let fails = 0;
     for (const k of Object.keys(before)) {
@@ -213,7 +231,7 @@ try {
   }
 }
 console.log(`\nexits: ${JSON.stringify(codes)}`);
-const required = ["faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
+const required = ["measured", "faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
 const missing = required.filter((k) => !(k in codes));
 if (missing.length) console.log(`not run: ${missing.join(", ")}`);
 const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);
