@@ -95,3 +95,25 @@ One premise in the row is wrong as written: the poster's SVG carries no text (Po
 - Due-gate snapshot: `tmp/due-gates-snapshot.json`, 0 due, taken 2026-12-03.
 - Next dated reads (from the snapshot's ledger, not this list): 12-08 I-073; 12-09 I-071, I-086, I-087, I-102; 12-14 I-103; 12-15 I-042.
 - I-071 is on its sixth re-date. Its deciding input is a UX decision this lane owns. It is decided or closed with a reason on 12-09, not re-dated again.
+
+### Close
+
+ACTION: COMPLETED · item I-102 · P3 4fa34690
+
+- **Manager review (bus 3c1255d4): COMPLETED, no defects.** The review read the live page's computed styles itself. All three P1-review risks hold: the inline italic is gone under the flag, the control bar is in the pass, and the generic `[data-dp]` rules land as intended.
+- **State since P3:** none changed. Production is still at 9128b315 for the change. The report commit e1dd51f is docs-only.
+- **Hygiene draft:** 0 lines (0 accepted · 0 amended · 0 rejected). It had no READ-MUTATED lines. `check-wait-justification` PASS (35 of 111). `check-engineering-zero --project sinusoidal-cycles` PASS: 0 findings, 0 unreadable. Its Sentry half covers no project registered to this lane.
+- **Ledger delta today:**
+  - I-102 closed (P3).
+  - I-104 minted, next evaluation 2026-12-10: every poster row description is cut mid-word, 10 of 10.
+  - I-087 note: the poster's encounter is blind until a /poster row appears in a Search Console page-only read. That is the first-event trigger.
+- **Due gates:** `check-due-gates-dispositioned` (no flag) printed "verdict: CLEAR — every gate due at Phase 0 was dispositioned", with the snapshot CURRENT (taken 2026-12-03, 0 due).
+- **Receipt:** unchanged from P3 (4fa34690). The exposure stays blind and the outcome stays open.
+- **Pending reads (ledger dates):**
+  - 12-08 I-073
+  - 12-09 I-071, I-086, I-087
+  - 12-10 I-104
+  - 12-14 I-103
+  - 12-15 I-042
+  - 12-16 I-091, I-094, I-095, I-097
+  - 12-17 I-101
