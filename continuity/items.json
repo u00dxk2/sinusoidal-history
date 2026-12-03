@@ -2939,7 +2939,7 @@
     {
       "id": "I-102",
       "title": "/poster is outside the design pass: no [data-dp] root, and its chart is client-rendered SVG that check-pass-faces cannot see",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -2948,9 +2948,11 @@
       "closeWhen": "With the flag on in production, /poster carries a pass root, and a runner that reads its SVG and HTML text (the home-chart runner's shape) reports every text run in a shipped pass face. The flag-off /poster is unchanged, and the frames are read by eye at 1280 and 390.",
       "nextEvaluation": "2026-12-09",
       "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com --paths /poster — CANNOT JUDGE (no [data-dp] root) is the open state; the SVG needs its own runner",
-      "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e, 'the two go-big legs as NEXT with dates'). Not started on 12-02: I-100 took the round, and a GitHub Actions outage held its deploy. First step on 12-09: read Poster.tsx's text elements and decide whether the home-chart runner can be pointed at /poster before writing a new one.",
+      "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e, 'the two go-big legs as NEXT with dates'). Not started on 12-02: I-100 took the round, and a GitHub Actions outage held its deploy. First step on 12-09: read Poster.tsx's text elements and decide whether the home-chart runner can be pointed at /poster before writing a new one. | 2026-12-03 (P3): CLOSED, live at 9128b315 (the change is dd599aa; 9128b31 the Codex r1 fixes). /poster carries data-dp=\"poster\" under the flag; names, labels and numbers in Plex Sans Condensed 600, prose in Plex Serif 400, all upright; the h1's inline italic dropped under the flag, its second line at 0.88em. The row's premise was wrong: the strip SVG draws no text, so check-pass-faces reads every word and no SVG runner was needed. Before, production: check-pass-faces --paths /poster CANNOT JUDGE on both legs (no [data-dp] root). After, production (docs/design-pass-2026-11-17/run-poster.mjs --origin https://sinusoidalhistory.com, through heavy-run): root \"poster\" at both viewports, check-pass-faces --expect-root poster 0 off-face of 144 runs at 1280x900 and 390x664, PNG 2400x3174 read by eye in Plex, entry folds 13 of 13 at 320/360/390 (perez and modelski 0px at 320, unchanged). On the flag-on build: textContent identical (3516 chars), 10 of 10 row descriptions cut before and after (none newly cut). CI ci.yml green on 9128b31; check-deployed-sha-drift in-sync. Codex gpt-6.2-sol r1 (high) REQUEST CHANGES: 2 MEDIUM, 2 LOW (2 fixed in 9128b31, 2 recorded as limits); r2 (medium) confirmed the fixes, 1 LOW fail-closed race recorded.",
       "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "updated": "2026-12-03",
+      "closedAt": "2026-12-03",
+      "lastEvaluated": "2026-12-03"
     },
     {
       "id": "I-103",
@@ -2967,6 +2969,22 @@
       "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e). Dated after I-102 (12-09): the poster has more reach and a plausible revenue tie, and this page's code-face decision is the first step.",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "I-104",
+      "title": "Every row description on /poster (and in its PNG) is cut with an ellipsis",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-03",
+      "description": "Measured 2026-12-03 by docs/design-pass-2026-11-17/run-poster.mjs: 10 of 10 `.truncate` row descriptions overflow their box at 1280 (scrollWidth > clientWidth), on production before I-102 (Geist) and on the build after it (Plex Serif). Each row's short_description runs one line and is cut mid-sentence ('… the group cohesion th…'), in the downloaded PNG too. The poster is the likeliest paid object (a print), and a print where every description stops mid-word reads unfinished. Options: let the description take two lines (line-clamp-2; the sheet grows about 10 x 18px, so the PNG gets taller), or write a poster-length line per cycle (a copy change, so a claims pass). Not a design-pass face issue: it predates I-102 and was out of its scope.",
+      "closeWhen": "No row description on /poster is cut mid-word at 1280 (run-poster.mjs's truncate count reads 0 of 10, or each line is a deliberate poster-length text), the saved PNG read by eye, and the flag-off page judged.",
+      "nextEvaluation": "2026-12-10",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/docs/design-pass-2026-11-17/run-poster.mjs --origin https://sinusoidalhistory.com — the 'truncate rows cut N of 10' line; 10 of 10 is the open state",
+      "notes": "2026-12-03 (P3): minted during I-102, which measured the cut on both trees and left it out of scope (acceptance 4 forbade only newly cut rows).",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ],
   "knownPatterns": [
