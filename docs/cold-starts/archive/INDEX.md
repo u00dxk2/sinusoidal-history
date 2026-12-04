@@ -1,6 +1,6 @@
 # Archived cold-start primers
 
-Moved here 2026-11-04 (MT) in the housekeeping night (docs/housekeeping/2026-11-04-inventory.md). Primer readers list only date-named files directly in `docs/cold-starts/`, so nothing reads this folder. Six older primers stay in place because `continuity/items.json` or `docs/daily-config.md` cites them: 2026-08-19, 2026-09-09, 2026-09-20, 2026-09-22, 2026-09-23, 2026-10-05. Older daily reports cite these files at their old path, `docs/cold-starts/<date>.md`; they now live here under the same name.
+Moved here 2026-11-04 (MT) in the housekeeping night (docs/housekeeping/2026-11-04-inventory.md). Primer readers list only date-named files directly in `docs/cold-starts/`, so nothing reads this folder. Five older primers stay in place because `continuity/items.json` cites them: 2026-08-19, 2026-09-20, 2026-09-22, 2026-09-23, 2026-10-05. A second batch moved here on 2026-12-03 (MT, refactor night): 2026-09-09 (`docs/daily-config.md` no longer cites it) and every primer from 2026-10-28 to 2026-11-26, leaving the newest seven in place. Older daily reports cite these files at their old path, `docs/cold-starts/<date>.md`; they now live here under the same name.
 
 - `2026-08-14.md`
 - `2026-08-15.md`
@@ -46,3 +46,34 @@ Moved here 2026-11-04 (MT) in the housekeeping night (docs/housekeeping/2026-11-
 - `2026-10-25.md`
 - `2026-10-26.md`
 - `2026-10-27.md`
+
+Moved 2026-12-03:
+
+- `2026-09-09.md`
+- `2026-10-28.md`
+- `2026-10-29.md`
+- `2026-10-30.md`
+- `2026-10-31.md`
+- `2026-11-01.md`
+- `2026-11-02.md`
+- `2026-11-03.md`
+- `2026-11-04.md`
+- `2026-11-05.md`
+- `2026-11-06.md`
+- `2026-11-07.md`
+- `2026-11-08.md`
+- `2026-11-09.md`
+- `2026-11-10.md`
+- `2026-11-11.md`
+- `2026-11-12.md`
+- `2026-11-13.md`
+- `2026-11-14.md`
+- `2026-11-15.md`
+- `2026-11-16.md`
+- `2026-11-17.md`
+- `2026-11-18.md`
+- `2026-11-19.md`
+- `2026-11-20.md`
+- `2026-11-21.md`
+- `2026-11-25.md`
+- `2026-11-26.md`
