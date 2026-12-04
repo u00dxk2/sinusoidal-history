@@ -30,8 +30,12 @@
 // only, so a redirect to another host ending at /poster would be read (Codex r1, recorded).
 // I-104 (2026-12-04): the `clipped` leg finds each row description by structure (`h3 + p`) and
 // wants exactly one per cycle in cycles.json, none whose own box overflows (scrollWidth or
-// scrollHeight past its client size). Blind to clipping by an ANCESTOR's overflow, and to text
-// that wraps but overlaps a neighbour (the frames and the PNG are read by eye for that).
+// scrollHeight past its client size), and none hidden (checkVisibility with visibility and
+// opacity; every match counts, Codex r1). The 1px tolerance is DELIBERATE: scroll and client sizes
+// are rounded to whole pixels separately. Blind to clipping by an ANCESTOR's overflow, to text
+// covered by another element, and at 390 to the difference between a sheet you pan sideways and
+// one cut off (the frames and the PNG are read by eye for those). Red arm:
+// `--origin <url> --inject-css "h3 + p { visibility: hidden }"` must read hidden 10 and FAIL.
 // textContent is compared whitespace-collapsed over the whole page, controls included, so a space
 // swapped for a no-break space would read identical (Codex r1 LOW, recorded; the diff edits no
 // text node).
@@ -49,6 +53,10 @@ const PORT = 3934;
 const originArg = process.argv.indexOf("--origin");
 const LIVE = originArg > 0 ? process.argv[originArg + 1] : null;
 const BASE = LIVE ?? `http://127.0.0.1:${PORT}`;
+// Red arm only: CSS added to the measured page (never the "before"), e.g. "h3 + p { visibility: hidden }".
+const injectArg = process.argv.indexOf("--inject-css");
+const INJECT = injectArg > 0 ? process.argv[injectArg + 1] : null;
+if (INJECT) console.log(`INJECTED CSS (red arm; this run's verdict is not evidence of the page): ${INJECT}`);
 const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
 const out = join(root, "tmp", "poster");
 mkdirSync(out, { recursive: true });
@@ -101,9 +109,14 @@ function measurePage() {
   // I-104 (2026-12-04): a row description is the <p> right after the row's <h3>, found by
   // STRUCTURE, not by class (the old `.truncate` selector read "0 of 0" once the class went, a pass
   // for the wrong reason). Clipped = the box overflows either way, so a line-clamp is caught too.
-  const descs = [...pageRoot.querySelectorAll("h3 + p")].filter(visible);
+  // No visibility FILTER (Codex 12-04 r1): a filter let an unrelated h3 + p refill the count when a
+  // real description was hidden. Every match counts, and a hidden one is its own failure.
+  const descs = [...pageRoot.querySelectorAll("h3 + p")];
   const truncated = descs
     .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+    .map((el) => el.textContent.trim().slice(0, 60));
+  const hidden = descs
+    .filter((el) => !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
     .map((el) => el.textContent.trim().slice(0, 60));
   const truncateCount = descs.length;
   const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -113,7 +126,7 @@ function measurePage() {
       const cs = getComputedStyle(el);
       return `${cs.fontFamily.split(",")[0].replace(/["']/g, "").trim()} ${cs.fontWeight} ${cs.fontStyle} ${cs.textTransform} | ${el.textContent.trim().replace(/\s+/g, " ").slice(0, 40)}`;
     });
-  return { root: pageRoot.getAttribute("data-dp"), whole, truncated, truncateCount, faces };
+  return { root: pageRoot.getAttribute("data-dp"), whole, truncated, hidden, truncateCount, faces };
 }
 
 async function measure(base, label, browser) {
@@ -122,6 +135,7 @@ async function measure(base, label, browser) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     await page.goto(`${base}/poster`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+    if (INJECT && label !== "before") await page.addStyleTag({ content: INJECT });
     res[`${w}`] = await page.evaluate(measurePage);
     const file = join(out, `frame-${label}-${w}.png`);
     await page.screenshot({ path: file, fullPage: true });
@@ -202,8 +216,8 @@ try {
   // expected count comes from the data, so a selector that finds nothing reads FAIL, never 0 of 0.
   let clipFails = 0;
   for (const [k, m] of Object.entries(after)) {
-    const ok = !m.error && m.truncateCount === CYCLE_COUNT && m.truncated.length === 0;
-    console.log(`clipped ${tag} ${k}: ${m.error ?? `${m.truncated.length} of ${m.truncateCount} (want 0 of ${CYCLE_COUNT})`}${m.truncated?.length ? ` ${JSON.stringify(m.truncated)}` : ""} -> ${ok ? "ok" : "FAIL"}`);
+    const ok = !m.error && m.truncateCount === CYCLE_COUNT && m.truncated.length === 0 && m.hidden.length === 0;
+    console.log(`clipped ${tag} ${k}: ${m.error ?? `${m.truncated.length} of ${m.truncateCount} (want 0 of ${CYCLE_COUNT}), hidden ${m.hidden.length}`}${m.truncated?.length ? ` ${JSON.stringify(m.truncated)}` : ""}${m.hidden?.length ? ` hidden ${JSON.stringify(m.hidden)}` : ""} -> ${ok ? "ok" : "FAIL"}`);
     if (!ok) clipFails++;
   }
   codes.clipped = clipFails ? 1 : 0;
