@@ -214,8 +214,10 @@ function PosterRow({
         >
           {cycle.name}
         </h3>
+        {/* Whole, wrapped (I-104, 2026-12-04): a clamp at any line count cut most of the ten
+            (170-297 chars at ~87 a line). The sheet has no fixed height, so it grows instead. */}
         <p
-          className="text-ink-soft mt-1 leading-snug max-w-[640px] truncate"
+          className="text-ink-soft mt-1 leading-snug max-w-[640px]"
           style={{ fontSize: 13 }}
         >
           {cycle.short_description}

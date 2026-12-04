@@ -2979,9 +2979,9 @@
       "owner": "sinusoidal-cycles",
       "identified": "2026-12-03",
       "description": "Measured 2026-12-03 by docs/design-pass-2026-11-17/run-poster.mjs: 10 of 10 `.truncate` row descriptions overflow their box at 1280 (scrollWidth > clientWidth), on production before I-102 (Geist) and on the build after it (Plex Serif). Each row's short_description runs one line and is cut mid-sentence ('… the group cohesion th…'), in the downloaded PNG too. The poster is the likeliest paid object (a print), and a print where every description stops mid-word reads unfinished. Options: let the description take two lines (line-clamp-2; the sheet grows about 10 x 18px, so the PNG gets taller), or write a poster-length line per cycle (a copy change, so a claims pass). Not a design-pass face issue: it predates I-102 and was out of its scope.",
-      "closeWhen": "No row description on /poster is cut mid-word at 1280 (run-poster.mjs's truncate count reads 0 of 10, or each line is a deliberate poster-length text), the saved PNG read by eye, and the flag-off page judged.",
+      "closeWhen": "No row description on /poster is clipped at 1280 or 390 (run-poster.mjs's geometry leg 'clipped live <w>: 0 of 10 (want 0 of 10) -> ok' at both widths, found by structure h3 + p, clipped = scrollWidth or scrollHeight past its client size; rewritten 2026-12-04 from the class-based truncate count, which read 0 of 0 once the class went), the saved PNG read by eye, and the flag-off page judged.",
       "nextEvaluation": "2026-12-10",
-      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/docs/design-pass-2026-11-17/run-poster.mjs --origin https://sinusoidalhistory.com — the 'truncate rows cut N of 10' line; 10 of 10 is the open state",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/docs/design-pass-2026-11-17/run-poster.mjs --origin https://sinusoidalhistory.com — the 'clipped live 1280' and 'clipped live 390' lines; 'N of 10' with N > 0, or a count other than 10, is the open state",
       "notes": "2026-12-03 (P3): minted during I-102, which measured the cut on both trees and left it out of scope (acceptance 4 forbade only newly cut rows).",
       "created": "2026-12-03",
       "updated": "2026-12-03"

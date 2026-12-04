@@ -28,6 +28,10 @@
 // already answers on the port. The LIVE run has no identity check: pair it with
 // check-deployed-sha-drift, and note that check-pass-faces compares the final pathname and status
 // only, so a redirect to another host ending at /poster would be read (Codex r1, recorded).
+// I-104 (2026-12-04): the `clipped` leg finds each row description by structure (`h3 + p`) and
+// wants exactly one per cycle in cycles.json, none whose own box overflows (scrollWidth or
+// scrollHeight past its client size). Blind to clipping by an ANCESTOR's overflow, and to text
+// that wraps but overlaps a neighbour (the frames and the PNG are read by eye for that).
 // textContent is compared whitespace-collapsed over the whole page, controls included, so a space
 // swapped for a no-break space would read identical (Codex r1 LOW, recorded; the diff edits no
 // text node).
@@ -49,6 +53,8 @@ const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
 const out = join(root, "tmp", "poster");
 mkdirSync(out, { recursive: true });
 const tag = LIVE ? "live" : "build";
+const cyclesJson = JSON.parse(readFileSync(join(root, "src", "data", "cycles.json"), "utf8"));
+const CYCLE_COUNT = (Array.isArray(cyclesJson) ? cyclesJson : cyclesJson.cycles).length;
 
 function run(label, args, env = {}) {
   return new Promise((done) => {
@@ -92,10 +98,14 @@ function measurePage() {
   if (!pageRoot) return { error: "no poster root" };
   const whole = pageRoot.textContent.replace(/\s+/g, " ").trim();
   const visible = (el) => el.getClientRects().length > 0;
-  const truncated = [...pageRoot.querySelectorAll(".truncate")]
-    .filter((el) => visible(el) && el.scrollWidth > el.clientWidth + 1)
+  // I-104 (2026-12-04): a row description is the <p> right after the row's <h3>, found by
+  // STRUCTURE, not by class (the old `.truncate` selector read "0 of 0" once the class went, a pass
+  // for the wrong reason). Clipped = the box overflows either way, so a line-clamp is caught too.
+  const descs = [...pageRoot.querySelectorAll("h3 + p")].filter(visible);
+  const truncated = descs
+    .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
     .map((el) => el.textContent.trim().slice(0, 60));
-  const truncateCount = pageRoot.querySelectorAll(".truncate").length;
+  const truncateCount = descs.length;
   const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   const faces = [...pageRoot.querySelectorAll("*")]
     .filter((el) => own(el) && visible(el) && !el.closest("svg"))
@@ -115,7 +125,7 @@ async function measure(base, label, browser) {
     res[`${w}`] = await page.evaluate(measurePage);
     const file = join(out, `frame-${label}-${w}.png`);
     await page.screenshot({ path: file, fullPage: true });
-    console.log(`${label} ${w}x${h}: root ${JSON.stringify(res[`${w}`].root)}, ${res[`${w}`].whole?.length} chars, ${res[`${w}`].truncated?.length} of ${res[`${w}`].truncateCount} truncate rows cut · frame ${file}`);
+    console.log(`${label} ${w}x${h}: root ${JSON.stringify(res[`${w}`].root)}, ${res[`${w}`].whole?.length} chars, ${res[`${w}`].truncated?.length} of ${res[`${w}`].truncateCount} row descriptions clipped · frame ${file}`);
     await page.close();
   }
   writeFileSync(join(out, `measure-${label}.json`), JSON.stringify(res, null, 1));
@@ -188,6 +198,15 @@ try {
     if (!ok) found++;
   }
   codes.measured = found ? 1 : 0;
+  // I-104: every cycle's description is on the sheet and none is clipped, at both viewports. The
+  // expected count comes from the data, so a selector that finds nothing reads FAIL, never 0 of 0.
+  let clipFails = 0;
+  for (const [k, m] of Object.entries(after)) {
+    const ok = !m.error && m.truncateCount === CYCLE_COUNT && m.truncated.length === 0;
+    console.log(`clipped ${tag} ${k}: ${m.error ?? `${m.truncated.length} of ${m.truncateCount} (want 0 of ${CYCLE_COUNT})`}${m.truncated?.length ? ` ${JSON.stringify(m.truncated)}` : ""} -> ${ok ? "ok" : "FAIL"}`);
+    if (!ok) clipFails++;
+  }
+  codes.clipped = clipFails ? 1 : 0;
   if (before) {
     let fails = 0;
     for (const k of Object.keys(before)) {
@@ -203,7 +222,7 @@ try {
       if (!same) fails++;
       const was = new Set(a.truncated);
       const newly = b.truncated.filter((t) => !was.has(t));
-      console.log(`compare ${k}: truncate rows cut ${a.truncated.length} -> ${b.truncated.length} of ${b.truncateCount}, newly cut ${newly.length}${newly.length ? ` ${JSON.stringify(newly)}` : ""}`);
+      console.log(`compare ${k}: row descriptions clipped ${a.truncated.length} of ${a.truncateCount} -> ${b.truncated.length} of ${b.truncateCount}, newly clipped ${newly.length}${newly.length ? ` ${JSON.stringify(newly)}` : ""}`);
       if (newly.length) fails++;
       if (b.root !== "poster") {
         console.log(`compare ${k}: the build's root is ${JSON.stringify(b.root)}, wanted "poster" -> FAIL`);
@@ -231,7 +250,7 @@ try {
   }
 }
 console.log(`\nexits: ${JSON.stringify(codes)}`);
-const required = ["measured", "faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
+const required = ["measured", "clipped", "faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
 const missing = required.filter((k) => !(k in codes));
 if (missing.length) console.log(`not run: ${missing.join(", ")}`);
 const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);
