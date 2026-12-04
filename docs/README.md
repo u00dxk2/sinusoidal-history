@@ -13,7 +13,7 @@ One line for every top-level file and folder in `docs/`. Dated files are records
 ## Folders
 
 - `answers/`: David's rulings, verbatim and dated (2026-10-03; 2026-10-21, the one-wave ruling for I-061; 2026-11-21).
-- `archive/`: retired history docs with no live reader (a superseded fact-check prompt, the blocked round-3 note, the 2026-09-26 journey walk).
+- `archive/`: retired history docs with no live reader (a superseded fact-check prompt, the blocked round-3 note, the 2026-09-26 journey walk, and `status-history.md`, the README's phase-by-phase status up to Phase 15).
 - `claims/`: claims passes and Codex review records for one item each (I-078, I-088, I-089, I-092, I-093, I-096 and others), dated. It also holds six runnable checkers those passes used (`run-i078.mjs`, `run-i088.mjs`, `run-curve-file.mjs`, `probe-*.mjs`).
 - `cold-starts/`: one primer per MT date. The newest is the cold-start entry point; `archive/` inside it holds older primers, listed in its `INDEX.md`.
 - `daily/`: the daily report of record, `<MT-date>-prelaunch.md`. The Command Center fetches these by date, so none is moved.
