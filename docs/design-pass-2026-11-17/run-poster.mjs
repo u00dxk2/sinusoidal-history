@@ -10,7 +10,7 @@
 // 2. Builds the working tree with the flag on (NEXT_PUBLIC_DESIGN_PASS_VARIANT=a, as production)
 //    and serves it on 127.0.0.1:3934.
 // 3. Measures the build the same way, and compares: the page's whole textContent (whitespace
-//    collapsed) must be identical, and no `.truncate` row description may be newly cut.
+//    collapsed) must be identical, and no row description (`h3 + p`) may be newly clipped.
 // 4. On the build: check-pass-faces --paths /poster, the PNG the "Download PNG" button saves (its
 //    pixel size, and a copy kept for a read by eye), full-page frames at 1280 and 390, and
 //    check-entry-folds at 320x568, 360x560 and 390x664.
@@ -30,12 +30,16 @@
 // only, so a redirect to another host ending at /poster would be read (Codex r1, recorded).
 // I-104 (2026-12-04): the `clipped` leg finds each row description by structure (`h3 + p`) and
 // wants exactly one per cycle in cycles.json, none whose own box overflows (scrollWidth or
-// scrollHeight past its client size), and none hidden (checkVisibility with visibility and
-// opacity; every match counts, Codex r1). The 1px tolerance is DELIBERATE: scroll and client sizes
-// are rounded to whole pixels separately. Blind to clipping by an ANCESTOR's overflow, to text
-// covered by another element, and at 390 to the difference between a sheet you pan sideways and
-// one cut off (the frames and the PNG are read by eye for those). Red arm:
-// `--origin <url> --inject-css "h3 + p { visibility: hidden }"` must read hidden 10 and FAIL.
+// scrollHeight past its client size), and none hidden by `visibility` or a zero `opacity`
+// (checkVisibility with those two options, and only those; every match counts, Codex r1). It claims
+// nothing else about whether a reader can SEE the text: a paint effect (filter, clip-path, colour,
+// covering element) is the eye-read's job, by choice (Codex r2 found filter: opacity(0); per
+// portable rule 2 the check claims less rather than growing a matcher per CSS property). The 1px
+// tolerance is DELIBERATE: scroll and client sizes are rounded to whole pixels separately. Also
+// blind to clipping by an ANCESTOR's overflow, and at 390 to the difference between a sheet you pan
+// sideways and one cut off. Red arm: `--origin <url> --inject-css "h3 + p { visibility: hidden }"`
+// must print hidden 10; any run given --inject-css ends "RESULT: RED-ARM" (exit 1, never PASS) and
+// writes its frames and PNG under an "-inject" tag, so it cannot stand in for evidence.
 // textContent is compared whitespace-collapsed over the whole page, controls included, so a space
 // swapped for a no-break space would read identical (Codex r1 LOW, recorded; the diff edits no
 // text node).
@@ -50,17 +54,27 @@ const next = join(root, "node_modules/next/dist/bin/next");
 const script = (name) => join(root, "scripts", name);
 const PROD = "https://sinusoidalhistory.com";
 const PORT = 3934;
-const originArg = process.argv.indexOf("--origin");
-const LIVE = originArg > 0 ? process.argv[originArg + 1] : null;
+// A flag whose value is missing or is another flag is refused (Codex 12-04 r2 LOW).
+function flagValue(name) {
+  const i = process.argv.indexOf(name);
+  if (i < 0) return null;
+  const v = process.argv[i + 1];
+  if (!v || v.startsWith("--")) {
+    console.log(`RESULT: USAGE — ${name} needs a value`);
+    process.exit(2);
+  }
+  return v;
+}
+const LIVE = flagValue("--origin");
 const BASE = LIVE ?? `http://127.0.0.1:${PORT}`;
 // Red arm only: CSS added to the measured page (never the "before"), e.g. "h3 + p { visibility: hidden }".
-const injectArg = process.argv.indexOf("--inject-css");
-const INJECT = injectArg > 0 ? process.argv[injectArg + 1] : null;
+// A run with it can never read PASS, and its files carry an "inject" tag (Codex r2 MEDIUM).
+const INJECT = flagValue("--inject-css");
 if (INJECT) console.log(`INJECTED CSS (red arm; this run's verdict is not evidence of the page): ${INJECT}`);
 const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
 const out = join(root, "tmp", "poster");
 mkdirSync(out, { recursive: true });
-const tag = LIVE ? "live" : "build";
+const tag = (LIVE ? "live" : "build") + (INJECT ? "-inject" : "");
 const cyclesJson = JSON.parse(readFileSync(join(root, "src", "data", "cycles.json"), "utf8"));
 const CYCLE_COUNT = (Array.isArray(cyclesJson) ? cyclesJson : cyclesJson.cycles).length;
 
@@ -267,6 +281,7 @@ console.log(`\nexits: ${JSON.stringify(codes)}`);
 const required = ["measured", "clipped", "faces", "png", "folds 320", "folds 360", "folds 390", ...(LIVE ? [] : ["build", "serve", "compare", "serveAtEnd"])];
 const missing = required.filter((k) => !(k in codes));
 if (missing.length) console.log(`not run: ${missing.join(", ")}`);
-const ok = missing.length === 0 && Object.values(codes).every((c) => c === 0);
-console.log(`RESULT: ${ok ? "PASS" : "FAIL"}`);
+const ok = !INJECT && missing.length === 0 && Object.values(codes).every((c) => c === 0);
+if (INJECT) console.log("RESULT: RED-ARM — CSS was injected, so this run is never a PASS (read the clipped lines above)");
+else console.log(`RESULT: ${ok ? "PASS" : "FAIL"}`);
 process.exit(ok ? 0 : 1);
