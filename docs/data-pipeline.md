@@ -1,4 +1,4 @@
-<!-- Moved whole from AGENTS.md on 2026-11-04 (MT, housekeeping night, docs/housekeeping/2026-11-04-inventory.md), both blocks with their markers. AGENTS.md keeps a one-line pointer here; `scripts/spectral_verdict.py` and `src/lib/testedSeries.test.ts` still say "AGENTS.md invariant", and that pointer is how the cite resolves. Read this before adding or refreshing a CSV, a cycle, a pairing or a period. -->
+<!-- Moved whole from AGENTS.md on 2026-11-04 (MT, housekeeping night, docs/housekeeping/2026-11-04-inventory.md), both blocks with their markers. AGENTS.md keeps a one-line pointer here; `scripts/spectral_verdict.py` still says "AGENTS.md invariant" and `src/lib/testedSeries.test.ts` cites AGENTS.md, and that pointer is how both cites resolve. Read this before adding or refreshing a CSV, a cycle, a pairing or a period. -->
 
 <!-- BEGIN:reproducible-data-pipeline -->
 # Every derived data series gets a committed build script

@@ -21,7 +21,7 @@ human, where it got hard — lives at
 
 1. `AGENTS.md` (loaded through `CLAUDE.md`): the rules that bite on every edit.
 2. `docs/cold-starts/<latest MT date>.md`: the newest primer and its first action.
-3. `continuity/items.json`: open items (I-0xx) and watches (W-0xx), each with its `nextEvaluation` date.
+3. What is due: `node C:/dev/skylark/skylark-site/scripts/check-due-gates-dispositioned.mjs --snapshot`. It reads `continuity/items.json` (open items I-0xx and watches W-0xx, each with its `nextEvaluation` date). That file is over 500 KB, so open it by id, not whole.
 4. `docs/daily-config.md`: where state lives, the CI and deploy reads, the traffic instruments.
 5. `docs/README.md`: one line for every docs/ file and folder.
 6. Data truth: `src/data/cycles.json`, `src/data/series.json`, `public/data/spectral/verdicts.json` (written only by `scripts/spectral_verdict.py`).
@@ -360,7 +360,8 @@ docs/                         See docs/README.md for every file and folder
 continuity/
   items.json                  Open items and watches, with their read commands
 scripts/
-  build_*.py                  Reproducible data rebuilds (Maddison, Fernald, Stimson, HATCH)
+  build_*.py                  Reproducible data rebuilds (Maddison, Fernald, Stimson, HATCH),
+                              plus build_plex_subsets.py (the font subsets in src/fonts)
   verify_tfp.py               TFP derivation verifier
   audit_cycle_rationales.py   cos-math audit of the rationale prose
   spectral_verdict.py         The pre-registered spectral verdict (manifest in spectral/)

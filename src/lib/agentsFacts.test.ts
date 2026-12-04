@@ -78,7 +78,7 @@ describe("what AGENTS.md says matches the file that defines it", () => {
   });
 
   it("the two sections moved out on 2026-11-04 still resolve from their pointers", () => {
-    // spectral_verdict.py and testedSeries.test.ts send readers to "AGENTS.md invariant".
+    // spectral_verdict.py sends readers to "AGENTS.md invariant"; testedSeries.test.ts cites AGENTS.md.
     expect(read("scripts/spectral_verdict.py")).toContain("AGENTS.md");
     expect(agents).toContain("`docs/data-pipeline.md`");
     expect(read("docs/data-pipeline.md")).toContain("scripts/spectral_verdict.py");
