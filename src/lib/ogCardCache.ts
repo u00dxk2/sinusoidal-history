@@ -9,7 +9,7 @@
 
 import { createRenderGate } from "./renderGate";
 
-export const CARD_HEADERS = {
+const CARD_HEADERS = {
   "Content-Type": "image/png",
   "Cache-Control": "public, max-age=3600, s-maxage=86400",
 };

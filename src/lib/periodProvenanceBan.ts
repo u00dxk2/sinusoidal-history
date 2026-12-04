@@ -8,7 +8,7 @@
 //
 // Ceiling: a phrase ban. A new overclaim in other words passes; "the period this site uses for
 // the theory" is the wording the surfaces now carry, and the tests pin it on each one.
-export const PERIOD_PROVENANCE_BANNED: readonly RegExp[] = [
+const PERIOD_PROVENANCE_BANNED: readonly RegExp[] = [
   /theory'?s (own|exact|declared)( stated)? period/i,
   /\b(its own|their|his|her|the exact) stated period/i,
   /theory'?s stated (cycle|period)/i,
