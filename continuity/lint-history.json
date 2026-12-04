@@ -44,5 +44,9 @@
   ],
   "2026-11-07": [
     "UNTRACKED_COMMITS"
+  ],
+  "2026-12-03": [
+    "UNTRACKED_COMMITS",
+    "STALE_HOLD"
   ]
 }
