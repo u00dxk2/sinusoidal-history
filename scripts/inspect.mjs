@@ -1,3 +1,9 @@
+// Full-page screenshots of the main routes for a quick visual look (dev only, no assertions).
+// Desktop 1280x900 (/, two focused views, /poster, /methods, /about, /embed/docs), phone 390x844
+// (/, a focused view, /poster), and element shots of the summary panel and the brush.
+// Writes PNGs to screenshots/ (gitignored). Run: node scripts/inspect.mjs; BASE_URL overrides
+// the default origin, https://sinusoidalhistory.com. These are fullPage shots, so they do not
+// show the fold; for what a reader sees without scrolling use scripts/capture-frame.mjs.
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "https://sinusoidalhistory.com";
