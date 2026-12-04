@@ -38,8 +38,9 @@
 // tolerance is DELIBERATE: scroll and client sizes are rounded to whole pixels separately. Also
 // blind to clipping by an ANCESTOR's overflow, and at 390 to the difference between a sheet you pan
 // sideways and one cut off. Red arm: `--origin <url> --inject-css "h3 + p { visibility: hidden }"`
-// must print hidden 10; any run given --inject-css ends "RESULT: RED-ARM" (exit 1, never PASS) and
-// writes its frames and PNG under an "-inject" tag, so it cannot stand in for evidence.
+// must print hidden 10. --inject-css is accepted with --origin only (a build run refuses it); such a
+// run ends "RESULT: RED-ARM" (exit 1, never PASS), echoes the CSS as one quoted JSON string, and
+// writes its frames and PNG under a "live-inject" tag, so it cannot stand in for evidence.
 // textContent is compared whitespace-collapsed over the whole page, controls included, so a space
 // swapped for a no-break space would read identical (Codex r1 LOW, recorded; the diff edits no
 // text node).
@@ -69,8 +70,14 @@ const LIVE = flagValue("--origin");
 const BASE = LIVE ?? `http://127.0.0.1:${PORT}`;
 // Red arm only: CSS added to the measured page (never the "before"), e.g. "h3 + p { visibility: hidden }".
 // A run with it can never read PASS, and its files carry an "inject" tag (Codex r2 MEDIUM).
+// LIVE runs only (Codex r3): the build run's shared "before" files and its port refusal stay
+// untouched. A value starting with "--" is refused by flagValue (DELIBERATE: fails closed).
 const INJECT = flagValue("--inject-css");
-if (INJECT) console.log(`INJECTED CSS (red arm; this run's verdict is not evidence of the page): ${INJECT}`);
+if (INJECT && !LIVE) {
+  console.log("RESULT: USAGE — --inject-css is a red arm for a LIVE run (--origin <url>) only");
+  process.exit(2);
+}
+if (INJECT) console.log(`INJECTED CSS (red arm; never evidence of the page): ${JSON.stringify(INJECT)}`);
 const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
 const out = join(root, "tmp", "poster");
 mkdirSync(out, { recursive: true });
