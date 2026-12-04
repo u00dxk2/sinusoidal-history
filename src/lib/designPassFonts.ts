@@ -7,7 +7,7 @@
 // them inside `.dp` and `[data-dp]`.
 import localFont from "next/font/local";
 
-export const dpDisplay = localFont({
+const dpDisplay = localFont({
   src: [{ path: "../fonts/ibm-plex-sans-condensed-latin-600.woff2", weight: "600", style: "normal" }],
   variable: "--font-dp-display",
   display: "swap",
@@ -15,7 +15,7 @@ export const dpDisplay = localFont({
   fallback: ["Arial Narrow", "Arial", "sans-serif"],
 });
 
-export const dpText = localFont({
+const dpText = localFont({
   src: [
     { path: "../fonts/ibm-plex-serif-latin-400.woff2", weight: "400", style: "normal" },
     { path: "../fonts/ibm-plex-serif-latin-600.woff2", weight: "600", style: "normal" },

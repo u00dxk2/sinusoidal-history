@@ -22,7 +22,7 @@
 
 export type DesignVariant = "a";
 
-export function parseDesignVariant(value: string | undefined | null): DesignVariant | null {
+function parseDesignVariant(value: string | undefined | null): DesignVariant | null {
   return value === "a" ? value : null;
 }
 

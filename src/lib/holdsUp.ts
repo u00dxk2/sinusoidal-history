@@ -41,7 +41,7 @@ export const NO_SERIES_REASON =
  * I-078 (2026-11-19). The stored period of the cycle a surface draws, or null for an id this site
  * does not carry. The verdicts are frozen at these periods.
  */
-export function storedPeriod(cycle: Cycle): number | null {
+function storedPeriod(cycle: Cycle): number | null {
   // The frozen verdict row's own period first (Codex r3: if cycles.json ever moved away from it,
   // the catalogue period would no longer be the one the verdict was judged at).
   return (

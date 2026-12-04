@@ -72,7 +72,7 @@ export type OgFont = {
   style: "normal";
 };
 
-export const OG_FONT_FILES: { name: string; file: string; weight: 400 | 600 }[] = [
+const OG_FONT_FILES: { name: string; file: string; weight: 400 | 600 }[] = [
   { name: OG_DISPLAY_FAMILY, file: "ibm-plex-sans-condensed-latin-600.ttf", weight: 600 },
   { name: OG_TEXT_FAMILY, file: "ibm-plex-serif-latin-400.ttf", weight: 400 },
   { name: OG_TEXT_FAMILY, file: "ibm-plex-serif-latin-600.ttf", weight: 600 },

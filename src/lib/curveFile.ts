@@ -19,7 +19,7 @@ import type { SpectralVerdictRow } from "@/lib/spectral";
  * font.
  */
 
-export const CURVE_FILE_WIDTH = 1200;
+const CURVE_FILE_WIDTH = 1200;
 
 const PAPER = "#fafaf6";
 const INK = "#1a1a1a";
@@ -90,7 +90,7 @@ export function curveFileForCycle(cycle: Cycle, year: number): string | null {
   });
 }
 
-export function curveFileSvg({
+function curveFileSvg({
   cycle,
   year,
   series,
