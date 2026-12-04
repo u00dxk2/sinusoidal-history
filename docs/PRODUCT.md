@@ -1,5 +1,7 @@
 # PRODUCT.md — Sinusoidal History (sinusoidalhistory.com)
 
+> **Record of 2026-11-17, kept as written.** The pass went live behind `NEXT_PUBLIC_DESIGN_PASS_VARIANT=a` that night (round 3), so "nothing in this file is live" below is no longer true. `docs/SCREENS.md` is the current account.
+
 Written 2026-11-17 (MT) for the design and copy pass, round 2. Design decisions are in `docs/DESIGN.md`.
 
 **How this file was made.** A helper listed 120 facts from source with file and line (round 0, `tmp/design-pass-round0-facts.md`, read at f478ebd). A reviewer from the other model family (Codex, model gpt-6.2-sol, read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`) then judged every line. The known list below holds only lines it marked HOLDS, or the narrower sentence it gave. Every product fact in the copy at the end is on that list. Nothing in this file is live.

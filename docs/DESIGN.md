@@ -1,5 +1,7 @@
 # DESIGN.md — Sinusoidal History
 
+> **Record of 2026-11-17, kept as written.** The pass went live behind `NEXT_PUBLIC_DESIGN_PASS_VARIANT=a` that night (round 3), so "nothing here is live" below is no longer true. `docs/SCREENS.md` is the current account.
+
 Written 2026-11-17 (MT) for the design and copy pass, round 2 (brief: `skylark-site/docs/specs/design-pass-brief-2026-11-17.md`). This is the P1 direction. No CSS exists for it yet. Nothing here is live, and nothing goes live without David's pick on the review page.
 
 Product facts are in `docs/PRODUCT.md`. This file makes design decisions only; where it describes today's site it cites the file it read.

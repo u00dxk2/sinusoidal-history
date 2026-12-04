@@ -23,7 +23,7 @@ human, where it got hard — lives at
 2. `docs/cold-starts/<latest MT date>.md`: the newest primer and its first action.
 3. What is due: `node C:/dev/skylark/skylark-site/scripts/check-due-gates-dispositioned.mjs --snapshot`. It reads `continuity/items.json` (open items I-0xx and watches W-0xx, each with its `nextEvaluation` date). That file is over 500 KB, so open it by id, not whole.
 4. `docs/daily-config.md`: where state lives, the CI and deploy reads, the traffic instruments.
-5. `docs/README.md`: one line for every docs/ file and folder.
+5. `docs/README.md`: the five docs to read first, then one line for every top-level docs/ file and folder.
 6. Data truth: `src/data/cycles.json`, `src/data/series.json`, `public/data/spectral/verdicts.json` (written only by `scripts/spectral_verdict.py`).
 7. Gates: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. CI runs all four plus `npm audit`, and Render deploys only after CI is green.
 8. David's rulings, verbatim and dated: `docs/answers/<date>.md`.
