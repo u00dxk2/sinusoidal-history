@@ -17,9 +17,10 @@ const SITE_OVERCLAIM =
   /each theorist|anchored (the|their) cycle|anchor their forecasts|we read (them|these)|their (climaxes|forecasts) (happen to )?land|selection effect|don't get republished/i;
 
 // Every surface that explains the cluster: the pages, their markdown mirrors, the crawler
-// summary and the README. A new surface joins this list. README.md is read WHOLE except its
-// `## Status` section, which is history and quotes the old wording (Codex r2 on cf263a8: a
-// one-paragraph slice missed the project-structure line).
+// summary and the README. A new surface joins this list. README.md is read WHOLE (Codex r2 on
+// cf263a8: a one-paragraph slice missed the project-structure line). Its phase-by-phase status
+// history, which quotes the old wording, moved to docs/archive/status-history.md on 2026-12-03,
+// so the `## Status` skip this list carried until then is gone.
 const CLUSTER_SURFACES: { path: string; skipFrom?: string; skipTo?: string }[] = [
   { path: "src/components/ConvergenceNote.tsx" },
   { path: "src/app/(app)/about/page.tsx" },
@@ -27,7 +28,7 @@ const CLUSTER_SURFACES: { path: string; skipFrom?: string; skipTo?: string }[] =
   { path: "src/app/(app)/colophon/page.tsx" },
   { path: "public/colophon.md" },
   { path: "public/llms.txt" },
-  { path: "README.md", skipFrom: "\n## Status\n", skipTo: "\n## Stack\n" },
+  { path: "README.md" },
 ];
 
 // Visible prose of a surface. Source files: whole-line `//` comments and block comments are
