@@ -85,3 +85,12 @@
 
 - Lane HEAD 8d60eae (main, clean). Live 8d60eae9.
 - Red-read output kept in the session scratchpad; the frames and the saved PNG are in `tmp/poster/` (gitignored).
+
+### Close
+
+- ACTION: COMPLETED · item I-104 · P3 fc895a14. The manager review (3b9e2c3d) read it COMPLETED against the rewritten closeWhen, with no defects found.
+- **Known gap, not a pending read:** e3d1a46 (the r3 refusals and wording in `run-poster.mjs`: `--inject-css` live-only, one-line JSON echo, the I-104 readCommand naming "hidden N") shipped without a fourth Codex round. Its two behaviours were each exercised by hand: a build-mode `--inject-css` printed "RESULT: USAGE — --inject-css is a red arm for a LIVE run (--origin <url>) only" (exit 2), and the live inject run printed the CSS as one JSON string and ended RESULT: RED-ARM (exit 1). No reviewer from the other model family has read that commit.
+- Since the P3 post: nothing changed on the site. The report and ledger close are at 5e499ca (docs only, deployed in sync per the review's drift read).
+- Ledger delta: I-104 closed (in the P3 commit 5e499ca, hand-edited, not through continuity-edit). I-087 got a note through continuity-edit: I-104's encounter rides its /poster first-event trigger. Hygiene draft: 0 lines, 0 accepted · 0 amended · 0 rejected. check-wait-justification PASS; check-engineering-zero PASS (no Sentry project is registered for this lane, so it searched none). Due gates: `check-due-gates-dispositioned` "verdict: CLEAR", snapshot CURRENT (taken 2026-12-04), 0 due.
+- Pending reads: I-073 2026-12-08 (CITATION.cff text, then a read-only Codex claims pass); I-071, I-086, I-087 2026-12-09; I-103 2026-12-14. The poster's encounter is blind (no analytics); its trigger is a /poster row in a Search Console page-only read.
+- Carried to the next primer, per the 12-03 relay: `held/search-day-build` (tip 030d293) is kept. Diffed against the release 451a07a7, it is the earlier cut of the worked example (Year column, weaker tests) plus report docs.
