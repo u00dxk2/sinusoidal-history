@@ -10,6 +10,7 @@
 > - "one knob per cycle (the calibration year)": there are two adjustable values, the reference peak and the period.
 > - "The data files live in `/src/data`": the definitions do. The CSVs and their provenance files are in `public/data`.
 > - "the test suite (45 cases) is in `/src/lib/cycleMath.test.ts`": that file holds 7 cases today, and the suite spans many files.
+> - Added 2026-12-05. "the 'Why every cycle peaks near now' prose on /about. Selection effect is the whole editorial point of the project": /about has no section by that name, and no page on the site calls anything a selection effect any more. The Schlesinger mismatch is still surfaced, in his cycle's caveat and in the /about section "Why each cycle is drawn once, not as a repeating wave", where the site reads it as a sign of how much a fixed sinusoid depends on its reference peak.
 
 Mark R and I were on a phone call Friday - both of us walking, both on our own loops. He pitched what he called "the sinusoidal pattern of history": could you plot Khaldun's 5 stages, Huntington's 60-year cycles, and the rest as actual sine waves on one axis, and see where they net out? He also raised counterfactuals and alternate-history maps as related territory. I told him I'd take a swing.
 
