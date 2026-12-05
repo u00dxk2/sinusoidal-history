@@ -49,7 +49,7 @@ second lane. The fleet roster reads the lane through that alias.
 to `main`. Read it for a commit with:
 
 ```powershell
-node ../skylark-site/scripts/check-ci-status.mjs --workflow ci.yml
+node C:/dev/skylark/skylark-site/scripts/check-ci-status.mjs --repo-dir C:/dev/skylark/sinusoidal-cycles --workflow ci.yml
 ```
 
 **Since 2026-10-05 Render deploys only after CI passes** (`autoDeployTrigger: checksPass`,
