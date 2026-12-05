@@ -19,12 +19,13 @@ abstract: >-
   a real long-run empirical data series, and a calibration panel lets a
   reader move a cycle's peak and watch its correlation with the data
   change. The site is an editorial comparison tool, not a forecasting
-  instrument: it shows how much each curve's fit to data depends on the
-  reference peak year chosen for it. Data sources are documented on
-  the site's /methods page; per-source provenance is committed alongside
-  each CSV. Live at https://sinusoidalhistory.com — Zenodo does not import
-  the `url:` field below, so the site address is stated here to reach the
-  archived record's description.
+  instrument: for each of the nine paired cycles it shows how much the
+  curve's fit to its data depends on the reference peak year chosen for
+  it. Data sources are documented on the site's /methods page;
+  per-source provenance is committed alongside each CSV. Live at
+  https://sinusoidalhistory.com — Zenodo does not import the `url:` field
+  above, so the site address is stated here to reach the archived
+  record's description.
 keywords:
   - long-wave theory
   - cliodynamics
