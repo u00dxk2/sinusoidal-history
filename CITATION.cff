@@ -23,9 +23,10 @@ abstract: >-
   curve's fit to its data depends on the reference peak year chosen for
   it. Data sources are documented on the site's /methods page;
   per-source provenance is committed alongside each CSV. Live at
-  https://sinusoidalhistory.com — Zenodo does not import the `url:` field
-  above, so the site address is stated here to reach the archived
-  record's description.
+  https://sinusoidalhistory.com.
+# The site address stays in the abstract because Zenodo does not import
+# the url: field (the live v1.2.0 record, read 2026-12-05, links only the
+# GitHub tag), so this is the only way it reaches the archived description.
 keywords:
   - long-wave theory
   - cliodynamics
