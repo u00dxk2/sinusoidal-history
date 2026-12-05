@@ -67,3 +67,16 @@ USER-VISIBLE: GitHub's "Cite this repository" abstract for Sinusoidal History no
 - **Yesterday's recommendations:** I-104 executed (closed, live e3d1a46, per the 12-04 BLUF). The held branch carries as above.
 - **Product-love rotation:** `check-cycle-rotation --lane sinusoidal-cycles`: no cycle picks this lane today (exit 0).
 - **Prior-retro recurrence:** none bears on this choice. The CARRIED finding (Codex r3 spent on a test-only flag) is the reason this claims pass is scoped to the abstract's sentences only.
+
+### Close
+
+ACTION: COMPLETED · item I-073 · P3 efd01151
+
+- **Manager review 348535e2: COMPLETED,** plus one defect I had not named. The abstract's last sentence spoke to the tooling ("Zenodo does not import the `url:` field above…"), and it is what a reader sees in GitHub's Cite panel. Fixed at the close in 381efe2: the abstract now ends "Live at https://sinusoidalhistory.com.", and the Zenodo reason is a YAML comment. That only removes words, so it adds no new claim and no claims round was run. A YAML parse confirmed `version` 1.2.0 and `date-released` 2026-08-20 are unchanged, and that "Zenodo" and "url:" no longer appear in the abstract. Pushed 334cfb8..381efe2.
+- **Ledger delta:**
+  - I-073 closed at P3 (334cfb8), with the receipt in its notes.
+  - I-105 minted: the Zenodo release question, deferred with a date. It is due 2026-12-08. Its readCommand re-reads GitHub `traffic/views` for an encounter and the Zenodo record for "selection effect". Its trigger for recommending v1.2.1 (the tooling sentence fixed first, per the review) is now met. A release publishes under David's name, so a recommendation goes to him as a card.
+- **Hygiene draft:** 0 lines (no inputs). `check-wait-justification` PASS (35 of 112 rows carry a wait; 0 warn). `check-engineering-zero --project sinusoidal-cycles` PASS (0 findings, 0 unreadable; no Sentry project registered for this lane). READ-MUTATED: none.
+- **Due gates:** `check-due-gates-dispositioned` (no flag): "snapshot CURRENT (taken 2026-12-05)", verdict CLEAR, 0 due.
+- **Pending reads:** 12-08 I-105, an encounter read of GitHub traffic/views plus the Zenodo release decision. Still open: nobody is measured seeing the change.
+- **Receipt:** P3's line still holds. 381efe2 removes the tooling sentence from the same abstract, and no bracket changed.

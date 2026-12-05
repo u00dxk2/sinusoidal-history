@@ -2988,6 +2988,22 @@
       "updated": "2026-12-04",
       "closedAt": "2026-12-04",
       "lastEvaluated": "2026-12-04"
+    },
+    {
+      "id": "I-105",
+      "title": "Zenodo's archived v1.2.0 description still carries the withdrawn selection-effect abstract; a v1.2.1 release would carry the corrected one",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-05",
+      "description": "I-073 (closed 2026-12-05) fixed CITATION.cff on main (6740b3c, 347cf54, and the tooling-sentence fix at the 12-05 close), so GitHub's Cite box serves the corrected abstract. Zenodo reads CITATION.cff only at a tagged release: the live v1.2.0 record (zenodo.org/api/records/22036252, read 2026-12-05) still says the site makes a selection effect visible. Its stats that day: 43 views all time, 26 on v1.2.0, 0 downloads. Manager review 348535e2: cut v1.2.1 only after the abstract's tooling sentence is fixed, so the archive gets the corrected text once. That sentence was fixed at the 12-05 close. Whether a release is worth cutting now is the open call. A release publishes an archived record under David's name, so the decision needs his word if the lane recommends one.",
+      "closeWhen": "Either a v1.2.1 Zenodo record whose description has no 'selection effect' (read with the readCommand's Zenodo leg), or a recorded decision to leave v1.2.0 as it is, with the reason.",
+      "nextEvaluation": "2026-12-08",
+      "readCommand": "gh api repos/u00dxk2/sinusoidal-history/traffic/views — the encounter read (a repo view after the 2026-12-05 push, not separable from the owner); then curl -s -L https://zenodo.org/api/records/21998618 and check the description for 'selection effect' and the stats",
+      "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0.",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
     }
   ],
   "knownPatterns": [
