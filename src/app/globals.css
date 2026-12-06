@@ -301,6 +301,22 @@ body {
   font-feature-settings: normal;
 }
 
+/* Real code keeps a monospace face (I-103, 2026-12-06; docs/DESIGN.md, Type). The pass removes
+   monospace as FURNITURE (labels, breadcrumbs, years), which `[data-dp] .font-mono` maps to the
+   display face. Text that IS code (a `<code>` or `<pre>`: an iframe snippet, a query key, a file
+   path) is read and copied character by character, so it is set in the reader's own system
+   monospace, upright at 400. No font file is shipped for it, and Geist Mono (the pre-pass face) is
+   not named. The second selector outranks `[data-dp] .font-mono` for a `<code class="font-mono">`.
+   Check: node scripts/check-pass-faces.mjs <origin> judges a run inside code or pre by this rule. */
+[data-dp] :is(code, pre),
+[data-dp] :is(code, pre).font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-feature-settings: normal;
+  letter-spacing: normal;
+}
+
 /* The curve figure's own text (I-100, 2026-12-02; src/components/CycleCurveFigure.tsx). It sits
    above the verdict box on seven pages and below it on the three claim pages, so no rule above
    reached it the same way on all ten. Its ring caption and hatch label were set in Geist with a

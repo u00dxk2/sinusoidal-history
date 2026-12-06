@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cycles } from "@/data/cycles";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/siteConfig";
 import { pageSocial } from "@/lib/pageMetadata";
+import { designVariant } from "@/lib/designPass";
 
 export const metadata = {
   // Bare segment — the root layout's template appends "· Sinusoidal History".
@@ -62,7 +63,13 @@ export default function EmbedDocs() {
        (no (app) <main> wrapper on /embed routes), and mx-auto suppresses the
        flex cross-axis stretch — the page sized to fit-content (~750px) on a
        390px phone, clipping prose mid-sentence. Journey-walk 2026-08-24, J9. */
-    <div className="w-full max-w-3xl mx-auto px-6 py-10">
+    /* data-dp: the design pass's prose faces (globals.css `[data-dp="prose"]`), only when its
+       build-time flag is set (I-103). The snippets and every `<code>` keep a system monospace
+       face under the pass: on this page the text is code (docs/DESIGN.md, Type). */
+    <div
+      className="w-full max-w-3xl mx-auto px-6 py-10"
+      data-dp={designVariant() ? "prose" : undefined}
+    >
       <h1 className="text-2xl font-semibold tracking-tight">
         Embed Sinusoidal History
       </h1>

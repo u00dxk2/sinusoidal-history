@@ -14,6 +14,12 @@
 //      "SemiBold" file, 400 by a file that is not SemiBold (the pass ships Plex Sans Condensed 600,
 //      Plex Serif 400 and 600, src/lib/designPassFonts.ts). Any other computed weight fails;
 //   3. its computed font-style is normal (no italic is shipped, so a slant is synthesised).
+// CODE RUNS (I-103, 2026-12-06): a run whose element sits inside a `<code>` or `<pre>` is judged by
+// the code rule instead (docs/DESIGN.md, Type: real code keeps the reader's system monospace). It
+// passes only when every font that drew it is a SYSTEM font (CDP isCustomFont false: no web font,
+// so neither Plex nor the retired Geist Mono), at computed weight 400, upright. The exemption is
+// decided by the ELEMENT, never by a font name, so adding a family to a list cannot exempt prose.
+// The count of code runs is printed per leg.
 // Nothing here reads a family name from the page's CSS: the drawn file is the evidence. (Rounds 1
 // and 2 of Codex on 5d98d14 and 26aae50 found that a check keyed on the page's own CSS variables,
 // or on one sampled witness element, can be satisfied without the text being in Plex.)
@@ -127,6 +133,8 @@ function tagElements() {
         style: cs.fontStyle,
         el: `${el.tagName.toLowerCase()}${cls ? "." + cls : ""}`,
         text: n.textContent.trim().replace(/\s+/g, " ").slice(0, 50),
+        // Inside real code (I-103): judged by the code rule in judge().
+        code: !!el.closest("code, pre"),
         // Glyphs upstream Plex lacks (KNOWN_ABSENT in the header).
         absent: (n.textContent.match(/[Δφ▾]/g) ?? []).length,
       });
@@ -137,6 +145,13 @@ function tagElements() {
 
 function judge(e, fonts) {
   if (!fonts.length) return "no font reported";
+  if (e.code) {
+    const web = fonts.filter((f) => f.isCustomFont);
+    if (web.length) return `code drawn by web font ${web.map((f) => `${f.familyName} x${f.glyphCount}`).join(" + ")}`;
+    if (e.style !== "normal") return `code style ${e.style}`;
+    if (e.weight !== "400") return `code weight ${e.weight}`;
+    return null;
+  }
   const plex = fonts.filter((f) => f.isCustomFont && f.familyName.startsWith(EXPECT_FAMILY));
   const other = fonts.filter((f) => !plex.includes(f));
   const otherGlyphs = other.reduce((n, f) => n + f.glyphCount, 0);
@@ -216,13 +231,14 @@ try {
       await cdp.detach();
       probedAll += read;
       const summary = [...drawnBy].map(([n, g]) => `${n} ${g}`).join(", ");
+      const codeRuns = t.els.filter((e) => e.code).length;
       report.pages.push({ key, root: t.root, probed: read, bad, drawnBy: Object.fromEntries(drawnBy), knownAbsent: absent });
       if (read !== t.els.length) {
         console.log(`${key}: FAIL — tagged ${t.els.length} text run(s) but CDP read ${read}`);
         failed += 1;
         continue;
       }
-      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s), ${bad.length} not drawn in the pass faces; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
+      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s) (${codeRuns} in code, judged as system monospace), ${bad.length} not drawn in the pass faces; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
       const groups = new Map();
       for (const b of bad) {
         const g = b.why.replace(/ x\d+/g, "");
