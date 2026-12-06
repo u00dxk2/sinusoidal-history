@@ -5,7 +5,7 @@
 // window after a short drag, the strip's page top moves 0px, and a pan inside the box says it moved.
 // I-068 (2026-11-11) adds: the readout on the first load, and after a drag, says nothing is drawn
 // after the current year. Red arm on record: production b057ec71 (before the note shipped).
-import { chromium } from "file:///C:/dev/skylark/sinusoidal-cycles/node_modules/playwright/index.mjs";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const origin = process.argv[2] || "https://sinusoidalhistory.com";
 const [vw, vh] = (process.argv[3] || "390x664").split("x").map(Number);

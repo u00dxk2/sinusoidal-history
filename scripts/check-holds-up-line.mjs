@@ -62,7 +62,7 @@
 // ([data-holds-up-closed]) and the glance figure's caption are NOT judged here; the cold walk
 // judges them, and the line's words come from holdsUpCard, which holdsUp.test.ts pins.
 import { readFileSync } from "node:fs";
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv[2] ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const cycles = JSON.parse(

@@ -25,7 +25,7 @@
 // (only settled positions are read), a deliberately delayed CSV, and seven of the nine paired
 // cycles (two are walked).
 // It checks that the drag is VISIBLE, not that a reader understands it; that is W-003's cold walk.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv[2] ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const results = [];

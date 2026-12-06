@@ -46,7 +46,7 @@
 // (scripts/build_plex_subsets.py --check owns the files). The 404 leg compares the final pathname
 // and status only.
 import { readFileSync, writeFileSync } from "node:fs";
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const argv = process.argv.slice(2);
 const origin = argv.find((a) => /^https?:\/\//.test(a));

@@ -9,7 +9,7 @@
 // Written for I-008 (2026-09-28, commit cdc1e4c). The red arm is production before that deploy:
 // 6 of 12 legs OVERLAP ("1920 x now · 2026" at 320 and 360, "2050 x now · 2026" at 1440, on the
 // default view and the focused facet). After the deploy, 12 of 12 OK.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv[2] ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const browser = await chromium.launch();

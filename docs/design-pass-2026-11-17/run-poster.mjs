@@ -194,7 +194,7 @@ async function legs(codes, browser) {
 
 const codes = {};
 let server = null;
-const { chromium } = await import("playwright");
+const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
 const browser = await chromium.launch();
 try {
   let before = null;

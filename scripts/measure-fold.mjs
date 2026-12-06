@@ -12,7 +12,7 @@
 // the home page's first cycle curve is `[data-facet-id] svg[role="img"]`.
 //
 // Exit 0 the answer is fully visible · 1 it is cut · 2 the section is missing.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const url = process.argv[2];
 const width = Number(process.argv[3] ?? 390);

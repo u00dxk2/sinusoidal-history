@@ -29,7 +29,7 @@
 // NOT seen (named, as check-state-phone names them): occlusion by a later-painted element,
 // colour contrast, whether the reader can scroll DOWN to the list, a table cell clipped by an
 // ancestor OTHER than the table's own scroller, and widths between the four measured.
-import { chromium, devices } from "playwright";
+import { chromium, devices } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const results = [];

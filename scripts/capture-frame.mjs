@@ -11,7 +11,7 @@
 // Defaults are an iPhone 14 in Safari: 390x664 VISIBLE, not the 390x844 the
 // device reports. See scripts/measure-fold.mjs for why that distinction is the
 // whole point.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const [url, out] = process.argv.slice(2);
 const width = Number(process.argv[4] ?? 390);

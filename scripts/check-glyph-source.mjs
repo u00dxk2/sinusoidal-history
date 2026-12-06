@@ -25,7 +25,7 @@
 // item inside a flex link; no kerning across the span edge); the Plex files have no kerning or
 // substitution on the probed characters, so today that does not change which font draws them.
 import { writeFileSync } from "node:fs";
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const argv = process.argv.slice(2);
 const origin = argv.find((a) => /^https?:\/\//.test(a));

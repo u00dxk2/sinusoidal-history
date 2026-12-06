@@ -26,6 +26,14 @@ Nine of the ten cycles are paired with a real long-run series: DW-NOMINATE polar
 
 Nine of the ten peak years here fall between 1945 and 2020. That isn't convergence. Some are dates the theorists themselves gave; others are this site's choices, such as the midpoint of a range a theorist named or one year picked from a window. The site says it on the home page, on [/about](https://sinusoidalhistory.com/about), and here. Carry the caveat with you or the rest of the project doesn't work.
 
+## On privacy
+
+The site counts page views and nothing else, with PostHog. It sets no cookies and stores nothing in your browser. Each tab that opens the site gets a random ID held only in memory; reload or close it and the ID is gone, so a returning reader can't be told from a new one.
+
+Each page view records the page as a pattern (a cycle page is `/cycles/:id`), the chart settings in the address if they are the site's own (focus, range, view) and pass a check, the site you came from without its page path, what your browser reports about itself (browser, operating system, language, time zone, screen and window size), and how long you stayed on a page and how far you scrolled. Any other part of the address is dropped before it leaves your browser; at most a yes/no flag notes that a campaign tag or an ad click ID was there. PostHog also receives your IP address, as any server you connect to does, and uses it to estimate a country and city.
+
+Nothing is sent from charts embedded on other sites, from automated browsers, or when your browser sends Do Not Track or Global Privacy Control. The code is in the public repository below (`src/lib/analytics.ts`).
+
 ---
 
 *Thanks Mark. Send the next idea.*
@@ -34,4 +42,4 @@ Source: [u00dxk2/sinusoidal-history](https://github.com/u00dxk2/sinusoidal-histo
 
 David Kooi · Skylark Creations · April 2026
 
-*Last updated: 2026-11-07*
+*Last updated: 2026-12-06*

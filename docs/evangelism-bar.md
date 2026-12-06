@@ -27,7 +27,7 @@ The effect is honest resolution of an argument. Sharing a /cycles/<slug> URL is 
 
 **Qualitative real-user evidence** (`real-user-evidence`), the honest instrument at N < 40. The signal is an unprompted share or mention of a /cycles page with a note like "someone checked".
 
-**Instrument not yet built. This bar reads UNMEASURED.** The site carries no client analytics, by standing choice. Search Console (`node scripts/gsc-read.mjs --start <date>`) sees who was *shown* a page and who clicked through. It cannot see a share. The Render request logs (`scripts/crawl-read.mjs`) see crawlers. Product ships proceed and are reported as unmeasured. If anything is instrumented, it is proportionate and sits alongside a ship, never in place of one.
+**Instrument not yet built. This bar reads UNMEASURED.** Since 2026-12-06 the site runs one cookie-free page-view counter (PostHog `$pageview` only, no storage, no identity; `src/lib/analytics.ts`, David's "one cookie-free counter"). It counts arrivals by page; it cannot see a share or tie a return visit to a reader, so the bar still reads unmeasured. Search Console (`node scripts/gsc-read.mjs --start <date>`) sees who was *shown* a page and who clicked through. It cannot see a share. The Render request logs (`scripts/crawl-read.mjs`) see crawlers. Product ships proceed and are reported as unmeasured. If anything is instrumented, it is proportionate and sits alongside a ship, never in place of one.
 
 ## Distance to the bar (today)
 

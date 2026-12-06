@@ -210,7 +210,7 @@ const note = (ok, line) => {
   console.log(`${ok ? "OK  " : "BAD "} ${line}`);
 };
 
-const { chromium } = await import("playwright");
+const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
 
 async function methodsLines(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

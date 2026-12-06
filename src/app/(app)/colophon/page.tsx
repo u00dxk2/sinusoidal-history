@@ -127,6 +127,38 @@ export default function Colophon() {
           doesn&apos;t work.
         </p>
 
+        <h2
+          id="privacy"
+          className="font-display text-[22px] tracking-tight text-ink pt-4 mt-6 border-t border-rule/30"
+        >
+          On privacy
+        </h2>
+        <p>
+          The site counts page views and nothing else, with PostHog. It sets no
+          cookies and stores nothing in your browser. Each tab that opens the
+          site gets a random ID held only in memory; reload or close it and the
+          ID is gone, so a returning reader can&apos;t be told from a new one.
+        </p>
+        <p>
+          Each page view records the page as a pattern (a cycle page is{" "}
+          <code>/cycles/:id</code>), the chart settings in the address if they
+          are the site&apos;s own (focus, range, view) and pass a check, the
+          site you came from without its page path, what your browser
+          reports about itself (browser, operating system, language, time
+          zone, screen and window size), and how long you stayed on a page and
+          how far you scrolled. Any other part of the address is
+          dropped before it leaves your browser; at most a yes/no flag notes
+          that a campaign tag or an ad click ID was there. PostHog also receives your IP
+          address, as any server you connect to does, and uses it to estimate a
+          country and city.
+        </p>
+        <p>
+          Nothing is sent from charts embedded on other sites, from automated
+          browsers, or when your browser sends Do Not Track or Global Privacy
+          Control. The code is in the public repository below
+          (<code>src/lib/analytics.ts</code>).
+        </p>
+
         <div className="pt-6 mt-8 border-t-2 border-ink/40">
           <p className="font-display-italic text-ink/85 text-[18px] leading-snug">
             Thanks Mark. Send the next idea.
@@ -156,7 +188,7 @@ export default function Colophon() {
             David Kooi · Skylark Creations · April 2026
           </p>
           <p className="mt-2 text-[11px] tracking-[0.2em] uppercase text-ink-soft/70 font-mono">
-            Last updated: 2026-11-07
+            Last updated: 2026-12-06
           </p>
         </div>
       </div>

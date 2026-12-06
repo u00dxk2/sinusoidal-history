@@ -38,7 +38,7 @@
 // overflow; colour contrast; large text scaling; how far the method link sits below the
 // landing (on phones it is under all ten verdict entries: one scroll, then one tap); and widths
 // between the four measured.
-import { chromium, devices, webkit } from "playwright";
+import { chromium, devices, webkit } from "./lib/no-analytics-playwright.mjs";
 
 // --webkit runs every leg in Playwright's WebKit instead of Chromium: closer to iOS Safari than
 // Chromium, still not a real iPhone.

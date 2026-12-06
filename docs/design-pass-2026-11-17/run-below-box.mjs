@@ -137,7 +137,7 @@ try {
     note(diff === 0, `rendered text /cycles/${slug} identical to the before-snap (diff exit ${diff})`);
   }
 
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

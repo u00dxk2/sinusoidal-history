@@ -59,7 +59,7 @@ if (existsSync(before)) {
   codes.text = 1;
 }
 try {
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   for (const [w, h] of [[320, 568], [360, 560], [390, 664]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });

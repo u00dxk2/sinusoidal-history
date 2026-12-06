@@ -116,7 +116,7 @@ async function run(args) {
   const height = flag(args, "--height");
   const viewports = width && height ? [{ width, height }] : VIEWPORTS;
   // Loaded here, not at the top, so --selftest runs where no browser is installed.
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("./lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   const results = [];
   for (const vp of viewports) {

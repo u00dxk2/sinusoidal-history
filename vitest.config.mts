@@ -13,6 +13,9 @@ export default defineConfig({
     // Local runs cap forked workers at 8 (vitest's default is cores - 1 = 15 on the dev box,
     // which peaks the shared machine's memory). CI keeps the default. Measured 2026-10-15.
     maxWorkers: process.env.CI ? undefined : 8,
+    // The analytics tests load the real pinned posthog-js in jsdom; inlining it lets
+    // vi.resetModules() hand each test a fresh SDK (src/lib/analytics-capture/README.md).
+    server: { deps: { inline: ["posthog-js"] } },
   },
   resolve: {
     alias: {

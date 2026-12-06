@@ -19,7 +19,7 @@
 //     not open with the test's description; on an eligible record it keeps that description.
 // Red arm: production before I-021 shows "Swipe sideways" to a mouse at 900, has no target/band
 // line, and opens every caption with "Pre-registered harmonic-regression test".
-import { chromium, devices } from "playwright";
+import { chromium, devices } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv[2] ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const results = [];

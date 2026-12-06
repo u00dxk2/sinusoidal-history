@@ -22,7 +22,7 @@
 // (phone spans 686-1071px, measured at P1). It checks that the drag is VISIBLE; whether a reader
 // understands it is a walk's job. Not seen: touch events (a mouse pointer drives the drag), and
 // the Calibrate tab (check-calibrate-tab.mjs covers it).
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

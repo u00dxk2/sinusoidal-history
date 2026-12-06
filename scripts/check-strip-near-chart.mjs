@@ -84,7 +84,7 @@ async function run(args) {
   const height = flag(args, "--height", 664);
   const expectRows = args.includes("--expect-rows") ? flag(args, "--expect-rows") : null;
   // Loaded here, not at the top, so --selftest runs where no browser is installed.
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("./lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
   await page.goto(origin + "/", { waitUntil: "networkidle" });

@@ -118,7 +118,7 @@
 // clipping by an ancestor's overflow; colour contrast; widths between the four measured; real
 // iOS Safari. It does not re-run check-entry-folds, check-verdict-reach or the rendered-text
 // gate: a label change must be read with those too.
-import { chromium, devices } from "playwright";
+import { chromium, devices } from "./lib/no-analytics-playwright.mjs";
 
 const args = process.argv.slice(2);
 const mi = args.indexOf("--mutate");

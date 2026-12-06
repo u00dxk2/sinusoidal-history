@@ -52,7 +52,7 @@
 // temporal extent (drawnPeriod.test.ts covers the shared sampler only, not each renderer's use of
 // it; no end-to-end check reads a rendered path's years).
 import http from "node:http";
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const PROD = "https://sinusoidalhistory.com";
 const MIN_CURVE_PX = 180;

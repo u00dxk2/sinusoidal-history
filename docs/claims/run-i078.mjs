@@ -127,7 +127,7 @@ try {
     note(code === 0, `folds ${w}x${h} exit ${code}`);
   }
 
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   try {
     console.log("\n--- LAYOUT: home caption and verdict line");

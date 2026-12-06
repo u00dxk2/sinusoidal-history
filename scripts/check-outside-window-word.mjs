@@ -162,7 +162,7 @@ const CASES = [
 ];
 
 async function run(origin) {
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("./lib/no-analytics-playwright.mjs");
   const csvYears = {};
   const csvYearsByName = {};
   for (const s of series) {

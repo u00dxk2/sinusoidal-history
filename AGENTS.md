@@ -45,10 +45,20 @@ skylark-site's scanner — refresh it by re-copying that file, never by editing 
 `npm install` arms it via `prepare` (`core.hooksPath`). `.gitattributes` pins
 `.githooks/*` to LF, because a CRLF shebang silently disables the hook on a fresh clone.
 
-**Traffic questions have two instruments, and they answer different questions.**
+**Traffic questions have three instruments, and they answer different questions.**
 `scripts/gsc-read.mjs --start <YYYY-MM-DD>` (tier-1) reads Search Console per page:
 impressions, clicks, position — who was *shown* the site. `scripts/crawl-read.mjs`
-(tier-2, monthly) reads Render request logs: who *crawls* it. **Never take a click total
+(tier-2, monthly) reads Render request logs: who *crawls* it. Since 2026-12-06 a
+cookie-free PostHog page-view counter (`src/lib/analytics.ts`, project 454749, app
+`sinusoidal-cycles`) counts browser page loads: `$pageview` only, no storage, a new id per
+page load (so no returning-visitor reads), `/embed` never sends. It runs only on
+`sinusoidalhistory.com` in a production build with `NEXT_PUBLIC_POSTHOG_TOKEN_454749` set,
+never under `navigator.webdriver`. **Every browser script imports Playwright from
+`scripts/lib/no-analytics-playwright.mjs`, never from `playwright`** (it aborts
+`*.posthog.com` and `/ingest/*`; `src/lib/noAnalyticsPlaywright.test.ts` enforces it;
+`--selftest` proves the block). A synthetic check against production adds `?synthetic=1`
+so it is labelled, not counted as a reader. The privacy text on `/colophon#privacy` (and
+its mirror) states what is sent: change it in the same commit as the counter. **Never take a click total
 from a query-grouped read** — Search Console anonymizes low-volume queries and their
 clicks vanish with the rows; page-only grouping is the one whose totals are whole.
 

@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  // The build's commit, stamped on each counted page view as `app_version` (src/lib/analytics.ts).
+  // Render sets RENDER_GIT_COMMIT during its build; elsewhere it is empty and the counter does
+  // not run anyway.
+  env: {
+    NEXT_PUBLIC_APP_VERSION: process.env.RENDER_GIT_COMMIT?.slice(0, 12) ?? "",
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },

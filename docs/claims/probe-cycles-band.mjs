@@ -11,7 +11,7 @@
 // the screenshots are where that judgement is made, by eye.
 //
 //   node docs/claims/probe-cycles-band.mjs <screenshot dir>
-import { chromium } from "playwright";
+import { chromium } from "../../scripts/lib/no-analytics-playwright.mjs";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 

@@ -16,7 +16,7 @@
 // stay open on /cycles, so networkidle timed out at 30s on 2 of 2 production runs that day while
 // the server answered each of those requests in under half a second. Every tap here is on a
 // plain link or a <details>, which work before hydration.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const origin = (process.argv[2] ?? "https://sinusoidalhistory.com").replace(/\/$/, "");
 const frameOut = process.argv[3];

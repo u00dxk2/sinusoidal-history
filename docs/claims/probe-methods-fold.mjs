@@ -6,7 +6,7 @@
 // every candidate row is UNREAD.
 //
 //   node docs/claims/probe-methods-fold.mjs
-import { chromium } from "playwright";
+import { chromium } from "../../scripts/lib/no-analytics-playwright.mjs";
 
 const URL = "https://sinusoidalhistory.com/methods";
 const ANSWER = 'section[aria-label="In brief"] > p:nth-of-type(2)';

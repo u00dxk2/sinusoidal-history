@@ -112,7 +112,7 @@ async function legs(codes) {
   }
   codes.files = fileFails ? 1 : 0;
 
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   try {
     // Frames of every file, for a read by eye.

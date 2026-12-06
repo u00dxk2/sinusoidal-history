@@ -273,7 +273,7 @@ console.log(`\nmeasuring ${base} (${LIVE ? "live, no build" : `local build, flag
 
 const result = { tag: TAG, base, flagOn: FLAG_ON, builtAt: new Date().toISOString(), pages: {}, gates: {} };
 try {
-  const { chromium } = await import("playwright");
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
   const browser = await chromium.launch();
   try {
     for (const [w, h] of VIEWPORTS) {

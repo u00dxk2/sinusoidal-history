@@ -119,7 +119,7 @@ try {
     // First-screen frames of /cycles for a human frame read (2026-11-29 manager review): a
     // geometry number is not a frame read. Saved under tmp/prose-faces/, judged by eye.
     try {
-      const { chromium } = await import("playwright");
+      const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
       const browser = await chromium.launch();
       for (const [w, h] of [[320, 568], [360, 560], [390, 664], [600, 800]]) {
         const page = await browser.newPage({ viewport: { width: w, height: h } });

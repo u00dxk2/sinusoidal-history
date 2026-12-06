@@ -15,7 +15,7 @@
 // of check-entry-folds, widths other than 320 and 360, and whether a candidate reads well.
 //
 //   node docs/claims/probe-cycles-fold.mjs
-import { chromium } from "playwright";
+import { chromium } from "../../scripts/lib/no-analytics-playwright.mjs";
 
 const URL = "https://sinusoidalhistory.com/cycles";
 const ANSWER = "header + ul > li:first-child p";

@@ -4,7 +4,7 @@
 // Writes PNGs to screenshots/ (gitignored). Run: node scripts/inspect.mjs; BASE_URL overrides
 // the default origin, https://sinusoidalhistory.com. These are fullPage shots, so they do not
 // show the fold; for what a reader sees without scrolling use scripts/capture-frame.mjs.
-import { chromium } from "playwright";
+import { chromium } from "./lib/no-analytics-playwright.mjs";
 
 const BASE = process.env.BASE_URL ?? "https://sinusoidalhistory.com";
 const OUT_DIR = "screenshots";

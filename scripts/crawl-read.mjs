@@ -5,8 +5,10 @@
  * coverage — no longer the whole analytics stack. Tier-1 is scripts/gsc-read.mjs
  * (Search Console: impressions, clicks, position, per page). It reads Render's own HTTP
  * request logs — which already record path + user-agent for every hit — and
- * aggregates them. Nothing is instrumented in the app: no client script, no
- * cookie, no consent surface, no third-party beacon. That is deliberate. The
+ * aggregates them. Since 2026-12-06 the site also runs one cookie-free PostHog
+ * page-view counter (src/lib/analytics.ts). It counts browser page loads, not crawls:
+ * a crawler that runs no JavaScript never sends one, and one that renders pages may
+ * send one that is not labelled as a crawler. So crawl stays this script's job. The
  * question W-001 asks ("did the Phase 12 /cycles routes earn discovery?") is
  * a crawl question first, and crawl is fully answerable server-side.
  *
