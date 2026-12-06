@@ -17,9 +17,11 @@
 // CODE RUNS (I-103, 2026-12-06): a run whose element sits inside a `<code>` or `<pre>` is judged by
 // the code rule instead (docs/DESIGN.md, Type: real code keeps the reader's system monospace). It
 // passes only when every font that drew it is a SYSTEM font (CDP isCustomFont false: no web font,
-// so neither Plex nor the retired Geist Mono), at computed weight 400, upright. The exemption is
-// decided by the ELEMENT, never by a font name, so adding a family to a list cannot exempt prose.
-// The count of code runs is printed per leg.
+// so neither Plex nor the retired Geist Mono), at computed weight 400, upright. It does NOT check
+// that the system font is a monospace: CDP names the drawn file, not its metrics, so an upright
+// Arial 400 inside a `<code>` passes (Codex r1 on b7fee60; the claim was narrowed, not patched).
+// The exemption is decided by the ELEMENT, never by a font name, so adding a family to a list
+// cannot exempt prose. The count of code runs is printed per leg.
 // Nothing here reads a family name from the page's CSS: the drawn file is the evidence. (Rounds 1
 // and 2 of Codex on 5d98d14 and 26aae50 found that a check keyed on the page's own CSS variables,
 // or on one sampled witness element, can be satisfied without the text being in Plex.)
@@ -238,7 +240,7 @@ try {
         failed += 1;
         continue;
       }
-      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s) (${codeRuns} in code, judged as system monospace), ${bad.length} not drawn in the pass faces; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
+      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s) (${codeRuns} in code, judged as a system font, 400, upright), ${bad.length} not drawn in the pass faces; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
       const groups = new Map();
       for (const b of bad) {
         const g = b.why.replace(/ x\d+/g, "");
@@ -266,4 +268,4 @@ if (cannot) {
   console.log(`RESULT: CANNOT JUDGE — ${cannot} leg(s) had no [data-dp] root (exit 2)`);
   process.exit(2);
 }
-console.log(`RESULT: PASS — every probed element is drawn by an "${EXPECT_FAMILY}" file at a shipped weight, upright (exit 0)`);
+console.log(`RESULT: PASS — every probed run outside code is drawn by an "${EXPECT_FAMILY}" file at a shipped weight, upright; every run inside code or pre by a system font at 400, upright (exit 0)`);

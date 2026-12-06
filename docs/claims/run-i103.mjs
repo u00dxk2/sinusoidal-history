@@ -9,7 +9,7 @@
 //    serves it on 127.0.0.1:3934.
 // 3. Reads, on the build: each page's rendered-text line multiset against production (faces only, so
 //    identical); check-pass-faces on /embed/docs (root must be "prose") and on the default prose
-//    pages; two red-arms of the faces check (code forced into the display face must FAIL; prose
+//    pages; two red-arms of the faces check (code forced into a shipped web face at 400 must FAIL; prose
 //    forced into a system monospace must FAIL, so the code rule exempts code only); check-entry-folds
 //    at 320x568, 360x560 and 390x664; frames of /embed/docs at 1280x900 and 390x664, full page,
 //    saved under tmp/i103/ for a read by eye.
@@ -95,8 +95,10 @@ async function legs(codes) {
   codes["faces embed/docs"] = await run(`faces /embed/docs (${tag})`, [faces, BASE, "--paths", "/embed/docs", "--expect-root", "prose", "--json", join(out, `faces-embed-docs-${tag}.json`)]);
   codes["faces prose pages"] = await run(`faces default prose pages (${tag})`, [faces, BASE]);
   // Red-arms: each must exit 1. Recorded as 0 when it does (the check went red as it should).
-  const redCode = await run(`RED-ARM code in the display face (${tag})`, [faces, BASE, "--paths", "/embed/docs", "--inject-css", "[data-dp] :is(code,pre){font-family:var(--dp-display)!important;font-weight:600!important}"]);
-  console.log(`red-arm code->display: exit ${redCode} -> ${redCode === 1 ? "ok (went RED)" : "FAIL (did not go red)"}`);
+  // Weight stays 400 and the face is the shipped Plex Serif 400, so only the code rule's web-font
+  // branch can fail it (Codex r1 on b7fee60: forcing 600 too let the weight branch mask it).
+  const redCode = await run(`RED-ARM code in a web face at 400 (${tag})`, [faces, BASE, "--paths", "/embed/docs", "--inject-css", "[data-dp] :is(code,pre){font-family:var(--dp-text)!important;font-weight:400!important}"]);
+  console.log(`red-arm code->web face: exit ${redCode} -> ${redCode === 1 ? "ok (went RED)" : "FAIL (did not go red)"}`);
   codes["red-arm code"] = redCode === 1 ? 0 : 1;
   const redProse = await run(`RED-ARM prose in a system monospace (${tag})`, [faces, BASE, "--paths", "/about", "--inject-css", "[data-dp] p{font-family:ui-monospace,Consolas,monospace!important;font-weight:400!important}"]);
   console.log(`red-arm prose->monospace: exit ${redProse} -> ${redProse === 1 ? "ok (went RED)" : "FAIL (did not go red)"}`);

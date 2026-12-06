@@ -2966,10 +2966,10 @@
       "description": "SCREENS.md row 'Embed docs' (NEXT since 2026-11-24). Read 2026-12-02 with `check-pass-faces https://sinusoidalhistory.com --paths /embed/docs`: CANNOT JUDGE at both viewports (no [data-dp] root). src/app/embed/docs/page.tsx is mostly <code> and <pre> copy-paste snippets (iframe markup, query params, cycle ids). The pass ships only Plex Sans Condensed 600 and Plex Serif 400/600 (src/lib/designPassFonts.ts). Adding data-dp=\"prose\" would set .font-mono code in the condensed display face through [data-dp] .font-mono, and bare <code> would stay in the UA monospace, which check-pass-faces counts as off-face. So a code face has to be decided first: ship a Plex Mono subset, or exempt code from the pass map in DESIGN.md and the check. That is a lane design decision, not David's. /embed itself renders inside other sites and is out of scope here: it ships only with its own iframe check.",
       "closeWhen": "A recorded decision on the code face (a Plex Mono subset, or code exempted in DESIGN.md and in check-pass-faces). Then, with the flag on in production, /embed/docs carries data-dp=\"prose\", and check-pass-faces --paths /embed/docs reads 0 off-face runs at both viewports under that decision. The flag-off page is unchanged.",
       "nextEvaluation": "2026-12-14",
-      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com --paths /embed/docs — CANNOT JUDGE (no [data-dp] root) is the open state",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com --paths /embed/docs --expect-root prose — 0 off-face runs at both viewports is the close; CANNOT JUDGE (no [data-dp] root) was the open state before the 2026-12-06 deploy. Run from PowerShell (Git Bash rewrites the path argument).",
       "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e). Dated after I-102 (12-09): the poster has more reach and a plausible revenue tie, and this page's code-face decision is the first step.",
       "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "updated": "2026-12-06"
     },
     {
       "id": "I-104",
