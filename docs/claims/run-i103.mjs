@@ -99,7 +99,7 @@ async function legs(codes) {
   // branch can fail it (Codex r1 on b7fee60: forcing 600 too let the weight branch mask it).
   // Codex r2 on 018fe17: an exit 1 alone could come from a page that failed to load. So the red-arm
   // counts only when its JSON report holds both viewport legs, each with at least one rejected run,
-  // and every rejection names the web-font branch.
+  // and every rejection the JSON records names the web-font branch.
   const redJson = join(out, `redarm-code-${tag}.json`);
   rmSync(redJson, { force: true });
   const redCode = await run(`RED-ARM code in a web face at 400 (${tag})`, [faces, BASE, "--paths", "/embed/docs", "--json", redJson, "--inject-css", "[data-dp] :is(code,pre){font-family:var(--dp-text)!important;font-weight:400!important}"]);
@@ -107,10 +107,13 @@ async function legs(codes) {
   if (existsSync(redJson)) {
     const legsRead = JSON.parse(readFileSync(redJson, "utf8")).pages.filter((pg) => Array.isArray(pg.bad));
     const allWebFont = legsRead.every((pg) => pg.bad.length > 0 && pg.bad.every((b) => b.why.startsWith("code drawn by web font")));
-    redWhy = legsRead.length === 2 && allWebFont ? "both legs rejected code for a web font, and only for that" : `legs read ${legsRead.length}, all rejections web-font: ${allWebFont}`;
+    // Says what the JSON shows and no more: it cannot rule out a second failure the report does not
+    // record (a CDP read short of the tagged runs is counted as a failure but not written to the
+    // JSON; Codex r3 on 49b8e63).
+    redWhy = legsRead.length === 2 && allWebFont ? "both legs report web-font rejections of code, and no other rejection" : `legs read ${legsRead.length}, all rejections web-font: ${allWebFont}`;
   }
   const redOk = redCode === 1 && redWhy.startsWith("both legs");
-  console.log(`red-arm code->web face: exit ${redCode}, ${redWhy} -> ${redOk ? "ok (went RED for the named reason)" : "FAIL"}`);
+  console.log(`red-arm code->web face: exit ${redCode}, ${redWhy} -> ${redOk ? "ok (went RED with web-font rejections)" : "FAIL"}`);
   codes["red-arm code"] = redOk ? 0 : 1;
   const redProse = await run(`RED-ARM prose in a system monospace (${tag})`, [faces, BASE, "--paths", "/about", "--inject-css", "[data-dp] p{font-family:ui-monospace,Consolas,monospace!important;font-weight:400!important}"]);
   console.log(`red-arm prose->monospace: exit ${redProse} -> ${redProse === 1 ? "ok (went RED)" : "FAIL (did not go red)"}`);

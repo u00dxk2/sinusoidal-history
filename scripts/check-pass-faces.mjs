@@ -261,7 +261,9 @@ const json = opt("--json");
 if (json) writeFileSync(json, JSON.stringify(report, null, 2));
 console.log(`population: ${PATHS.length} path(s) x ${VIEWPORTS.length} viewport(s) on ${origin}; ${probedAll} text run(s) of visible elements read through CDP under [data-dp]`);
 if (failed) {
-  console.log(`RESULT: FAIL — ${failed} page/viewport leg(s) with a run that failed its rule, or that did not load (exit 1)`);
+  // A count only; each leg's reason is printed on its own line above (Codex r3 on 49b8e63: a cause
+  // list here was the third result line to claim more than it could tell apart).
+  console.log(`RESULT: FAIL — ${failed} page/viewport leg(s) failed; each reason is printed above (exit 1)`);
   process.exit(1);
 }
 if (cannot) {
