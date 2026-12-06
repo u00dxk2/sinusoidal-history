@@ -28,11 +28,11 @@ Nine of the ten peak years here fall between 1945 and 2020. That isn't convergen
 
 ## On privacy
 
-The site counts page views and nothing else, with PostHog. It sets no cookies and stores nothing in your browser. Each tab that opens the site gets a random ID held only in memory; reload or close it and the ID is gone, so a returning reader can't be told from a new one.
+The site counts page views with PostHog: each page you open, and when you leave it. The counter sets no cookies and stores nothing in your browser. Each page load gets a random ID held only in memory; reload or close the tab and it is gone, so the counter has no ID that links one visit to the next. (The chart remembers one thing in your browser, whether you have seen its drag hint, and that never leaves your browser.)
 
-Each page view records the page as a pattern (a cycle page is `/cycles/:id`), the chart settings in the address if they are the site's own (focus, range, view) and pass a check, the site you came from without its page path, what your browser reports about itself (browser, operating system, language, time zone, screen and window size), and how long you stayed on a page and how far you scrolled. Any other part of the address is dropped before it leaves your browser; at most a yes/no flag notes that a campaign tag or an ad click ID was there. PostHog also receives your IP address, as any server you connect to does, and uses it to estimate a country and city.
+Each page view records the page (a cycle page by its name, such as `/cycles/dalio`, plus the chart's focus and year range from the address when they are valid), where you came from (only the site's address if it was another site; the page and those same settings if it was a page here), what your browser reports about itself (browser, operating system, language, time zone, screen and window size), and, when you move on, how long you stayed and how far you scrolled. Every other part of the address is dropped before it leaves your browser, except a campaign tag in the format this site's own links use; an ad click ID becomes a yes/no flag. PostHog also receives your IP address, as any server you connect to does, and can use it to estimate a country and city.
 
-Nothing is sent from charts embedded on other sites, from automated browsers, or when your browser sends Do Not Track or Global Privacy Control. The code is in the public repository below (`src/lib/analytics.ts`).
+Nothing is sent from charts embedded on other sites, from browsers that report themselves as automated, or when your browser sends Do Not Track or Global Privacy Control. The code is in the public repository below (`src/lib/analytics.ts`).
 
 ---
 

@@ -1,14 +1,18 @@
 /**
- * Playwright, with the analytics endpoints blocked. Every script in scripts/ that drives a
- * browser imports `chromium` / `webkit` / `devices` from HERE, never from "playwright", so no
- * check, walk or screenshot run can add a page view to the site's counter.
+ * Playwright, with the analytics endpoints blocked. Browser scripts in scripts/, docs/claims/
+ * and docs/design-pass-2026-11-17/ import `chromium` / `webkit` / `firefox` / `devices` from
+ * HERE, never from "playwright", so their check, walk and screenshot runs do not reach the
+ * site's counter.
  *
  * Two layers: the counter itself never starts under an automated browser (`navigator.webdriver`,
- * src/lib/analytics.ts), and this wrapper aborts any request to `*.posthog.com` or to a
- * same-origin `/ingest/*` path in every context and page the scripts open, should the first
- * layer ever regress. `src/lib/noAnalyticsPlaywright.test.ts` holds every script to the import,
- * and `node scripts/lib/no-analytics-playwright.mjs --selftest` proves the block fires (and that
- * the same request goes out without it).
+ * src/lib/analytics.ts), and this wrapper installs a route that aborts any request to
+ * `*.posthog.com` or to a `/ingest/*` path on every context opened through `launch()` +
+ * `newContext()` / `newPage()` or `launchPersistentContext()`, should the first layer ever
+ * regress. Not covered: a page-level route a script adds that answers those URLs itself, service
+ * workers, and `connect()` / `connectOverCDP()` browsers. `src/lib/noAnalyticsPlaywright.test.ts`
+ * holds the three folders (top level) to the import; `node scripts/lib/no-analytics-playwright.mjs
+ * --selftest` shows both requests reaching the abort handler and an ordinary request passing
+ * (its control run answers locally, so nothing leaves the machine).
  */
 import { pathToFileURL } from "node:url";
 import * as pw from "playwright";

@@ -48,17 +48,21 @@ skylark-site's scanner — refresh it by re-copying that file, never by editing 
 **Traffic questions have three instruments, and they answer different questions.**
 `scripts/gsc-read.mjs --start <YYYY-MM-DD>` (tier-1) reads Search Console per page:
 impressions, clicks, position — who was *shown* the site. `scripts/crawl-read.mjs`
-(tier-2, monthly) reads Render request logs: who *crawls* it. Since 2026-12-06 a
-cookie-free PostHog page-view counter (`src/lib/analytics.ts`, project 454749, app
-`sinusoidal-cycles`) counts browser page loads: `$pageview` only, no storage, a new id per
-page load (so no returning-visitor reads), `/embed` never sends. It runs only on
-`sinusoidalhistory.com` in a production build with `NEXT_PUBLIC_POSTHOG_TOKEN_454749` set,
-never under `navigator.webdriver`. **Every browser script imports Playwright from
-`scripts/lib/no-analytics-playwright.mjs`, never from `playwright`** (it aborts
-`*.posthog.com` and `/ingest/*`; `src/lib/noAnalyticsPlaywright.test.ts` enforces it;
-`--selftest` proves the block). A synthetic check against production adds `?synthetic=1`
-so it is labelled, not counted as a reader. The privacy text on `/colophon#privacy` (and
-its mirror) states what is sent: change it in the same commit as the counter. **Never take a click total
+(tier-2, monthly) reads Render request logs: who *crawls* it. From the 2026-12-06
+deploy, a cookie-free PostHog page-view counter (`src/lib/analytics.ts`, project 454749, app
+`sinusoidal-cycles`) counts browser page loads: `$pageview` plus the SDK's `$pageleave`, no
+storage, a new id per page load (so no returning-visitor reads), cycle pages counted per
+slug, `/embed` never sends. It runs only on `https://sinusoidalhistory.com` in a production
+build with `NEXT_PUBLIC_POSTHOG_TOKEN_454749` set, never under `navigator.webdriver`, DNT or
+GPC. **Browser scripts in `scripts/`, `docs/claims/` and `docs/design-pass-2026-11-17/` import
+Playwright from `scripts/lib/no-analytics-playwright.mjs`, never from `playwright`** (it
+aborts `*.posthog.com` and `/ingest/*` on every context it opens;
+`src/lib/noAnalyticsPlaywright.test.ts` holds those three folders to the import;
+`node scripts/lib/no-analytics-playwright.mjs --selftest` shows the block firing). A
+non-automated check against production must put `?synthetic=1` on EVERY page it loads (a
+new document starts unlabelled), and readers filter labelled events out. The privacy text
+on `/colophon#privacy` (and its mirror) states what is sent: change it in the same commit
+as the counter. **Never take a click total
 from a query-grouped read** — Search Console anonymizes low-volume queries and their
 clicks vanish with the rows; page-only grouping is the one whose totals are whole.
 

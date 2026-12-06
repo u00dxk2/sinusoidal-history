@@ -52,12 +52,16 @@ describe("scrub kit with this site's config", () => {
     expectNoLeaks(reqs, { secrets: SITE_FIXTURE.secrets, minCaptureRequests: 1 });
     // Nothing left the browser while it was on /embed.
     const ctx = scrub.buildScrubContext({ ...config, ownHosts: [window.location.host] });
-    expect(requestsFromNoSendPages(reqs, (p: string) => scrub.isNoSendPath(ctx, p))).toEqual([]);
+    // The recorder stores pathname + search; the matcher takes a pathname.
+    const onNoSend = (p: string) => scrub.isNoSendPath(ctx, p.split("?")[0]);
+    expect(onNoSend("/embed?view=facets")).toBe(true); // control: the predicate sees an /embed page
+    expect(reqs.some((r: { pagePath?: string }) => typeof r.pagePath === "string")).toBe(true);
+    expect(requestsFromNoSendPages(reqs, onNoSend)).toEqual([]);
     const events = eventsFrom(reqs);
     const views = events.filter((e: { event: string }) => e.event === "$pageview");
     const urls = views.map((e: { properties: Record<string, unknown> }) => String(e.properties.$current_url));
     // Not vacuous: the allowed values DO arrive, on the templated path.
-    expect(urls.some((u: string) => u.endsWith("/cycles/:id?focus=dalio&range=1750-2050"))).toBe(true);
+    expect(urls.some((u: string) => u.endsWith("/cycles/dalio?focus=dalio&range=1750-2050"))).toBe(true);
     expect(urls.some((u: string) => u.endsWith("/about"))).toBe(true);
     expect(urls.some((u: string) => u.includes("/embed"))).toBe(false);
     for (const e of events) {
@@ -95,7 +99,7 @@ describe("refusals send nothing", () => {
     try {
       const { rec, initAnalytics } = await fresh();
       const h = initAnalytics(config);
-      expect(h.started).toBe(false);
+      expect([h.started, h.reason]).toEqual([false, "no-consent: dnt"]);
       await flushByUnload(window, 60);
       expect((await rec!.settle()).length).toBe(0);
     } finally {

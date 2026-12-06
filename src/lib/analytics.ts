@@ -4,18 +4,24 @@
 // through the shared capture module vendored in ./analytics-capture/ (never edit that folder; it
 // is re-copied from its source). Nothing else: no click capture, no identify, no person profile.
 //
-// What it stores on the reader's device: nothing. The module runs its `no-client-storage` mode
-// (memory only, a new anonymous id on every page load, no cookie, no localStorage, no
-// sessionStorage), and `src/lib/analytics.test.ts` proves it with the module's storage recorder.
+// What the counter stores on the reader's device: nothing. The module runs its
+// `no-client-storage` mode (memory only, a new anonymous id for each page load, no cookie, no
+// localStorage, no sessionStorage); `src/lib/analytics-storage.test.ts` checks it with the
+// module's storage recorder. (The chart itself keeps one unrelated localStorage flag,
+// `sh.brushHintSeen` in TimeRangeBrush.tsx, which never leaves the browser.)
 //
-// When it runs: only in a production build, only on the production host, only with a capture
-// token baked in at build time, never under an automated browser (`navigator.webdriver`), and
-// never when the browser sends Do Not Track or Global Privacy Control. Anywhere else
-// `analyticsConfig` returns null and posthog-js is not even loaded (src/instrumentation-client.ts).
+// When it runs: only in a production build, only on https://sinusoidalhistory.com, only with a
+// capture token baked in at build time, never when the browser reports itself automated
+// (`navigator.webdriver`), and never when it sends Do Not Track or Global Privacy Control. In
+// every one of those cases `analyticsConfig` returns null and src/instrumentation-client.ts never
+// loads the capture module or posthog-js.
 //
-// URLs are cut down before they leave: every path is sent as its template (`/cycles/:id`), only
-// three query keys survive (`focus`, `range`, `view`) and only with a value that passes the
-// schema below; anything else is dropped. External referrers are cut to their origin.
+// URLs are cut down before they leave: every path is sent as its template (a cycle page as its
+// own public slug, `/cycles/dalio`; anything else under /cycles as `/cycles/:id`); of this site's
+// own query keys only `focus` and `range` survive, and only with a value that passes the schema
+// below. The shared module also keeps a `utm_campaign` value in the fleet's server-issued form
+// `<app>-<yyyymmdd>-<n>` (standard §13.3), and turns click ids into a yes/no flag. Referrers from
+// other sites are cut to their origin; a referrer on this site keeps its template and allowed query.
 //
 // `/embed` sends nothing: an embedded chart's page view would carry the embedding site's origin as
 // its referrer, and that ping has not been ruled on.
@@ -23,23 +29,8 @@
 /** The PostHog project this site's token belongs to. The token's env var names it too. */
 export const POSTHOG_PROJECT_ID = 454749;
 
-/** The only host the counter runs on. Previews, localhost and the redirecting aliases send nothing. */
-export const PRODUCTION_HOSTNAME = "sinusoidalhistory.com";
-
-/** Every page route, as a template. Unlisted paths are sent as `/:unmatched`. */
-export const PATH_TEMPLATES = [
-  "/about",
-  "/methods",
-  "/colophon",
-  "/cycles",
-  "/cycles/:id",
-  "/embed",
-  "/embed/docs",
-  "/poster",
-];
-
-/** Routes where the counter never starts and never sends. */
-export const NO_SEND_PATHS = ["/embed"];
+/** The only origin the counter runs on. Previews, localhost and the redirecting aliases send nothing. */
+export const PRODUCTION_ORIGIN = "https://sinusoidalhistory.com";
 
 /** Cycle ids, the only values `focus` may carry. analytics.test.ts pins this to cycles.json. */
 export const FOCUS_VALUES = [
@@ -55,21 +46,38 @@ export const FOCUS_VALUES = [
   "turchin_fathers_sons",
 ];
 
+/** Every page route, as a template. Unlisted paths are sent as `/:unmatched`. Cycle pages are
+ *  listed by their public slug (cycleSlug in cycleRoutes.ts) so each is counted on its own. */
+export const PATH_TEMPLATES = [
+  "/about",
+  "/methods",
+  "/colophon",
+  "/cycles",
+  ...FOCUS_VALUES.map((id) => `/cycles/${id.replace(/_/g, "-")}`),
+  "/cycles/:id",
+  "/embed",
+  "/embed/docs",
+  "/poster",
+];
+
+/** Routes where the counter never starts and never sends. */
+export const NO_SEND_PATHS = ["/embed"];
+
 /** Query keys kept on sent URLs, each with a value schema; a failing value is dropped. */
 export const QUERY_ALLOWLIST = {
   focus: { enum: FOCUS_VALUES },
   // A preset name, or a "YYYY-YYYY" window (parseRange in urlState.ts reads the same shapes).
   range: { type: "string", pattern: /^(?:all|industrial|modern|\d{3,4}-\d{3,4})$/, maxLength: 10 },
-  // The embed's view names (EmbedView.tsx). Inert while /embed is a no-send path.
-  view: { enum: ["facets", "overlay", "state-only"] },
 };
 
 export type AnalyticsInputs = {
-  hostname: string;
+  origin: string;
   nodeEnv: string | undefined;
   token: string | undefined;
   appVersion: string | undefined;
   webdriver: boolean;
+  doNotTrack: boolean;
+  globalPrivacyControl: boolean;
 };
 
 /** The chart and the cycle pages are the product; the prose pages about the site are marketing. */
@@ -79,7 +87,7 @@ export function siteAreaFor(template: string): "app" | "marketing" | "embed" {
   return "app";
 }
 
-const TOKEN_RE =/^phc_[A-Za-z0-9]{20,64}$/;
+const TOKEN_RE = /^phc_[A-Za-z0-9]{20,64}$/;
 
 /**
  * The capture config for this page load, or null when the counter must not run here. Pure, so
@@ -87,8 +95,8 @@ const TOKEN_RE =/^phc_[A-Za-z0-9]{20,64}$/;
  */
 export function analyticsConfig(i: AnalyticsInputs) {
   if (i.nodeEnv !== "production") return null;
-  if (i.hostname !== PRODUCTION_HOSTNAME) return null;
-  if (i.webdriver) return null;
+  if (i.origin !== PRODUCTION_ORIGIN) return null;
+  if (i.webdriver || i.doNotTrack || i.globalPrivacyControl) return null;
   if (!i.token || !TOKEN_RE.test(i.token)) return null;
   return {
     app: "sinusoidal-cycles",
@@ -107,6 +115,7 @@ export function analyticsConfig(i: AnalyticsInputs) {
     // be decided there. The module still sets them from the fleet's markers (?synthetic=, ...).
     labels: { isInternal: false, isSynthetic: false },
     // No server-side country exists on this host: `no-client-storage` for every visitor (R1).
+    // The module checks DNT and GPC again (honorDnt / honorGpc), after load.
     consent: { country: null, granted: null, mode: "no-client-storage" as const, honorGpc: true, honorDnt: true },
     persistence: "memory" as const,
   };

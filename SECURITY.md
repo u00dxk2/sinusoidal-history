@@ -16,9 +16,9 @@ Scope: this repository and `sinusoidalhistory.com`. Out of scope: the hosting pr
 
 ## What the site is, in security terms
 
-- A static reference site. No accounts, no sessions, no cookies. Since 2026-12-06 one
-  cookie-free page-view counter (PostHog) runs on the production host; what it sends and what
-  it never stores is on `/colophon#privacy` and in `src/lib/analytics.ts`.
+- A static reference site. No accounts, no logins, no cookies. From the 2026-12-06 deploy, a
+  cookie-free page-view counter (PostHog, memory only) is built to run on the production
+  origin; `/colophon#privacy` describes what it sends and `src/lib/analytics.ts` is the code.
 - Two read-only JSON endpoints under `/api/v1/` (`cycles`, `series`), derived from data
   files committed here. A third, `/api/v1/state`, was retired on 2026-10-21 and answers
   410 Gone.

@@ -9,7 +9,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import {
   eventsFrom, expectNoStorageWrites, flushByUnload, installBrowserRecorder, installStorageRecorder, retirePosthog,
 } from "./analytics-capture/test-kit.mjs";
-import { PRODUCTION_HOSTNAME, analyticsConfig } from "./analytics";
+import { config } from "./analyticsSiteFixture";
 
 type Handle = { revokeConsent: () => unknown; releaseStorageShieldForTests?: () => unknown; started: boolean; storage?: string };
 let rec: ReturnType<typeof installBrowserRecorder> | null = null;
@@ -18,10 +18,6 @@ let current: unknown = null;
 const handles: Handle[] = [];
 const clearRec = () => { rec = null; };
 
-const config = analyticsConfig({
-  hostname: PRODUCTION_HOSTNAME, nodeEnv: "production", token: "phc_testTokenAAAAAAAAAAAAAAAAAA",
-  appVersion: "0123456789ab", webdriver: false,
-})!;
 
 async function fresh() {
   vi.resetModules();
@@ -83,13 +79,13 @@ describe("nothing stored on the reader's device", () => {
       window.history.replaceState(null, "", "/about");
       const { rec, initAnalytics } = await fresh();
       initAnalytics(config);
-      await flushByUnload(window, 60);
+      await flushByUnload(window, 200);
       const ev = eventsFrom(await rec!.settle()).find((e: { event: string }) => e.event === "$pageview");
       ids.push(String(ev?.properties.distinct_id));
       for (const h of handles.splice(0)) { h.revokeConsent(); h.releaseStorageShieldForTests?.(); }
       retirePosthog(current); current = null; rec!.uninstall(); clearRec();
     }
-    expect(ids[0]).not.toBe("undefined");
+    expect(ids).toEqual([expect.stringMatching(/^.{9,}$/), expect.stringMatching(/^.{9,}$/)]);
     expect(ids[0]).not.toBe(ids[1]);
   });
 

@@ -6,11 +6,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import cyclesJson from "@/data/cycles.json";
 import nextConfig from "../../next.config";
-import { FOCUS_VALUES, PATH_TEMPLATES, PRODUCTION_HOSTNAME, analyticsConfig, siteAreaFor } from "./analytics";
+import { FOCUS_VALUES, PATH_TEMPLATES, PRODUCTION_ORIGIN, analyticsConfig, siteAreaFor } from "./analytics";
+import { cycleRoutePath } from "./cycleRoutes";
+import { cycles } from "@/data/cycles";
 import { valuePasses } from "./analytics-capture/scrub.mjs";
 
 const TOKEN = "phc_testTokenAAAAAAAAAAAAAAAAAA";
-const PROD = { hostname: PRODUCTION_HOSTNAME, nodeEnv: "production", token: TOKEN, appVersion: "0123456789ab", webdriver: false };
+const PROD = { origin: PRODUCTION_ORIGIN, nodeEnv: "production", token: TOKEN, appVersion: "0123456789ab", webdriver: false, doNotTrack: false, globalPrivacyControl: false };
 
 describe("production only", () => {
   it("runs on the production host, in a production build, with a token", () => {
@@ -23,12 +25,16 @@ describe("production only", () => {
   it.each([
     ["a dev build", { nodeEnv: "development" }],
     ["a test run", { nodeEnv: "test" }],
-    ["localhost", { hostname: "localhost" }],
-    ["127.0.0.1", { hostname: "127.0.0.1" }],
-    ["the onrender alias", { hostname: "sinusoidal-history.onrender.com" }],
-    ["the www alias", { hostname: "www.sinusoidalhistory.com" }],
-    ["a look-alike host", { hostname: "sinusoidalhistory.com.example.net" }],
+    ["localhost", { origin: "http://localhost:3000" }],
+    ["127.0.0.1", { origin: "http://127.0.0.1:3000" }],
+    ["plain http on the production host", { origin: "http://sinusoidalhistory.com" }],
+    ["another port on the production host", { origin: "https://sinusoidalhistory.com:8443" }],
+    ["the onrender alias", { origin: "https://sinusoidal-history.onrender.com" }],
+    ["the www alias", { origin: "https://www.sinusoidalhistory.com" }],
+    ["a look-alike host", { origin: "https://sinusoidalhistory.com.example.net" }],
     ["an automated browser", { webdriver: true }],
+    ["Do Not Track", { doNotTrack: true }],
+    ["Global Privacy Control", { globalPrivacyControl: true }],
     ["no token baked in", { token: undefined }],
     ["an empty token", { token: "" }],
     ["a malformed token", { token: "not-a-token" }],
@@ -66,11 +72,13 @@ describe("value schemas", () => {
   it.each(["", "now", "1750-2050x", "17500-20500", "1750-2050-1", "a@b", "<script>"])("range drops %j", (v) => {
     expect(valuePasses(q.range, v)).toBe(false);
   });
-  it("focus and view drop anything off their lists", () => {
+  it("focus drops anything off its list; only focus and range are allowed", () => {
     expect(valuePasses(q.focus, "dalio")).toBe(true);
     expect(valuePasses(q.focus, "Dalio")).toBe(false);
-    expect(valuePasses(q.view, "overlay")).toBe(true);
-    expect(valuePasses(q.view, "map")).toBe(false);
+    expect(Object.keys(q).sort()).toEqual(["focus", "range"]);
+  });
+  it("every cycle page has its own literal template (counted per cycle)", () => {
+    for (const c of cycles) expect(PATH_TEMPLATES).toContain(cycleRoutePath(c));
   });
 });
 
@@ -109,8 +117,10 @@ describe("Content-Security-Policy", () => {
     const csps = rules.flatMap((r) => r.headers).filter((h) => h.key.toLowerCase() === "content-security-policy").map((h) => h.value);
     expect(csps.length).toBeGreaterThan(0);
     for (const csp of csps) {
-      const limits = /(?:^|;)\s*(?:connect-src|default-src)\b([^;]*)/i.exec(csp);
-      if (limits) expect(limits[1]).toContain("https://us.i.posthog.com");
+      // Every connect-src / default-src directive, not only the first.
+      for (const m of csp.matchAll(/(?:^|;)\s*(?:connect-src|default-src)\b([^;]*)/gi)) {
+        expect(m[1]).toContain("https://us.i.posthog.com");
+      }
     }
   });
   it("the instrumentation entry sends nowhere but us.i.posthog.com", () => {
