@@ -69,3 +69,15 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinus
 - **Prior-retro finding that bears on the choice:** "Round 0 at P1, before any words" (still on discipline). I-103 changes faces, not claims, so no claims list is owed for it. If P3 changes any sentence on the page, the claims list comes first.
 - **Revenue:** what would make a stranger pay is most plausibly a publisher or teacher who wants the chart on their own site, which is the `/embed/docs` reader. No payment path exists, and this session does not build one. The first step is to make the page that reader uses look like the product they are embedding.
 - **Positive control, the method:** a fresh temporary Chrome profile (`tmp/pc-chrome-profile-20261206`, gitignored), launched with no automation, so `navigator.webdriver` is false. That process was then stopped by PID after its command line was checked. The control is labelled synthetic, so every real-reader read filters it out.
+
+### Close
+
+ACTION: COMPLETED · item I-103 · P3 52e2608d
+
+- **Manager review of P3 (bus msgId 5ca4de24): COMPLETED.** One carry: the "Classic overlay" description on `/embed/docs` still begins "Phase 1 single-SVG view" (`src/app/embed/docs/page.tsx:54`). It is now I-106, dated 2026-12-10: the round-0 claims list first, then an owner's-words rewrite. The optional Copy button was not built; it stays the review's suggestion.
+- **State since the P3 post:** CI `ci.yml` green on bbe93e5, the docs and ledger commit (`check-ci-status --sha bbe93e5b18337f88c2096fd73b791fd5b1d5c859 --wait`, RESULT: PASS). The receipt in the State Appendix stands unchanged: its exposure is still no-arrival 0 of 0, and no outcome read exists.
+- **Ledger delta:** I-103 closed at P3 (bbe93e5), with its proof in the row's notes. I-106 minted, nextEvaluation 2026-12-10. I-103's readCommand now passes `--expect-root prose` (018fe17, 49b8e63).
+- **Hygiene draft:** 0 lines, so 0 accepted, 0 amended and 0 rejected. READ-MUTATED: none, 0 reads guarded. check-wait-justification: PASS, 35 of 113 rows carry a wait, 0 warn. check-engineering-zero: PASS, 0 findings and 0 unreadable for this lane.
+- **Due gates:** `check-due-gates-dispositioned`: verdict CLEAR, snapshot CURRENT (taken 2026-12-06), 0 gates due at Phase 0.
+- **Pending reads:** 12-08 I-105 (GitHub traffic, then the Zenodo release recommendation). 12-09 I-071 (decide or close), I-086 and I-087. 12-10 I-106. The I-103 encounter is a non-synthetic `$pageview` on `/embed/docs` in PostHog 454749, with no date: it fills when one arrives.
+- **Today panel:** written for 2026-12-06 (`update-daily-brief`, commit b611a9a in skylark-site).
