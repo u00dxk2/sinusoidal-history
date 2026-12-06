@@ -240,7 +240,7 @@ try {
         failed += 1;
         continue;
       }
-      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s) (${codeRuns} in code, judged as a system font, 400, upright), ${bad.length} not drawn in the pass faces; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
+      console.log(`${key}: [data-dp="${t.root}"] ${t.elements} element(s), ${read} text run(s) (${codeRuns} in code), ${bad.length} failed their rule; glyphs by file: ${summary}${absent ? `; ${absent} known-absent glyph(s) (Δ φ ▾) allowed to fall back` : ""}`);
       const groups = new Map();
       for (const b of bad) {
         const g = b.why.replace(/ x\d+/g, "");
@@ -261,11 +261,14 @@ const json = opt("--json");
 if (json) writeFileSync(json, JSON.stringify(report, null, 2));
 console.log(`population: ${PATHS.length} path(s) x ${VIEWPORTS.length} viewport(s) on ${origin}; ${probedAll} text run(s) of visible elements read through CDP under [data-dp]`);
 if (failed) {
-  console.log(`RESULT: FAIL — ${failed} page/viewport leg(s) with text not drawn in the pass faces, or not loaded (exit 1)`);
+  console.log(`RESULT: FAIL — ${failed} page/viewport leg(s) with a run that failed its rule, or that did not load (exit 1)`);
   process.exit(1);
 }
 if (cannot) {
   console.log(`RESULT: CANNOT JUDGE — ${cannot} leg(s) had no [data-dp] root (exit 2)`);
   process.exit(2);
 }
-console.log(`RESULT: PASS — every probed run outside code is drawn by an "${EXPECT_FAMILY}" file at a shipped weight, upright; every run inside code or pre by a system font at 400, upright (exit 0)`);
+// The PASS line states a count, not what the fonts are: the rules (and what they cannot see, e.g.
+// the known-absent allowance) live in this header, once (Codex r2 on 018fe17: two rounds found the
+// result wording claiming more than the rules, so the wording now claims only the count).
+console.log(`RESULT: PASS — 0 probed runs failed their rule (rules: this file's header) (exit 0)`);
