@@ -2958,7 +2958,7 @@
     {
       "id": "I-103",
       "title": "/embed/docs is outside the design pass, and the pass ships no monospace face for its code snippets",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -2967,9 +2967,11 @@
       "closeWhen": "A recorded decision on the code face (a Plex Mono subset, or code exempted in DESIGN.md and in check-pass-faces). Then, with the flag on in production, /embed/docs carries data-dp=\"prose\", and check-pass-faces --paths /embed/docs reads 0 off-face runs at both viewports under that decision. The flag-off page is unchanged.",
       "nextEvaluation": "2026-12-14",
       "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-pass-faces.mjs https://sinusoidalhistory.com --paths /embed/docs --expect-root prose — 0 failed runs at both viewports is the production leg of the close; CANNOT JUDGE (no [data-dp] root) was the open state before the 2026-12-06 deploy. The flag-off leg is by construction (attribute omitted, every new rule scoped to [data-dp]), not read by this command. Run from PowerShell (Git Bash rewrites the path argument).",
-      "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e). Dated after I-102 (12-09): the poster has more reach and a plausible revenue tie, and this page's code-face decision is the first step.",
+      "notes": "2026-12-02 (P5): minted at the close on the manager review (efce469e). Dated after I-102 (12-09): the poster has more reach and a plausible revenue tie, and this page's code-face decision is the first step. | 2026-12-06 (P3): closed. Code face decided: real code (<code>, <pre>) keeps the reader's system monospace, upright at 400; no Plex Mono subset (docs/DESIGN.md, Type). /embed/docs carries data-dp=\"prose\" under the flag (b7fee60). check-pass-faces judges a run inside code or pre by the code rule (system font, 400, upright; decided by the element). Codex r1-r3 (gpt-6.2-sol, medium, read-only, workdir checked): 11 Low findings, 10 fixed in 018fe17 / 49b8e63 / 1585ca7, 1 DELIBERATE (DESIGN.md is the 11-17 record); r3 was the third instance of the result-wording class, so the claims were cut to counts and no verify round followed. Live 1585ca7 (CI ci.yml green; check-deployed-sha-drift in-sync). Production read: check-pass-faces https://sinusoidalhistory.com --paths /embed/docs --expect-root prose, 0 failed runs of 84 (32 in code, Consolas) at 1280x900 and 390x664, exit 0. Flag-off leg by construction (attribute omitted, every new rule scoped to [data-dp]). Also fixed /colophon, whose 2 <code> drew in Geist Mono under the flag (production FAIL read this morning; 0 failed after the deploy).",
       "created": "2026-12-02",
-      "updated": "2026-12-06"
+      "updated": "2026-12-06",
+      "closedAt": "2026-12-06",
+      "lastEvaluated": "2026-12-06"
     },
     {
       "id": "I-104",
