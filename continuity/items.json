@@ -3040,6 +3040,22 @@
       "updated": "2026-12-07",
       "lastEvaluated": "2026-12-07",
       "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists."
+    },
+    {
+      "id": "I-108",
+      "title": "No Sentry project is registered for sinusoidal-cycles, so engineering-zero's Sentry half passes vacuously",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-07",
+      "description": "check-engineering-zero --project sinusoidal-cycles reads PASS, but its population line says 'Sentry projects searched: [none registered]' (hygiene draft 2026-12-07). A search of package.json, docs/*.md, AGENTS.md, src/app/layout.tsx and next.config.* for 'sentry' found 0 files on 2026-12-07, and no record says the absence is deliberate. Raised by the P5 ack 0c240c01: deliberate (then it passes as stated) or a gap (then a dated row). Treated as a gap until decided. Client-side errors on the site (the chart is drawn client-side) are currently invisible to any instrument.",
+      "closeWhen": "Either a Sentry project is registered for this lane and check-engineering-zero's population line names it, or a dated note in docs/ (and this row) records that the lane deliberately has no error tracker, with the reason and the instrument that covers client errors instead.",
+      "nextEvaluation": "2026-12-14",
+      "readCommand": "node C:/dev/skylark/skylark-site/scripts/check-engineering-zero.mjs --project sinusoidal-cycles — read the population line for 'Sentry projects searched'",
+      "notes": "2026-12-07 (P5/close): minted on the P5 ack 0c240c01 ('say in the close whether that absence is deliberate ... or a gap (it then goes on a dated row)'). Dated 12-14, after the 12-08..12-10 reads.",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
     }
   ],
   "knownPatterns": [
