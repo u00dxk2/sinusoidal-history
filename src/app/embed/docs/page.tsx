@@ -3,6 +3,7 @@ import { cycles } from "@/data/cycles";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/siteConfig";
 import { pageSocial } from "@/lib/pageMetadata";
 import { designVariant } from "@/lib/designPass";
+import { CopySnippetButton } from "@/components/CopySnippetButton";
 
 export const metadata = {
   // Bare segment — the root layout's template appends "· Sinusoidal History".
@@ -129,7 +130,7 @@ export default function EmbedDocs() {
 
       <section className="mt-10 space-y-8">
         <h2 className="text-lg font-semibold">Copy-paste snippets</h2>
-        {SNIPPETS.map((snippet) => {
+        {SNIPPETS.map((snippet, i) => {
           const src = `${SITE_URL}${snippet.src}`;
           const code = `<iframe\n  src="${src}"\n  width="100%"\n  height="${snippet.height}"\n  style="border:1px solid #e5e7eb;border-radius:8px"\n  loading="lazy"\n></iframe>`;
           return (
@@ -138,9 +139,18 @@ export default function EmbedDocs() {
               <p className="text-sm text-foreground/70">
                 {snippet.description}
               </p>
-              <pre className="text-xs overflow-x-auto rounded-md border border-foreground/15 bg-foreground/[0.03] p-3 font-mono whitespace-pre">
+              <pre
+                id={`snippet-${i}`}
+                className="text-xs overflow-x-auto rounded-md border border-foreground/15 bg-foreground/[0.03] p-3 font-mono whitespace-pre"
+              >
                 {code}
               </pre>
+              {/* Outside the <pre>, so its textContent (check-embed-snippets) is unchanged (I-107). */}
+              <CopySnippetButton
+                code={code}
+                title={snippet.title}
+                targetId={`snippet-${i}`}
+              />
               <p className="text-xs text-foreground/55 font-mono break-all">
                 preview:{" "}
                 <Link

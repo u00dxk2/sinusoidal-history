@@ -1,0 +1,254 @@
+// I-107 (2026-12-07): every check for the /embed/docs Copy buttons, in ONE heavy-gate admission.
+//
+//   node docs/claims/run-i107.mjs [--origin https://sinusoidalhistory.com]
+//
+// Without --origin (the BUILD run): snaps production's /embed/docs text (the "before"), builds the
+// working tree with the design-pass flag on (as production) and serves it on 127.0.0.1:3934, then
+// runs the legs. With --origin (the LIVE run, after the deploy): the legs only, against that origin.
+// Legs:
+//   text   (build run only) the rendered-text line multiset against production: the only change
+//          allowed is four added "Copy" lines (the status lines are empty until a tap).
+//   faces  check-pass-faces --paths /embed/docs --expect-root prose (0 failed).
+//   embed  check-embed-snippets against the origin (the <pre> text it pastes is unchanged).
+//   copy   HEADED Chromium at 390x664 with clipboard permission: for each of the four snippets the
+//          button's accessible name starts with "Copy" and names that snippet's title; snippet 1 is
+//          pressed from the keyboard (focus + Enter), the rest tapped; the clipboard, read back, is
+//          byte-identical to that <pre>'s textContent; the status line reads "Copied.".
+//   fail   the same page with writeText forced to reject: the status line says the snippet is
+//          selected, and the page selection equals the snippet.
+//   width  no horizontal overflow at 320x568 and 390x664; a full-page frame at 390 saved to tmp/i107/.
+// Blind to: Safari and Firefox clipboard behaviour (Chromium only); how the page looks (the frame is
+// read by eye); a real phone's long-press after a failed write.
+// Run it through the shared heavy gate.
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..", "..");
+const next = join(root, "node_modules/next/dist/bin/next");
+const script = (name) => join(root, "scripts", name);
+const PROD = "https://sinusoidalhistory.com";
+const PORT = 3934;
+const originArg = process.argv.indexOf("--origin");
+const LIVE = originArg > 0 ? process.argv[originArg + 1] : null;
+const BASE = LIVE ?? `http://127.0.0.1:${PORT}`;
+const ENV = { NEXT_PUBLIC_DESIGN_PASS_VARIANT: "a" };
+const out = join(root, "tmp", "i107");
+mkdirSync(out, { recursive: true });
+const tag = LIVE ? "live" : "build";
+const SELECTED = "Couldn't copy here. The snippet is selected, so use your device's Copy.";
+
+function run(label, args, env = {}) {
+  return new Promise((done) => {
+    console.log(`\n--- ${label}`);
+    const child = spawn(process.execPath, args, { cwd: root, env: { ...process.env, ...env }, stdio: "inherit" });
+    child.on("exit", (code) => done(code ?? 1));
+  });
+}
+const stopTree = (pid) =>
+  new Promise((done) => {
+    const k = spawn("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    k.on("exit", () => done());
+    k.on("error", () => done());
+  });
+async function answers() {
+  try {
+    return (await fetch(`${BASE}/`)).ok;
+  } catch {
+    return false;
+  }
+}
+async function servedFromThisBuild(path) {
+  let html;
+  try {
+    html = await (await fetch(`${BASE}${path}`)).text();
+  } catch {
+    return { ok: false, why: "no answer" };
+  }
+  const assets = [...new Set(html.match(/\/_next\/static\/[^"'\s)?#\\]+/g) ?? [])];
+  const missing = assets.filter((a) => !existsSync(join(root, ".next", decodeURIComponent(a.slice("/_next/".length)))));
+  if (!assets.length) return { ok: false, why: "the page references no /_next/static asset" };
+  if (missing.length) return { ok: false, why: `${missing.length} of ${assets.length} asset(s) are not in this build` };
+  return { ok: true, why: `${assets.length} asset(s), all in this build's .next/static` };
+}
+const multiset = (text) => {
+  const m = new Map();
+  for (const l of text.split("\n")) m.set(l, (m.get(l) ?? 0) + 1);
+  return m;
+};
+function multisetDelta(before, after) {
+  const a = multiset(before);
+  const b = multiset(after);
+  const added = [];
+  const removed = [];
+  for (const [l, n] of b) for (let i = a.get(l) ?? 0; i < n; i++) added.push(l);
+  for (const [l, n] of a) for (let i = b.get(l) ?? 0; i < n; i++) removed.push(l);
+  return { added, removed };
+}
+
+async function copyLegs(codes) {
+  const { chromium } = await import("../../scripts/lib/no-analytics-playwright.mjs");
+  const browser = await chromium.launch({ headless: false });
+  const url = `${BASE}/embed/docs${LIVE ? "?synthetic=1" : ""}`;
+  try {
+    // copy: permission granted, each snippet in turn.
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 } });
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
+    // Record the exact string the page hands to writeText (the product's own bytes), then let the real
+    // write go through. The OS clipboard read back is judged separately: on Windows it stores text
+    // with CRLF line ends, so the read-back is compared after CRLF -> LF and the CRLF is reported.
+    await ctx.addInitScript(() => {
+      const real = navigator.clipboard.writeText.bind(navigator.clipboard);
+      window.__written = [];
+      navigator.clipboard.writeText = (t) => {
+        window.__written.push(t);
+        return real(t);
+      };
+    });
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: "networkidle" });
+    const buttons = page.locator('button[aria-label^="Copy"]');
+    const n = await buttons.count();
+    let copyFails = n === 4 ? 0 : 1;
+    console.log(`\n--- copy (${tag}): ${n} Copy button(s) (want 4)`);
+    for (let i = 0; i < n; i++) {
+      await page.evaluate(() => navigator.clipboard.writeText(""));
+      const btn = buttons.nth(i);
+      const name = await btn.getAttribute("aria-label");
+      const title = await page.locator("h3").nth(i).textContent();
+      const how = i === 0 ? "keyboard" : "tap";
+      if (i === 0) {
+        await btn.focus();
+        await page.keyboard.press("Enter");
+      } else {
+        await btn.click();
+      }
+      const status = page.locator('[role="status"]').nth(i);
+      await status.filter({ hasText: /\S/ }).waitFor({ timeout: 5000 }).catch(() => {});
+      const statusText = (await status.textContent())?.trim();
+      const pre = await page.evaluate((k) => document.getElementById(`snippet-${k}`)?.textContent ?? null, i);
+      const clip = await page.evaluate(() => navigator.clipboard.readText());
+      const written = await page.evaluate(() => window.__written.at(-1) ?? null);
+      const clipLf = clip.replace(/\r\n/g, "\n");
+      const ok =
+        name?.startsWith("Copy") && name.includes(title ?? "\u0000") && statusText === "Copied." && pre !== null && written === pre && clipLf === pre;
+      console.log(
+        `snippet ${i + 1} (${how}): name ${JSON.stringify(name)} · status ${JSON.stringify(statusText)} · <pre> ${pre?.length} chars · written ${written?.length} chars, identical: ${written === pre} · clipboard ${clip.length} chars (${clip.includes("\r\n") ? "CRLF" : "LF"}), identical after CRLF->LF: ${clipLf === pre} -> ${ok ? "ok" : "FAIL"}`,
+      );
+      if (!ok && pre !== null) {
+        const k = [...pre].findIndex((c, j) => c !== clipLf[j]);
+        console.log(`  first difference at ${k}: pre ${JSON.stringify(pre.slice(k, k + 20))} · clipboard ${JSON.stringify(clipLf.slice(k, k + 20))}`);
+      }
+      if (!ok) copyFails++;
+    }
+    codes.copy = copyFails ? 1 : 0;
+    await ctx.close();
+
+    // fail: writeText rejects; the snippet must end up selected and the status must say so.
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 664 } });
+    await ctx2.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: () => Promise.reject(new Error("blocked by the check")) },
+        configurable: true,
+      });
+    });
+    const page2 = await ctx2.newPage();
+    await page2.goto(url, { waitUntil: "networkidle" });
+    await page2.locator('button[aria-label^="Copy"]').nth(1).click();
+    const st = page2.locator('[role="status"]').nth(1);
+    await st.filter({ hasText: /\S/ }).waitFor({ timeout: 5000 }).catch(() => {});
+    const failText = (await st.textContent())?.trim();
+    const sel = await page2.evaluate(() => window.getSelection()?.toString() ?? "");
+    const pre1 = await page2.evaluate(() => document.getElementById("snippet-1")?.textContent ?? null);
+    const failOk = failText === SELECTED && sel === pre1;
+    console.log(`\n--- fail (${tag}): status ${JSON.stringify(failText)} · selection identical to <pre>: ${sel === pre1} -> ${failOk ? "ok" : "FAIL"}`);
+    codes.fail = failOk ? 0 : 1;
+    await ctx2.close();
+
+    // width
+    for (const [w, h] of [[320, 568], [390, 664]]) {
+      const p = await browser.newPage({ viewport: { width: w, height: h } });
+      await p.goto(url, { waitUntil: "networkidle" });
+      await p.evaluate(() => document.fonts.ready);
+      const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w === 390) await p.screenshot({ path: join(out, `frame-${tag}-390.png`), fullPage: true });
+      console.log(`width ${w}x${h} (${tag}): horizontal overflow ${overflow}px -> ${overflow > 0 ? "FAIL" : "ok"}`);
+      codes[`overflow ${w}`] = overflow > 0 ? 1 : 0;
+      await p.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+const codes = {};
+let server = null;
+const before = join(out, "before_embed_docs.txt");
+const after = join(out, "after_embed_docs.txt");
+const REUSE = process.argv.includes("--reuse-build");
+if (!LIVE && REUSE) {
+  // A re-run of the legs on the .next this script built last time (no snap, no rebuild).
+  server = spawn(process.execPath, [next, "start", "-p", String(PORT), "-H", "127.0.0.1"], { cwd: root, env: { ...process.env, ...ENV }, stdio: "ignore" });
+  console.log(`server pid ${server.pid} (reused build)`);
+} else if (!LIVE) {
+  codes.snap = await run("snap production /embed/docs", [script("check-rendered-text.mjs"), "snap", `${PROD}/embed/docs`, before]);
+  if (await answers()) {
+    console.log(`RESULT: FAIL — something already answers on ${BASE}; refusing to read evidence from it`);
+    process.exit(1);
+  }
+  codes.build = await run("next build (flag ON, a)", [next, "build"], ENV);
+  if (codes.build) {
+    console.log("RESULT: FAIL — the build failed");
+    process.exit(1);
+  }
+  server = spawn(process.execPath, [next, "start", "-p", String(PORT), "-H", "127.0.0.1"], {
+    cwd: root,
+    env: { ...process.env, ...ENV },
+    stdio: "ignore",
+  });
+  console.log(`server pid ${server.pid}`);
+}
+try {
+  if (server) {
+    const until = Date.now() + 60000;
+    let up = false;
+    while (Date.now() < until && server.exitCode === null) {
+      if ((up = await answers())) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    const own = up ? await servedFromThisBuild("/embed/docs") : { ok: false, why: "did not answer" };
+    console.log(`serving this build: ${own.ok ? "yes" : "NO"} — ${own.why}`);
+    codes.serve = own.ok && server.exitCode === null ? 0 : 1;
+  }
+  if (!codes.serve) {
+    if (!LIVE && !REUSE) {
+      rmSync(after, { force: true });
+      const s = await run("snap build /embed/docs", [script("check-rendered-text.mjs"), "snap", `${BASE}/embed/docs`, after]);
+      if (s !== 0 || !existsSync(after)) {
+        codes.text = 1;
+      } else {
+        const { added, removed } = multisetDelta(readFileSync(before, "utf8"), readFileSync(after, "utf8"));
+        const ok = removed.length === 0 && added.length === 4 && added.every((l) => l.trim() === "Copy");
+        console.log(`text /embed/docs: added ${JSON.stringify(added)} removed ${JSON.stringify(removed)} -> ${ok ? "ok (four Copy labels, nothing else)" : "FAIL"}`);
+        codes.text = ok ? 0 : 1;
+      }
+    }
+    codes.faces = await run(`faces /embed/docs (${tag})`, [script("check-pass-faces.mjs"), BASE, "--paths", "/embed/docs", "--expect-root", "prose"]);
+    codes.embed = await run(`check-embed-snippets (${tag})`, [script("check-embed-snippets.mjs"), BASE]);
+    await copyLegs(codes);
+  }
+} catch (e) {
+  console.log(`leg threw: ${e.message}`);
+  codes.threw = 1;
+} finally {
+  if (server) {
+    await stopTree(server.pid);
+    console.log(`stopped server tree ${server.pid}`);
+  }
+}
+const failed = Object.entries(codes).filter(([, c]) => c !== 0);
+console.log(`\nlegs: ${JSON.stringify(codes)}`);
+console.log(failed.length ? `RESULT: FAIL — ${failed.map(([k]) => k).join(", ")}` : `RESULT: PASS — ${Object.keys(codes).length} leg(s)`);
+process.exit(failed.length ? 1 : 0);
