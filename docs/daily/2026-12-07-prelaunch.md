@@ -97,3 +97,19 @@ git -C C:/dev/skylark/sinusoidal-cycles grep -n clipboard -- src/app/embed/docs 
 - **Prior-retro finding that bears on the choice:** "Round 0 at P1, before any words" (still on discipline). It did not recur: the button adds labels, and round 0 ran at P1.
 - **Revenue:** the stranger most plausibly paying is a publisher or teacher who puts the chart on their own site, which is the `/embed/docs` reader. No payment path exists, and this session builds none. Today's step lowers the cost of their first embed.
 - **Hold:** `held/search-day-build` (030d293) stays; ask before deleting it.
+
+### Close
+
+- **ACTION:** COMPLETED · item I-107 · P3 c6ff8b47.
+  - The acceptance (I-107 closeWhen) is met on production at cd5cc39: `run-i107.mjs --origin https://sinusoidalhistory.com` reads PASS, 8 legs.
+  - Manager review bfc3a2cf: COMPLETED, no defects.
+- **Changed since the P3 post:** I-107 moved from closed to **monitoring** on the review.
+  - The encounter read is owed. Its trigger is the first non-synthetic `$pageview` on `/embed/docs` in PostHog 454749, read at P1 on 2026-12-08 with the row's readCommand and positive control.
+  - A still-zero read there means no site owner has reached the embed page. It is a fact about the audience, not the button.
+- **Ledger delta:** I-107 minted, then set to monitoring with nextEvaluation 2026-12-08, readCommand and onTrigger. No other row changed.
+- **Hygiene draft:** 0 lines (0 accepted · 0 amended · 0 rejected). READ-MUTATED: none.
+  - check-wait-justification: "RESULT: PASS — 35 of 115 row(s) carry `waitJustification`; 0 warn / 0 info".
+  - check-engineering-zero: "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable". The Sentry half rests on no Sentry project being registered.
+- **Due gates:** `check-due-gates-dispositioned.mjs` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-07, 0 rows).
+- **Pending reads:** 12-08 I-105 and the I-107 encounter; 12-09 I-071, I-086, I-087; 12-10 I-106.
+- **Receipt:** unchanged from P3 c6ff8b47 (exposure still no-arrival 0 of 0).
