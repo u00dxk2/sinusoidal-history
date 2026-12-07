@@ -3026,7 +3026,7 @@
     {
       "id": "I-107",
       "title": "/embed/docs snippets have no Copy button: a site owner on a phone must select text inside a horizontally scrolling <pre>",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P2",
       "owner": "sinusoidal-cycles",
@@ -3035,10 +3035,11 @@
       "closeWhen": "On production at 390x664, each of the four snippets has a Tab-reachable Copy control whose computed accessible name says which snippet it copies; a tap in a headed run makes the page pass writeText a string byte-identical to that snippet's code string, and the OS clipboard read back holds that text exactly or exactly its CRLF form (Windows stores CRLF); a failed write shows visible text and selects the snippet, and a stale \"selected\" is withdrawn; check-pass-faces --paths /embed/docs --expect-root prose reads 0 failed; check-embed-snippets reads PASS; check-deployed-sha-drift reads in-sync. One runner covers all of it: node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com (narrowed 2026-12-07 from \"byte-identical clipboard read-back\", which the Windows clipboard cannot show).",
       "nextEvaluation": "2026-12-07",
       "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n clipboard -- src/app/embed/docs src/components — no hit that /embed/docs renders is the open state",
-      "notes": "2026-12-07 (P1): minted at P1 on the kickoff lead (79bc78f6) and retro ed435566 Q10. Round-0 claims helper dispatched at P1 before any label is drafted (memory feedback_round0_at_p1).",
+      "notes": "2026-12-07 (P1): minted at P1 on the kickoff lead (79bc78f6) and retro ed435566 Q10. Round-0 claims helper dispatched at P1 before any label is drafted (memory feedback_round0_at_p1). | 2026-12-07 (P3): closed on the live read. Shipped 5e7d5aa (button), 687b7f5 and cd5cc39 (Codex r1/r2 fixes); CI ci.yml green on cd5cc39e; check-deployed-sha-drift: live cd5cc39e = head. node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com: RESULT PASS, 8 legs (faces 0 failed; check-embed-snippets PASS; drift in-sync; each of 4 snippets by Tab+Enter and by tap: computed name 'Copy the \"<title>\" snippet', a new writeText call byte-identical to the <pre>, clipboard read-back in exact CRLF form, status \"Copied.\"; forced failure selects the snippet and says so; stale \"selected\" withdrawn; overflow 0px at 320 and 390). Red-arm: the same runner on production before the deploy exited 1.",
       "created": "2026-12-07",
       "updated": "2026-12-07",
-      "lastEvaluated": "2026-12-07"
+      "lastEvaluated": "2026-12-07",
+      "closedAt": "2026-12-07"
     }
   ],
   "knownPatterns": [
