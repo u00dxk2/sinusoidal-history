@@ -48,6 +48,8 @@ export function CopySnippetButton({
       if (window.getSelection()?.toString() !== code) setOutcome(null);
     };
     document.addEventListener("selectionchange", onChange);
+    // A selection change that fired before this effect subscribed is caught here (Codex r2).
+    onChange();
     return () => document.removeEventListener("selectionchange", onChange);
   }, [outcome, code]);
 
