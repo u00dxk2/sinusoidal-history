@@ -3032,12 +3032,13 @@
       "owner": "sinusoidal-cycles",
       "identified": "2026-12-06",
       "description": "The four iframe snippets on /embed/docs (src/app/embed/docs/page.tsx:141) sit in <pre class=\"overflow-x-auto whitespace-pre\"> with no copy control. At a phone width the block scrolls sideways, so copying it means a long-press selection across a scrolling box. Suggested by the 12-06 P1 manager review (17bba2cd) and carried as the product candidate in retro ed435566 Q10; chosen at P1 2026-12-07. A pattern exists: CopyAttribution in src/components/ReusePacket.tsx:107. The button adds reader-facing labels, so a round-0 claims list precedes the words.",
-      "closeWhen": "On production at 390x664, each of the four snippets has a keyboard-reachable Copy control whose accessible name says which snippet it copies; a tap in a headed run puts text on the clipboard byte-identical to that snippet's code string (clipboard read back); a failed write shows visible text rather than staying silent; check-pass-faces --paths /embed/docs --expect-root prose reads 0 failed; check-embed-snippets reads PASS if snippet markup moved; check-deployed-sha-drift reads in-sync.",
+      "closeWhen": "On production at 390x664, each of the four snippets has a Tab-reachable Copy control whose computed accessible name says which snippet it copies; a tap in a headed run makes the page pass writeText a string byte-identical to that snippet's code string, and the OS clipboard read back holds that text exactly or exactly its CRLF form (Windows stores CRLF); a failed write shows visible text and selects the snippet, and a stale \"selected\" is withdrawn; check-pass-faces --paths /embed/docs --expect-root prose reads 0 failed; check-embed-snippets reads PASS; check-deployed-sha-drift reads in-sync. One runner covers all of it: node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com (narrowed 2026-12-07 from \"byte-identical clipboard read-back\", which the Windows clipboard cannot show).",
       "nextEvaluation": "2026-12-07",
       "readCommand": "git -C C:/dev/skylark/sinusoidal-cycles grep -n clipboard -- src/app/embed/docs src/components — no hit that /embed/docs renders is the open state",
       "notes": "2026-12-07 (P1): minted at P1 on the kickoff lead (79bc78f6) and retro ed435566 Q10. Round-0 claims helper dispatched at P1 before any label is drafted (memory feedback_round0_at_p1).",
       "created": "2026-12-07",
-      "updated": "2026-12-07"
+      "updated": "2026-12-07",
+      "lastEvaluated": "2026-12-07"
     }
   ],
   "knownPatterns": [

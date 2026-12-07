@@ -10,12 +10,16 @@
 //          allowed is four added "Copy" lines (the status lines are empty until a tap).
 //   faces  check-pass-faces --paths /embed/docs --expect-root prose (0 failed).
 //   embed  check-embed-snippets against the origin (the <pre> text it pastes is unchanged).
-//   copy   HEADED Chromium at 390x664 with clipboard permission: for each of the four snippets the
-//          button's accessible name starts with "Copy" and names that snippet's title; snippet 1 is
-//          pressed from the keyboard (focus + Enter), the rest tapped; the clipboard, read back, is
-//          byte-identical to that <pre>'s textContent; the status line reads "Copied.".
-//   fail   the same page with writeText forced to reject: the status line says the snippet is
-//          selected, and the page selection equals the snippet.
+//   copy   HEADED Chromium at 390x664, touch on, clipboard permission. Each read is scoped to one
+//          snippet block. The button is found by its COMPUTED accessible name, 'Copy the "<h3>"
+//          snippet'; snippet 1 is reached by Tab from the top and pressed with Enter, the rest are
+//          tapped. The string the page passes to writeText is identical to that <pre>'s
+//          textContent; the OS clipboard read-back is that text exactly or exactly its CRLF form
+//          (Windows); the status line shows "Copied." within 5 s.
+//   fail   writeText forced to reject: the status says the snippet is selected and the page
+//          selection equals it. stale: a second failed snippet withdraws the first one's
+//          "selected", and clearing the selection withdraws the second one's.
+//   drift  (live run only) check-deployed-sha-drift --service sinusoidal-history.
 //   width  no horizontal overflow at 320x568 and 390x664; a full-page frame at 390 saved to tmp/i107/.
 // Blind to: Safari and Firefox clipboard behaviour (Chromium only); how the page looks (the frame is
 // read by eye); a real phone's long-press after a failed write.
@@ -93,61 +97,84 @@ async function copyLegs(codes) {
   const browser = await chromium.launch({ headless: false });
   const url = `${BASE}/embed/docs${LIVE ? "?synthetic=1" : ""}`;
   try {
-    // copy: permission granted, each snippet in turn.
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 } });
+    // Every read is scoped to ONE snippet block (the <pre>'s parent: its h3, <pre>, button and status),
+    // the button is found by its COMPUTED accessible name, and a wait that times out FAILS the leg
+    // (Codex r1 on 5e7d5aa: global nth() pairing, aria-label reads and swallowed waits).
+    const block = (pg, i) => pg.locator(`pre#snippet-${i}`).locator("..");
+    async function waitStatus(status) {
+      try {
+        await status.filter({ hasText: /\S/ }).waitFor({ state: "visible", timeout: 5000 });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    // copy: permission granted, a touch context, each snippet in turn.
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true });
     await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
-    // Record the exact string the page hands to writeText (the product's own bytes), then let the real
-    // write go through. The OS clipboard read back is judged separately: on Windows it stores text
-    // with CRLF line ends, so the read-back is compared after CRLF -> LF and the CRLF is reported.
+    // Record the exact string the page hands to writeText (the product's own bytes), keeping the
+    // caller's receiver, so a detached call still fails as it would without the wrapper. The OS
+    // clipboard read-back is judged separately: it must equal the snippet exactly, or exactly its
+    // CRLF form (Windows stores text with CRLF line ends); anything else fails.
     await ctx.addInitScript(() => {
-      const real = navigator.clipboard.writeText.bind(navigator.clipboard);
+      const orig = navigator.clipboard.writeText;
       window.__written = [];
-      navigator.clipboard.writeText = (t) => {
+      navigator.clipboard.writeText = function (t) {
         window.__written.push(t);
-        return real(t);
+        return orig.call(this, t);
       };
     });
     const page = await ctx.newPage();
     await page.goto(url, { waitUntil: "networkidle" });
-    const buttons = page.locator('button[aria-label^="Copy"]');
-    const n = await buttons.count();
+    const n = await page.locator("pre[id^='snippet-']").count();
     let copyFails = n === 4 ? 0 : 1;
-    console.log(`\n--- copy (${tag}): ${n} Copy button(s) (want 4)`);
+    console.log(`\n--- copy (${tag}): ${n} snippet block(s) (want 4)`);
     for (let i = 0; i < n; i++) {
       await page.evaluate(() => navigator.clipboard.writeText(""));
-      const btn = buttons.nth(i);
-      const name = await btn.getAttribute("aria-label");
-      const title = await page.locator("h3").nth(i).textContent();
-      const how = i === 0 ? "keyboard" : "tap";
+      const b = block(page, i);
+      const title = (await b.locator("h3").textContent())?.trim() ?? "";
+      const want = `Copy the "${title}" snippet`;
+      const btn = b.getByRole("button", { name: want, exact: true });
+      const named = (await btn.count()) === 1;
+      let how;
       if (i === 0) {
-        await btn.focus();
-        await page.keyboard.press("Enter");
+        // Reach it by Tab from the top of the page, then press Enter.
+        await page.evaluate(() => document.activeElement?.blur());
+        let tabs = 0;
+        let focused = false;
+        while (tabs < 80 && !focused) {
+          await page.keyboard.press("Tab");
+          tabs++;
+          focused = named && (await btn.evaluate((el) => el === document.activeElement));
+        }
+        how = focused ? `keyboard, Tab x${tabs}` : "keyboard, NOT reached by Tab";
+        if (focused) await page.keyboard.press("Enter");
+        else copyFails++;
       } else {
-        await btn.click();
+        how = "touch tap";
+        if (named) await btn.tap();
       }
-      const status = page.locator('[role="status"]').nth(i);
-      await status.filter({ hasText: /\S/ }).waitFor({ timeout: 5000 }).catch(() => {});
+      const status = b.getByRole("status");
+      const shown = await waitStatus(status);
       const statusText = (await status.textContent())?.trim();
       const pre = await page.evaluate((k) => document.getElementById(`snippet-${k}`)?.textContent ?? null, i);
       const clip = await page.evaluate(() => navigator.clipboard.readText());
       const written = await page.evaluate(() => window.__written.at(-1) ?? null);
-      const clipLf = clip.replace(/\r\n/g, "\n");
-      const ok =
-        name?.startsWith("Copy") && name.includes(title ?? "\u0000") && statusText === "Copied." && pre !== null && written === pre && clipLf === pre;
+      const clipForm = pre === null ? "n/a" : clip === pre ? "exact" : clip === pre.replace(/\n/g, "\r\n") ? "exact CRLF form" : "DIFFERENT";
+      const ok = named && shown && statusText === "Copied." && pre !== null && written === pre && clipForm !== "DIFFERENT";
       console.log(
-        `snippet ${i + 1} (${how}): name ${JSON.stringify(name)} · status ${JSON.stringify(statusText)} · <pre> ${pre?.length} chars · written ${written?.length} chars, identical: ${written === pre} · clipboard ${clip.length} chars (${clip.includes("\r\n") ? "CRLF" : "LF"}), identical after CRLF->LF: ${clipLf === pre} -> ${ok ? "ok" : "FAIL"}`,
+        `snippet ${i + 1} (${how}): computed name ${named ? JSON.stringify(want) : "NOT FOUND"} · status ${shown ? JSON.stringify(statusText) : "NOT SHOWN in 5s"} · <pre> ${pre?.length} chars · written ${written?.length} chars, identical: ${written === pre} · clipboard ${clip.length} chars, ${clipForm} -> ${ok ? "ok" : "FAIL"}`,
       );
-      if (!ok && pre !== null) {
-        const k = [...pre].findIndex((c, j) => c !== clipLf[j]);
-        console.log(`  first difference at ${k}: pre ${JSON.stringify(pre.slice(k, k + 20))} · clipboard ${JSON.stringify(clipLf.slice(k, k + 20))}`);
-      }
       if (!ok) copyFails++;
     }
     codes.copy = copyFails ? 1 : 0;
     await ctx.close();
 
-    // fail: writeText rejects; the snippet must end up selected and the status must say so.
-    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 664 } });
+    // fail: writeText rejects. One snippet: it ends up selected, and the status says so.
+    // Then a second snippet: the first one's "selected" is withdrawn; clearing the selection
+    // withdraws the second one's too (Codex r1: a stale "selected" stayed on screen).
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true });
     await ctx2.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", {
         value: { writeText: () => Promise.reject(new Error("blocked by the check")) },
@@ -156,15 +183,32 @@ async function copyLegs(codes) {
     });
     const page2 = await ctx2.newPage();
     await page2.goto(url, { waitUntil: "networkidle" });
-    await page2.locator('button[aria-label^="Copy"]').nth(1).click();
-    const st = page2.locator('[role="status"]').nth(1);
-    await st.filter({ hasText: /\S/ }).waitFor({ timeout: 5000 }).catch(() => {});
-    const failText = (await st.textContent())?.trim();
-    const sel = await page2.evaluate(() => window.getSelection()?.toString() ?? "");
+    const pick = async (i) => {
+      const b = block(page2, i);
+      await b.getByRole("button", { name: /^Copy/ }).tap();
+      return b.getByRole("status");
+    };
+    const s1 = await pick(1);
+    const shown1 = await waitStatus(s1);
+    const t1 = (await s1.textContent())?.trim();
+    const sel1 = await page2.evaluate(() => window.getSelection()?.toString() ?? "");
     const pre1 = await page2.evaluate(() => document.getElementById("snippet-1")?.textContent ?? null);
-    const failOk = failText === SELECTED && sel === pre1;
-    console.log(`\n--- fail (${tag}): status ${JSON.stringify(failText)} · selection identical to <pre>: ${sel === pre1} -> ${failOk ? "ok" : "FAIL"}`);
+    const failOk = shown1 && t1 === SELECTED && sel1 === pre1;
+    console.log(`\n--- fail (${tag}): status ${shown1 ? JSON.stringify(t1) : "NOT SHOWN in 5s"} · selection identical to <pre>: ${sel1 === pre1} -> ${failOk ? "ok" : "FAIL"}`);
+    const s2 = await pick(2);
+    const shown2 = await waitStatus(s2);
+    await page2.waitForTimeout(300);
+    const t1After = (await s1.textContent())?.trim();
+    const t2 = (await s2.textContent())?.trim();
+    await page2.evaluate(() => window.getSelection()?.removeAllRanges());
+    await page2.waitForTimeout(300);
+    const t2Cleared = (await s2.textContent())?.trim();
+    const staleOk = shown2 && t2 === SELECTED && t1After === "" && t2Cleared === "";
+    console.log(
+      `stale (${tag}): after snippet 3 failed, snippet 2 status ${JSON.stringify(t1After)} (want empty) · snippet 3 ${JSON.stringify(t2)} · after the selection is cleared, snippet 3 ${JSON.stringify(t2Cleared)} (want empty) -> ${staleOk ? "ok" : "FAIL"}`,
+    );
     codes.fail = failOk ? 0 : 1;
+    codes.stale = staleOk ? 0 : 1;
     await ctx2.close();
 
     // width
@@ -237,6 +281,10 @@ try {
     }
     codes.faces = await run(`faces /embed/docs (${tag})`, [script("check-pass-faces.mjs"), BASE, "--paths", "/embed/docs", "--expect-root", "prose"]);
     codes.embed = await run(`check-embed-snippets (${tag})`, [script("check-embed-snippets.mjs"), BASE]);
+    if (LIVE) {
+      // The live run judges production only when production IS the branch head (Codex r1).
+      codes.drift = await run("check-deployed-sha-drift --service sinusoidal-history", ["C:/dev/skylark/skylark-site/scripts/check-deployed-sha-drift.mjs", "--service", "sinusoidal-history"]);
+    }
     await copyLegs(codes);
   }
 } catch (e) {
