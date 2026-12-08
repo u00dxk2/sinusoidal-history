@@ -2994,7 +2994,7 @@
     {
       "id": "I-105",
       "title": "Zenodo's archived v1.2.0 description still carries the withdrawn selection-effect abstract; a v1.2.1 release would carry the corrected one",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -3003,7 +3003,7 @@
       "closeWhen": "Either a v1.2.1 Zenodo record whose description has no 'selection effect' (read with the readCommand's Zenodo leg), or a recorded decision to leave v1.2.0 as it is, with the reason.",
       "nextEvaluation": "2026-12-15",
       "readCommand": "curl -s -L https://zenodo.org/api/records/21998618 — the concept id, which resolves to the latest version. Open: metadata.version is v1.2.0 and metadata.description contains 'selection effect'. Closes: version v1.2.1 whose description lacks it (after David publishes the draft release, card c8b186b6).",
-      "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0. | 2026-12-08 (P5): read 12-08: GitHub traffic/views 3 views/3 uniques in 14d, owner-inseparable. Zenodo concept record 21998618 resolves to the latest version, record 22036252 (v1.2.0, 2026-08-21); its description still says 'selection effect'; 43 views, 0 downloads; no v1.2.1 exists. Card 40c22bfc (bus msgId efcd5dc1) asks David whether to cut v1.2.1, recommending yes. Re-read on his answer or 12-15. readCommand re-pointed to the Zenodo leg, the part that decides the row.\n\n | 2026-12-08 (post-P5): David answered card 40c22bfc 'Yes, cut v1.2.1.' (17:33:33Z). Prepared: CITATION.cff to 1.2.1 with the abstract narrowed on two Codex claims passes (gpt-6.2-sol, medium, read-only; commits 4baf609, e63e37f, fb9a20c; CI green on fb9a20c), notes in docs/release-notes-v1.2.1.md, and a DRAFT GitHub release v1.2.1 targeting fb9a20c (not published, no tag yet). Publish is David's click: card c8b186b6 (bus msgId c986e550). Row stays open; readCommand (Zenodo concept 21998618) closes it once a v1.2.1 version without 'selection effect' appears.",
+      "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0. | 2026-12-08 (P5): read 12-08: GitHub traffic/views 3 views/3 uniques in 14d, owner-inseparable. Zenodo concept record 21998618 resolves to the latest version, record 22036252 (v1.2.0, 2026-08-21); its description still says 'selection effect'; 43 views, 0 downloads; no v1.2.1 exists. Card 40c22bfc (bus msgId efcd5dc1) asks David whether to cut v1.2.1, recommending yes. Re-read on his answer or 12-15. readCommand re-pointed to the Zenodo leg, the part that decides the row.\n\n | 2026-12-08 (post-P5): David answered card 40c22bfc 'Yes, cut v1.2.1.' (17:33:33Z). Prepared: CITATION.cff to 1.2.1 with the abstract narrowed on two Codex claims passes (gpt-6.2-sol, medium, read-only; commits 4baf609, e63e37f, fb9a20c; CI green on fb9a20c), notes in docs/release-notes-v1.2.1.md, and a DRAFT GitHub release v1.2.1 targeting fb9a20c (not published, no tag yet). Publish is David's click: card c8b186b6 (bus msgId c986e550). Row stays open; readCommand (Zenodo concept 21998618) closes it once a v1.2.1 version without 'selection effect' appears. | 2026-12-08 (post-P5): closed on the closeWhen's first arm. David approved publishing directly in chat (\"I approve you to publish directly\"), after his card 40c22bfc \"Yes, cut v1.2.1.\" The lane published the draft (gh release edit v1.2.1 --draft=false): v1.2.1 published 2026-12-08T17:59:20Z, tag v1.2.1 on fb9a20c (CI green). The readCommand's read after publish: Zenodo concept 21998618 resolves to record 24983184, metadata.version v1.2.1, and its description does not contain 'selection effect'. v1.2.0 (record 22036252) stays archived. Card c8b186b6 (the publish click) is resolved by this act.",
       "created": "2026-12-05",
       "updated": "2026-12-08",
       "readCommandLastRun": "2026-12-08T16:33:28.774Z",
@@ -3013,7 +3013,8 @@
         "lines": 1,
         "sha256": "ce61eed3f085d777"
       },
-      "lastEvaluated": "2026-12-08"
+      "lastEvaluated": "2026-12-08",
+      "closedAt": "2026-12-08"
     },
     {
       "id": "I-106",

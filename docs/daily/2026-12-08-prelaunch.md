@@ -113,5 +113,5 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https
   - CITATION.cff → 1.2.1. Its abstract was narrowed on two Codex claims passes (gpt-6.2-sol, medium, read-only, workdir verified). Pass 1 refuted 2 abstract sentences ("at most one period" unscoped; "the curve's fit") and 3 notes lines. Pass 2 refuted the chart sentence again, so it now claims the default view only, and the CSV sentence now names where the retirement mark lives.
   - Commits 4baf609, e63e37f, fb9a20c; CI green on fb9a20c.
   - A DRAFT GitHub release v1.2.1 targets fb9a20c. It is not published and has no tag yet. Publish is David's click: card c8b186b6.
-  - I-105 stays open until a v1.2.1 version appears on Zenodo concept 21998618.
+  - Published: David approved publishing directly in chat. The release went out at 2026-12-08T17:59:20Z (tag v1.2.1 on fb9a20c). Zenodo concept 21998618 then resolved to record 24983184, version v1.2.1, with no "selection effect" in its description. I-105 is closed.
   - Finding: the phrase "at most one period" appears site-wide unscoped (e.g. `src/app/(app)/about/page.tsx:56`, `public/llms.txt:3`). It holds where it sits beside the chart it describes. Only the permanent archive text was narrowed today.
