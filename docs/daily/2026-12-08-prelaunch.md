@@ -83,3 +83,29 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https
 - **Revenue:** the stranger most plausibly paying is a publisher or teacher who embeds the chart, the `/embed/docs` reader. No payment path exists, and this session builds none. Today's step makes picking the right embed cheaper for that reader.
 - **Uncommitted at arrival:** `continuity/continuity-disposition-events.jsonl`, 10 lines. They are 12-07's `continuity-edit` audit events (I-107 mint, close, reopen and field sets; the I-108 mint), matching the ledger as committed. Committed with this report.
 - **Hold:** `held/search-day-build` (030d293) stays; ask before deleting it.
+
+### Close
+
+- **ACTION:** COMPLETED · item I-106 · P3 8e41edef. The acceptance (the I-106 closeWhen) was met on production at 1b18e8f:
+  - the readCommand snapshot has no "Phase 1" or "SVG";
+  - check-embed-snippets reads 42/42 PASS;
+  - CI is green and drift reads in-sync.
+  - The manager review of P3 (bus msgId 68bb6f43) marked it COMPLETED.
+- **Changed since the P3 post:**
+  - I-108 closed on a dated lane note, `docs/error-tracking.md`: no error tracker, deliberately. The reason is David's "one cookie-free counter"; for real readers no instrument covers client errors, and CI plus the production walks catch deterministic breaks.
+  - Card 40c22bfc (bus msgId efcd5dc1) asks David whether to cut Zenodo v1.2.1, recommending yes.
+  - I-109 minted: the `$pageleave` zero, as a pending read with a trigger.
+- **Ledger delta:**
+  - closed I-106 (P3) and I-108;
+  - I-105 re-dated 12-08 → 12-15, its readCommand re-pointed to the Zenodo concept id (the leg that decides the row);
+  - I-107 re-dated 12-08 → 12-11, trigger unchanged;
+  - I-109 minted, due 12-15.
+- **Hygiene draft:** 2 lines, 2 accepted (I-107 as drafted; I-105 with its date kept at 12-15, the card filed and the record id settled to the concept id 21998618), 0 amended, 0 rejected.
+  - READ-MUTATED, quoted: "READ-MUTATED I-107 src/app/embed/docs/page.tsx — NOT named in the readCommand". It was this lane's own I-106 edit (status 9ec94544).
+  - check-wait-justification: PASS, 0 warn. check-engineering-zero --project sinusoidal-cycles: PASS, 0 findings, 0 unreadable.
+- **Due gates:** `check-due-gates-dispositioned.mjs` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-08).
+- **Pending reads:**
+  - 12-09: I-071, I-086, I-087.
+  - 12-11: I-107, the encounter on `/embed/docs`.
+  - 12-15: I-105 (or on David's answer), I-109 (a labelled load-and-leave), I-042.
+- **Receipt:** unchanged from P3. USER-VISIBLE for I-106 at 1b18e8f, exposure no-arrival 0 of 0.

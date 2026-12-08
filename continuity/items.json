@@ -3001,18 +3001,19 @@
       "identified": "2026-12-05",
       "description": "I-073 (closed 2026-12-05) fixed CITATION.cff on main (6740b3c, 347cf54, and the tooling-sentence fix at the 12-05 close), so GitHub's Cite box serves the corrected abstract. Zenodo reads CITATION.cff only at a tagged release: the live v1.2.0 record (zenodo.org/api/records/22036252, read 2026-12-05) still says the site makes a selection effect visible. Its stats that day: 43 views all time, 26 on v1.2.0, 0 downloads. Manager review 348535e2: cut v1.2.1 only after the abstract's tooling sentence is fixed, so the archive gets the corrected text once. That sentence was fixed at the 12-05 close. Whether a release is worth cutting now is the open call. A release publishes an archived record under David's name, so the decision needs his word if the lane recommends one.",
       "closeWhen": "Either a v1.2.1 Zenodo record whose description has no 'selection effect' (read with the readCommand's Zenodo leg), or a recorded decision to leave v1.2.0 as it is, with the reason.",
-      "nextEvaluation": "2026-12-08",
-      "readCommand": "gh api repos/u00dxk2/sinusoidal-history/traffic/views — the encounter read (a repo view after the 2026-12-05 push, not separable from the owner); then curl -s -L https://zenodo.org/api/records/21998618 and check the description for 'selection effect' and the stats",
-      "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0.",
+      "nextEvaluation": "2026-12-15",
+      "readCommand": "curl -s -L https://zenodo.org/api/records/21998618 — the concept id, which resolves to the latest version. Open: metadata.version is v1.2.0 and metadata.description contains 'selection effect'. Closes: a v1.2.1 whose description lacks it, or David's recorded 'leave it' on card 40c22bfc. (The GitHub traffic/views leg answered its question on 12-08 and is dropped.)",
+      "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0. | 2026-12-08 (P5): read 12-08: GitHub traffic/views 3 views/3 uniques in 14d, owner-inseparable. Zenodo concept record 21998618 resolves to the latest version, record 22036252 (v1.2.0, 2026-08-21); its description still says 'selection effect'; 43 views, 0 downloads; no v1.2.1 exists. Card 40c22bfc (bus msgId efcd5dc1) asks David whether to cut v1.2.1, recommending yes. Re-read on his answer or 12-15. readCommand re-pointed to the Zenodo leg, the part that decides the row.",
       "created": "2026-12-05",
-      "updated": "2026-12-05",
+      "updated": "2026-12-08",
       "readCommandLastRun": "2026-12-08T16:33:28.774Z",
       "readCommandLastExit": 0,
       "readCommandLastDurationMs": 8140,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "ce61eed3f085d777"
-      }
+      },
+      "lastEvaluated": "2026-12-08"
     },
     {
       "id": "I-106",
@@ -3042,12 +3043,12 @@
       "identified": "2026-12-06",
       "description": "The four iframe snippets on /embed/docs (src/app/embed/docs/page.tsx:141) sit in <pre class=\"overflow-x-auto whitespace-pre\"> with no copy control. At a phone width the block scrolls sideways, so copying it means a long-press selection across a scrolling box. Suggested by the 12-06 P1 manager review (17bba2cd) and carried as the product candidate in retro ed435566 Q10; chosen at P1 2026-12-07. A pattern exists: CopyAttribution in src/components/ReusePacket.tsx:107. The button adds reader-facing labels, so a round-0 claims list precedes the words.",
       "closeWhen": "On production at 390x664, each of the four snippets has a Tab-reachable Copy control whose computed accessible name says which snippet it copies; a tap in a headed run makes the page pass writeText a string byte-identical to that snippet's code string, and the OS clipboard read back holds that text exactly or exactly its CRLF form (Windows stores CRLF); a failed write shows visible text and selects the snippet, and a stale \"selected\" is withdrawn; check-pass-faces --paths /embed/docs --expect-root prose reads 0 failed; check-embed-snippets reads PASS; check-deployed-sha-drift reads in-sync. One runner covers all of it: node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com (narrowed 2026-12-07 from \"byte-identical clipboard read-back\", which the Windows clipboard cannot show).",
-      "nextEvaluation": "2026-12-08",
+      "nextEvaluation": "2026-12-11",
       "readCommand": "node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query \"SELECT properties.$pathname AS path, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND timestamp > toDateTime('2026-12-07 18:00:00') GROUP BY path, syn ORDER BY last DESC\" — run from PowerShell with the $ escaped as `$; the encounter is a row with path /embed/docs and syn false. Positive control: the labelled view at 2026-12-06 17:32:58Z (or a fresh ?synthetic=1 load in a clean, non-automated browser).",
-      "notes": "2026-12-07 (P1): minted at P1 on the kickoff lead (79bc78f6) and retro ed435566 Q10. Round-0 claims helper dispatched at P1 before any label is drafted (memory feedback_round0_at_p1). | 2026-12-07 (P3): closed on the live read. Shipped 5e7d5aa (button), 687b7f5 and cd5cc39 (Codex r1/r2 fixes); CI ci.yml green on cd5cc39e; check-deployed-sha-drift: live cd5cc39e = head. node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com: RESULT PASS, 8 legs (faces 0 failed; check-embed-snippets PASS; drift in-sync; each of 4 snippets by Tab+Enter and by tap: computed name 'Copy the \"<title>\" snippet', a new writeText call byte-identical to the <pre>, clipboard read-back in exact CRLF form, status \"Copied.\"; forced failure selects the snippet and says so; stale \"selected\" withdrawn; overflow 0px at 320 and 390). Red-arm: the same runner on production before the deploy exited 1.\n\n2026-12-07 (P5): reopened as monitoring on manager review bfc3a2cf: the acceptance is met (live run-i107 PASS 8 legs at cd5cc39), but the encounter read is owed, so the row is not closed. Read 2026-12-08 at P1 (onTrigger, readCommand).",
+      "notes": "2026-12-07 (P1): minted at P1 on the kickoff lead (79bc78f6) and retro ed435566 Q10. Round-0 claims helper dispatched at P1 before any label is drafted (memory feedback_round0_at_p1). | 2026-12-07 (P3): closed on the live read. Shipped 5e7d5aa (button), 687b7f5 and cd5cc39 (Codex r1/r2 fixes); CI ci.yml green on cd5cc39e; check-deployed-sha-drift: live cd5cc39e = head. node docs/claims/run-i107.mjs --origin https://sinusoidalhistory.com: RESULT PASS, 8 legs (faces 0 failed; check-embed-snippets PASS; drift in-sync; each of 4 snippets by Tab+Enter and by tap: computed name 'Copy the \"<title>\" snippet', a new writeText call byte-identical to the <pre>, clipboard read-back in exact CRLF form, status \"Copied.\"; forced failure selects the snippet and says so; stale \"selected\" withdrawn; overflow 0px at 320 and 390). Red-arm: the same runner on production before the deploy exited 1.\n\n2026-12-07 (P5): reopened as monitoring on manager review bfc3a2cf: the acceptance is met (live run-i107 PASS 8 legs at cd5cc39), but the encounter read is owed, so the row is not closed. Read 2026-12-08 at P1 (onTrigger, readCommand). | 2026-12-08 (P5): read 12-08: PostHog 454749 since 12-07 18:00Z has 3 non-synthetic pageviews, all on /, none on /embed/docs; no encounter; trigger unchanged. Since the I-106 deploy (12-08 17:00Z): 0 pageviews.",
       "created": "2026-12-07",
-      "updated": "2026-12-07",
-      "lastEvaluated": "2026-12-07",
+      "updated": "2026-12-08",
+      "lastEvaluated": "2026-12-08",
       "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists.",
       "readCommandLastRun": "2026-12-08T16:34:10.361Z",
       "readCommandLastExit": 0,
@@ -3060,7 +3061,7 @@
     {
       "id": "I-108",
       "title": "No Sentry project is registered for sinusoidal-cycles, so engineering-zero's Sentry half passes vacuously",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -3069,9 +3070,28 @@
       "closeWhen": "Either a Sentry project is registered for this lane and check-engineering-zero's population line names it, or a dated note in docs/ (and this row) records that the lane deliberately has no error tracker, with the reason and the instrument that covers client errors instead.",
       "nextEvaluation": "2026-12-14",
       "readCommand": "node C:/dev/skylark/skylark-site/scripts/check-engineering-zero.mjs --project sinusoidal-cycles — read the population line for 'Sentry projects searched'",
-      "notes": "2026-12-07 (P5/close): minted on the P5 ack 0c240c01 ('say in the close whether that absence is deliberate ... or a gap (it then goes on a dated row)'). Dated 12-14, after the 12-08..12-10 reads.",
+      "notes": "2026-12-07 (P5/close): minted on the P5 ack 0c240c01 ('say in the close whether that absence is deliberate ... or a gap (it then goes on a dated row)'). Dated 12-14, after the 12-08..12-10 reads. | 2026-12-08 (P5): closed on the closeWhen's second arm. docs/error-tracking.md (dated 2026-12-08) records that the lane deliberately has no error tracker. The reason is David's \"one cookie-free counter\" as the whole of what the site sends, stated in /colophon#privacy, and the same fact has been in skylark-site command-center.ts:497-502 since 2026-09-16. The instrument that covers client errors instead: none for real readers (browser.mjs:330 capture_exceptions:false), an accepted cost; deterministic breaks are caught by CI on every push and by the production walks (check-embed-snippets etc.) on the paths they load. Manager review of P3 (msgId 68bb6f43) asked the close to settle it this way or amend the closeWhen. check-engineering-zero --project sinusoidal-cycles reads PASS (hygiene draft 2026-12-08); its Sentry half is now vacuous by record, not by gap.",
       "created": "2026-12-07",
-      "updated": "2026-12-07"
+      "updated": "2026-12-08",
+      "closedAt": "2026-12-08",
+      "lastEvaluated": "2026-12-08"
+    },
+    {
+      "id": "I-109",
+      "title": "No $pageleave event has reached PostHog from any page load, though the counter turns it on and the privacy text says it is sent",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-08",
+      "description": "PostHog 454749, every sinusoidal-cycles event since 2026-12-06 17:00Z (read 2026-12-08 at P1 with posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY): 4 $pageview rows (1 labelled control, 3 unlabelled), 0 $pageleave rows. src/lib/analytics-capture/browser.mjs:320 sets capture_pageleave: true, and /colophon#privacy plus public/colophon.md say a page-leave is sent, so an outward sentence rides on this. HYPOTHESIS (STATIC, from the 12-08 hygiene helper, not tested): transport-gate.mjs:87-90 wraps navigator.sendBeacon and returns true without sending when allowed(url) is false, and posthog-js sends the page-leave on unload through that beacon path (test-kit.mjs:147-149); the unload-time allow() (browser.mjs:302) or a before_send filter may drop it. It may also simply be that 4 loads is too few, or that those visitors' tabs were closed in a way that sent no unload.",
+      "closeWhen": "Either a labelled $pageleave row appears in PostHog 454749 from a ?synthetic=1 load-and-leave in a clean, non-automated browser (the event works, and the zero was traffic), or the cause is found and fixed and that same test then shows the row; if page-leave is deliberately not sent, the privacy text on /colophon and public/colophon.md is changed in the same commit to say so.",
+      "nextEvaluation": "2026-12-15",
+      "onTrigger": "Run the cheapest test first: one ?synthetic=1 load of https://sinusoidalhistory.com/ in a clean, non-automated browser, then navigate away or close the tab, then run the readCommand. A labelled $pageleave row = the event works. No row = read transport-gate.mjs:87-90 and browser.mjs:302 against the unload path.",
+      "readCommand": "node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query \"SELECT event, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND timestamp > toDateTime('2026-12-06 17:00:00') GROUP BY event, syn ORDER BY last DESC\" — run from PowerShell with each $ escaped as `$; open state is no $pageleave row while $pageview rows exist.",
+      "notes": "2026-12-08 (P5): minted at the close on manager review 68bb6f43 ('date the $pageleave zero ... as a pending read with a trigger, not as a finding'). Dated 12-15, after the 12-09..12-11 reads.",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
     }
   ],
   "knownPatterns": [
