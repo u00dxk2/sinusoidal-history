@@ -34,7 +34,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Full facets, modern window",
     description:
-      "The verdict panel, then one small chart per cycle from 1900 on. The ten charts are taller than this 900px frame, so they scroll inside it.",
+      "The verdict panel, then one small chart per cycle from 1900 on. It scrolls inside its frame to show all ten.",
     src: "/embed?view=facets&range=modern",
     height: 900,
   },
