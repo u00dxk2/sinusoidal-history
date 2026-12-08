@@ -1,6 +1,6 @@
 # read-output sidecar for I-105 — written by check-due-gates-dispositioned --run
 # readCommand: gh api repos/u00dxk2/sinusoidal-history/traffic/views
-# ran: 2026-12-08T15:54:55.325Z · exit: 0
+# ran: 2026-12-08T16:33:28.774Z · exit: 0
 # lines: 1 · sha256: ce61eed3f085d777 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

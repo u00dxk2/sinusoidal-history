@@ -3006,9 +3006,9 @@
       "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0.",
       "created": "2026-12-05",
       "updated": "2026-12-05",
-      "readCommandLastRun": "2026-12-08T15:54:55.325Z",
+      "readCommandLastRun": "2026-12-08T16:33:28.774Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 32683,
+      "readCommandLastDurationMs": 8140,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "ce61eed3f085d777"
@@ -3017,7 +3017,7 @@
     {
       "id": "I-106",
       "title": "/embed/docs still describes the Classic overlay as \"Phase 1 single-SVG view\": build jargon on the page a site owner reads",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -3026,9 +3026,11 @@
       "closeWhen": "The description says, in an owner's words, what the overlay view shows and when to pick it, written from a round-0 claims list; the words \"Phase 1\" and \"SVG\" are gone from that sentence on production (the readCommand's grep returns nothing on the served page); the snippet markup is unchanged or check-embed-snippets reads PASS.",
       "nextEvaluation": "2026-12-10",
       "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https://sinusoidalhistory.com/embed/docs C:/dev/skylark/sinusoidal-cycles/tmp/i106-embed-docs.txt — then search that file for \"Phase 1\"; a hit is the open state",
-      "notes": "2026-12-06 (P5): minted at the close on manager review 5ca4de24 (\"The ONE thing the close must record: the page.tsx:54 jargon line as the next dated item (owner-words rewrite after the claims list)\"). Dated 12-10, after the 12-08 I-105 read and the 12-09 batch (I-071, I-086, I-087), so the three dates stay separate.",
+      "notes": "2026-12-06 (P5): minted at the close on manager review 5ca4de24 (\"The ONE thing the close must record: the page.tsx:54 jargon line as the next dated item (owner-words rewrite after the claims list)\"). Dated 12-10, after the 12-08 I-105 read and the 12-09 batch (I-071, I-086, I-087), so the three dates stay separate. | 2026-12-08 (P3): closed on production reads. Live at 1b18e8f (CI ci.yml green, 1 success; check-deployed-sha-drift in-sync, live 1b18e8fa = head). The readCommand snapshot of /embed/docs taken after the deploy (113 lines) has no \"Phase 1\" and no \"SVG\"; the overlay description now reads \"One shared chart from 1900 on, with a show/hide button for each of the ten cycles and nine data series. Khaldun's one drawn period ends before 1900, so it gets a note instead of a curve. It carries no verdicts: pick it to show how the theories line up, and the verdict panel to show whether they hold up. For a column wider than 640px; in a phone-width column the frame scrolls.\" check-embed-snippets https://sinusoidalhistory.com: 42/42 PASS. Written from a round-0 claims list; Codex claims pass, 2 read-only rounds (gpt-6.2-sol, medium, workdir verified): r1 4 overclaims + 1 comment nit fixed in ca96e49, r2 1 fixed in 1b18e8f. The same array's verdict-panel and facets cards were corrected too (Substack claim dropped as unverifiable), and llms.txt's embed line. Commits d1eedd2, ca96e49, 1b18e8f.",
       "created": "2026-12-06",
-      "updated": "2026-12-06"
+      "updated": "2026-12-08",
+      "closedAt": "2026-12-08",
+      "lastEvaluated": "2026-12-08"
     },
     {
       "id": "I-107",
@@ -3047,9 +3049,9 @@
       "updated": "2026-12-07",
       "lastEvaluated": "2026-12-07",
       "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists.",
-      "readCommandLastRun": "2026-12-08T15:54:04.886Z",
+      "readCommandLastRun": "2026-12-08T16:34:10.361Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 9753,
+      "readCommandLastDurationMs": 14715,
       "readCommandLastOutputRef": {
         "lines": 4,
         "sha256": "6c1a29856e22a6c5"

@@ -2,14 +2,30 @@
 
 ## BLUF
 
-**P1 picks I-106: rewrite the "Classic overlay" snippet's description on `/embed/docs` in a site owner's words. Round 0 found that its second sentence is wrong as well: the legend does not move at phone width.**
+**Shipped: `/embed/docs` describes each snippet by what a reader will see (I-106, closed; live at 1b18e8f).** The overlay card lost the build jargon and a false sentence about the legend. Two other cards lost claims that went further than the code; the Substack claim couldn't be verified. Production: embed check 42/42 PASS, CI green, deploy in sync. No one has arrived since the deploy (0 page views).
 - The first unlabelled page views since the 12-06 counter deploy have arrived: 3 on `/`, 0 anywhere else, none on `/embed/docs`. They can't be told apart from the founder or a bot.
 - I-107's encounter read: no `/embed/docs` view yet. That is a fact about who arrives, not about the Copy buttons.
 - I-105's read: Zenodo's v1.2.0 description still says "selection effect" (43 views, 0 downloads). A v1.2.1 release is David's call, so it goes to him as a card.
 
 ## What changed
 
-Nothing has shipped yet today. P1 reads only; the change waits for the P3 review.
+**Shipped (P3): `/embed/docs` describes each snippet by what a reader sees (I-106, closed). Live at 1b18e8f; the change is d1eedd2, ca96e49 and 1b18e8f.**
+- The Classic overlay card no longer says "Phase 1 single-SVG view", and it no longer claims the legend moves above the chart at phone width (no code does that). It now says: one shared chart from 1900 on, with a show/hide button for each of the ten cycles and nine series; Khaldun's period ends before 1900, so it gets a note instead of a curve; no verdicts, and when to pick it over the verdict panel. "For a column wider than 640px" stays, and "in a phone-width column the frame scrolls" stays because it was measured: content 1528px in the 1070px frame at a 358px column.
+- Same array, same test. The verdict-panel card dropped "Ideal for inline Substack embeds": it couldn't be verified, and a third-party note says Substack strips iframes. The facets card names the verdict panel above the charts. `public/llms.txt`'s embed line drops the same Substack claim.
+- Proof:
+  - CI ci.yml green on 1b18e8f.
+  - check-deployed-sha-drift: in-sync, live 1b18e8fa = head.
+  - The readCommand snapshot after the deploy has no "Phase 1" or "SVG".
+  - check-embed-snippets on production: 42/42 PASS.
+  - Live llms.txt line 20 serves the new text.
+- Review: round 0 by a helper; Codex claims pass, 2 read-only rounds (gpt-6.2-sol, medium, workdir verified). Round 1 found 4 overclaims plus a comment nit, all fixed in ca96e49. Round 2 found 1, and the facets sentence now claims less (1b18e8f).
+- Encounter: PostHog 454749, `$pageview` since 2026-12-08 17:00Z (the deploy): 0 rows. Positive control: the same instrument recorded 3 unlabelled views earlier today (03:07–12:02Z). no-arrival 0 of 0.
+
+<!-- findings:begin -->
+- The manager review's HYPOTHESIS that "the frame scrolls" was unsupported was measured and is WRONG at phone width: production overlay content is 1528px in its 1070px frame at a 358px column (check-embed-snippets, 12-08). The clause stays, narrowed to "phone-width column".
+- The I-105 record id: 21998618 is the Zenodo CONCEPT id and resolves to the latest version, record 22036252 (v1.2.0, 2026-08-21). Both name the same version, and no v1.2.1 exists.
+- I-108's closeWhen asks for a dated lane note naming the client-error instrument. The skylark-site record does not meet it (`browser.mjs:330` `capture_exceptions: false`), so the P1 "close citing it" proposal is withdrawn. The close writes the note or amends the closeWhen.
+<!-- findings:end -->
 
 ## Recommendation
 
