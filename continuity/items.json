@@ -3005,7 +3005,14 @@
       "readCommand": "gh api repos/u00dxk2/sinusoidal-history/traffic/views — the encounter read (a repo view after the 2026-12-05 push, not separable from the owner); then curl -s -L https://zenodo.org/api/records/21998618 and check the description for 'selection effect' and the stats",
       "notes": "2026-12-05 (P5): minted at the close on manager review 348535e2 ('record the Zenodo release question as a dated deferral, with its trigger ... plus a dated re-read of GitHub traffic/views for an encounter'). Trigger met for a release: the tooling sentence is fixed on main. Deferred to 2026-12-08: re-read traffic/views (no 2026-12-05 bucket at the close) and decide whether to recommend v1.2.1 to David or leave v1.2.0.",
       "created": "2026-12-05",
-      "updated": "2026-12-05"
+      "updated": "2026-12-05",
+      "readCommandLastRun": "2026-12-08T15:54:55.325Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 32683,
+      "readCommandLastOutputRef": {
+        "lines": 1,
+        "sha256": "ce61eed3f085d777"
+      }
     },
     {
       "id": "I-106",
@@ -3039,7 +3046,14 @@
       "created": "2026-12-07",
       "updated": "2026-12-07",
       "lastEvaluated": "2026-12-07",
-      "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists."
+      "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists.",
+      "readCommandLastRun": "2026-12-08T15:54:04.886Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 9753,
+      "readCommandLastOutputRef": {
+        "lines": 4,
+        "sha256": "6c1a29856e22a6c5"
+      }
     },
     {
       "id": "I-108",

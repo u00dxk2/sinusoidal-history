@@ -1,0 +1,69 @@
+# Daily report — sinusoidal-cycles — 2026-12-08 (Tuesday, MT)
+
+## BLUF
+
+**P1 picks I-106: rewrite the "Classic overlay" snippet's description on `/embed/docs` in a site owner's words. Round 0 found that its second sentence is wrong as well: the legend does not move at phone width.**
+- The first unlabelled page views since the 12-06 counter deploy have arrived: 3 on `/`, 0 anywhere else, none on `/embed/docs`. They can't be told apart from the founder or a bot.
+- I-107's encounter read: no `/embed/docs` view yet. That is a fact about who arrives, not about the Copy buttons.
+- I-105's read: Zenodo's v1.2.0 description still says "selection effect" (43 views, 0 downloads). A v1.2.1 release is David's call, so it goes to him as a card.
+
+## What changed
+
+Nothing has shipped yet today. P1 reads only; the change waits for the P3 review.
+
+## Recommendation
+
+### P1 selection packet
+
+- **Outcome + item:** I-106. The "Classic overlay" description on `/embed/docs` says what the view shows and when to pick it, in place of "Phase 1 single-SVG view". The user problem in a site owner's words (HYPOTHESIS, no owner has written in): "Which of these four do I want, and what will my readers actually see?"
+- **Evidence:**
+  - OBSERVED · `src/app/embed/docs/page.tsx:55`: the description opens "Phase 1 single-SVG view with every cycle and data series." "Phase 1" and "single-SVG" are build history.
+  - OBSERVED · PostHog 454749, app `sinusoidal-cycles`, every event since 2026-12-06 17:00Z, read today with `posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY`: 4 rows. One is the labelled positive control (`/cycles/dalio`, 12-06 17:32:58Z, synthetic). The other three are unlabelled `$pageview`s on `/`: 12-08 03:07Z, 06:54Z and 12:02Z, all direct, Chrome / Windows / desktop / US. None reached a second page, and SPA navigation is captured (`src/lib/analytics-capture/browser.mjs:319`). Limits: N=3, no person id by design, so the founder and test traffic are NOT excluded and a JS-running bot can't be ruled out.
+  - OBSERVED · same read: 0 `$pageleave` events across all 4 page loads, the labelled control included, though `browser.mjs:320` sets `capture_pageleave: true`. HYPOTHESIS: the page-leave event isn't reaching PostHog. This doesn't bear on the choice; it goes on the hygiene list.
+  - OBSERVED · I-107 readCommand (stamped today, exit 0): 1 row, `/`, syn false, n 3. 0 rows on `/embed/docs`.
+  - OBSERVED · round-0 claims list (helper, read-only, file:line; I re-checked the two claims below against source). The overlay draws all 10 cycles and all 9 series on one shared chart, 1900–2050, with no verdict panel (`src/components/EmbedView.tsx:160-169`). The description's second sentence is also wrong. `CycleOverlay.tsx` has no width breakpoint, and its legends wrap at every width (`:418`, `:484`), so "in a phone-width column the legend stacks above the chart" is NOT SUPPORTED. 640px is the checker's threshold, not a CSS one. And `scripts/check-embed-snippets.mjs:242` requires a visible `<p>` matching `/wider than 640px/` in the overlay's block, so the rewrite keeps that phrase or changes the checker in the same commit.
+  - MISSING · any site owner's words; any embedding site (an `/embed` load is invisible to the counter by design).
+  - Why not the home page: the three `/` arrivals didn't click through, and the home first screen does link to `/cycles` (`src/components/DesignPassMasthead.tsx:60`). At N=3, with the founder not excluded, that is not yet a user failure. It becomes a readable candidate at 10 unlabelled `/` landings with no second page.
+- **Permission:** lane-owned copy on a lane-owned page. No card is open, no freeze applies, and the snippet markup is untouched. Outward sentence → round-0 claims list first, then a cross-family claims pass on the new words (portable rule 6).
+- **Next action:** improve. Round 0 is done (above). First command:
+
+```
+node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https://sinusoidalhistory.com/embed/docs C:/dev/skylark/sinusoidal-cycles/tmp/i106-embed-docs.txt
+```
+
+  That is the before-snapshot (the row's readCommand). Then the whole description at `page.tsx:55` is rewritten, both sentences, built only from the claims list: one chart with every cycle and series, no verdicts, and when to pick it over the other three. The supported "wider than 640px" advice stays. A Codex claims pass runs on the new words.
+- **Acceptance condition:** the I-106 closeWhen. On production, the description says what the overlay view shows and when to pick it, written from the round-0 list. "Phase 1" and "SVG" are gone from the served page (the readCommand's snapshot has no hit). The unsupported legend sentence is gone. `check-embed-snippets` reads PASS (it pins "wider than 640px"). CI green, drift in sync.
+- **Delivery and encounter checks:** delivery is the readCommand snapshot after the deploy reads live. Encounter is the same event as I-107: a `$pageview` on `/embed/docs` with `is_synthetic=false`, readable at N=1, 0 so far.
+- **USER-FACING: yes.** Paths: `src/app/embed/docs/page.tsx` (one description string). If the sentence's contract is pinned anywhere, its test too.
+- **HYGIENE INPUTS:**
+  - (a) due rows not bearing on the choice, 2 of 2 due (`check-due-gates-dispositioned.mjs --snapshot`, "2 gate(s) due on/before 2026-12-08", 116 rows):
+    - I-105, read today (exit 0). GitHub traffic/views 14 days: 3 views, 3 uniques; the 12-07 bucket has 1, not separable from the owner. Zenodo record 21998618: v1.2.0, description still contains "selection effect" ("…makes the role of calibration, theorist motivation, and selection effect visible by construction"); 43 views, 0 downloads (26 views on this version). Open state holds. Recommendation: file a card asking David to cut v1.2.1 so the citable record carries the corrected description.
+    - I-107, read today (exit 0): no `/embed/docs` encounter. Stays monitoring, re-dated with its trigger unchanged.
+  - (b) owed child rows: none. Read: the kickoff's skylark-site ledger line, 0 of 865.
+  - (c) state reads marked CROSSED: none. Non-zero reads to dispose of:
+    - board cards carrying David's word, 6: skylark-site portfolio riders, `answered-cards` says 0 new, none naming a lane row;
+    - key numbers, "no list yet";
+    - kickoff HEAD CI UNKNOWN (a run in progress at compose), re-read below.
+  - Also for the close:
+    - I-108 (due 12-14). skylark-site `src/data/command-center.ts:497-502` records `sentryNotApplicable` since 2026-09-16 ("no error-tracking SDK in the repo … the site is deliberately uninstrumented"). Both halves still hold for error tracking: no Sentry SDK and no project. But "uninstrumented" is no longer true of the site as a whole, because a page-view counter has been live since 12-06. Proposal: close I-108 citing that record, and ask the orchestrator to narrow that reason's wording in its own file to "no error tracking", since it isn't this lane's to edit.
+    - The `$pageleave` zero above.
+
+## State Appendix
+
+- **Section 0.**
+  - Primer: `docs/cold-starts/2026-12-07.md` (no 12-08 primer).
+  - Listener: SSE alive. The session hook relaunched it, hello at 15:25:18Z. The loop is armed by tool call, and the waker ladder has 3 rungs (rank 1 fired once on purpose to wake the pane for this kickoff and was relaunched).
+  - Codex: GREEN per the kickoff's machine-level probe (15:30:51Z).
+  - CI: UNKNOWN on 9cc9e34 (`check-ci-status --repo-dir … --workflow ci.yml`: 1 run in progress). Not green, and not called green here.
+  - Deploy drift: `sinusoidal-history` reads clean (the tool's PASS). Live is 68d56496, the parent of HEAD; HEAD 9cc9e34 is a docs-only close commit with no check-runs read yet, so the tool classes it not-drift-eligible. (`--service sinusoidal-cycles` matches no service; the Render name is `sinusoidal-history`.)
+  - Harness: running 2.1.339 · fleet UNIFORM (29 of 29 panes) · installed 2.1.339 (SAME).
+- **Cycle rotation:** exit 0, "no product-love cycle picks this lane today".
+- **Yesterday's recommendations:**
+  - I-107 encounter read: executed (above, no encounter).
+  - I-105: executed (read above; the card is the close's).
+  - I-108: carried to 12-14, with the close proposal above.
+  - I-071, I-086, I-087 (12-09) and I-106 (12-10): carrying; I-106 pulled forward to today.
+- **Prior-retro finding that bears on the choice:** "Round 0 at P1, before any words" (still on discipline). It did not recur: the claims list is dispatched at P1, before any wording.
+- **Revenue:** the stranger most plausibly paying is a publisher or teacher who embeds the chart, the `/embed/docs` reader. No payment path exists, and this session builds none. Today's step makes picking the right embed cheaper for that reader.
+- **Uncommitted at arrival:** `continuity/continuity-disposition-events.jsonl`, 10 lines. They are 12-07's `continuity-edit` audit events (I-107 mint, close, reopen and field sets; the I-108 mint), matching the ledger as committed. Committed with this report.
+- **Hold:** `held/search-day-build` (030d293) stays; ask before deleting it.
