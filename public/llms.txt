@@ -17,7 +17,7 @@ Headline editorial point: nine of the ten reference peaks fall between 1945 and 
 - [Colophon](https://sinusoidalhistory.com/colophon): A note from the maker. How the site was built, what was AI, what was human, the AI-collaboration framing, the convergence problem.
 - /state/<year> — RETIRED 2026-10-21. The yearly readings of where each construction sat in a year now redirect to /cycles: the site no longer states where any year sits on a cycle. The frozen 2026 edition stays as published at [/data/state-2026.csv](https://sinusoidalhistory.com/data/state-2026.csv), marked retired in [its provenance file](https://sinusoidalhistory.com/data/state-2026.source.md).
 - [Poster](https://sinusoidalhistory.com/poster): A dedicated print-style broadside meant for screenshotting and sharing. Includes a PNG download.
-- [Embed docs](https://sinusoidalhistory.com/embed/docs): Four iframe snippets for your own page: the verdict panel, the per-cycle charts, one calibrated cycle, or every cycle on one chart.
+- [Embed docs](https://sinusoidalhistory.com/embed/docs): Four iframe snippets for your own page: the verdict panel, the per-cycle charts, one calibrated cycle, or one shared chart for comparing the curves and data since 1900.
 
 ## Per-cycle pages
 

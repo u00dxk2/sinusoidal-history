@@ -34,7 +34,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Full facets, modern window",
     description:
-      "The verdict panel, then one small chart per cycle from 1900 on. Ten charts are taller than any frame, so this one scrolls inside its frame.",
+      "The verdict panel, then one small chart per cycle from 1900 on. The ten charts are taller than this 900px frame, so they scroll inside it.",
     src: "/embed?view=facets&range=modern",
     height: 900,
   },
@@ -52,7 +52,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Classic overlay",
     description:
-      "One shared chart from 1900 on, with a show/hide button for each of the ten cycles and nine data series. It carries no verdicts: pick it to show how the theories line up, and the verdict panel to show whether they hold up. For a column wider than 640px; in a narrower column the frame scrolls.",
+      "One shared chart from 1900 on, with a show/hide button for each of the ten cycles and nine data series. Khaldun's one drawn period ends before 1900, so it gets a note instead of a curve. It carries no verdicts: pick it to show how the theories line up, and the verdict panel to show whether they hold up. For a column wider than 640px; in a phone-width column the frame scrolls.",
     src: "/embed?view=overlay&range=modern",
     height: 1070,
   },

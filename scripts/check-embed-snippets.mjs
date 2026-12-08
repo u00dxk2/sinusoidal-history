@@ -22,8 +22,8 @@
 //   2. no horizontal overflow inside the frame;
 //   3. FIT: a frame that is not a multi-cycle facet stack shows its whole document and its own
 //      attribution link ("via Sinusoidal History") is visible. The multi-cycle facet stack is the one
-//      declared scroller; the overlay is declared wide-only (under 640px its fit is logged, not
-//      judged; its legends wrap at every width, no breakpoint), and the docs page must carry that note in the
+//      declared scroller; the overlay is declared wide-only (under 640px its content and frame heights
+//      are logged, not judged; its legends wrap at every width, no breakpoint), and the docs page must carry that note in the
 //      overlay snippet's own block, not display/visibility/opacity-hidden. NARROWED after Codex r3:
 //      that leg proves the note is PRESENT there, not that it is readable (ancestor clipping is not
 //      judged on the docs page). A state-only frame shows every cycle's row (the API's count);
