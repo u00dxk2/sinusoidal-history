@@ -109,3 +109,9 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-rendered-text.mjs snap https
   - 12-11: I-107, the encounter on `/embed/docs`.
   - 12-15: I-105 (or on David's answer), I-109 (a labelled load-and-leave), I-042.
 - **Receipt:** unchanged from P3. USER-VISIBLE for I-106 at 1b18e8f, exposure no-arrival 0 of 0.
+- **After the Hygiene pass (David answered card 40c22bfc "Yes, cut v1.2.1." at 17:33:33Z, 11 s after it posted):**
+  - CITATION.cff → 1.2.1. Its abstract was narrowed on two Codex claims passes (gpt-6.2-sol, medium, read-only, workdir verified). Pass 1 refuted 2 abstract sentences ("at most one period" unscoped; "the curve's fit") and 3 notes lines. Pass 2 refuted the chart sentence again, so it now claims the default view only, and the CSV sentence now names where the retirement mark lives.
+  - Commits 4baf609, e63e37f, fb9a20c; CI green on fb9a20c.
+  - A DRAFT GitHub release v1.2.1 targets fb9a20c. It is not published and has no tag yet. Publish is David's click: card c8b186b6.
+  - I-105 stays open until a v1.2.1 version appears on Zenodo concept 21998618.
+  - Finding: the phrase "at most one period" appears site-wide unscoped (e.g. `src/app/(app)/about/page.tsx:56`, `public/llms.txt:3`). It holds where it sits beside the chart it describes. Only the permanent archive text was narrowed today.
