@@ -23,7 +23,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Does each cycle hold up? (most embeddable)",
     description:
-      "Just the verdict panel: each cycle's \"Does it hold up?\" answer. Small, scannable, shareable. Ideal for inline Substack embeds.",
+      "Just the verdict panel: one row per cycle, each with its \"Does it hold up?\" answer, and no chart.",
     src: "/embed?view=state-only",
     // Heights hold the whole embed, attribution line included, at a 358px
     // and a 680px column (scripts/check-embed-snippets.mjs, I-037). They
@@ -34,7 +34,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Full facets, modern window",
     description:
-      "The facet stack zoomed to 1900+. Ten charts are taller than any frame, so this one scrolls inside its frame.",
+      "The verdict panel, then one small chart per cycle from 1900 on. Ten charts are taller than any frame, so this one scrolls inside its frame.",
     src: "/embed?view=facets&range=modern",
     height: 900,
   },
@@ -52,7 +52,7 @@ const SNIPPETS: ReadonlyArray<{
   {
     title: "Classic overlay",
     description:
-      "Phase 1 single-SVG view with every cycle and data series. For a column wider than 640px: in a phone-width column the legend stacks above the chart and the frame scrolls.",
+      "One shared chart from 1900 on, with a show/hide button for each of the ten cycles and nine data series. It carries no verdicts: pick it to show how the theories line up, and the verdict panel to show whether they hold up. For a column wider than 640px; in a narrower column the frame scrolls.",
     src: "/embed?view=overlay&range=modern",
     height: 1070,
   },
