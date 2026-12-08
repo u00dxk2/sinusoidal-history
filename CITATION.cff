@@ -13,17 +13,18 @@ abstract: >-
   Sinusoidal History puts ten named long-wave cycles of history
   (Khaldun, Kondratiev, Huntington, Schlesinger Jr., Perez, Turchin's
   secular and fathers-and-sons cycles, Dalio, Strauss-Howe, Modelski) on one
-  shared 1600–2050 time axis. Each is drawn as at most one period of a pure
-  sinusoid around one explicitly documented reference peak, cut at today
-  where that period has not ended. Nine of the ten cycles are paired with
-  a real long-run empirical data series, and a calibration panel lets a
-  reader move a cycle's peak and watch its correlation with the data
-  change. The site is an editorial comparison tool, not a forecasting
-  instrument: for each of the nine paired cycles it shows how much the
-  curve's fit to its data depends on the reference peak year chosen for
-  it. Data sources are documented on the site's /methods page;
-  per-source provenance is committed alongside each CSV. Live at
-  https://sinusoidalhistory.com.
+  shared 1600–2050 time axis. On that chart each cycle is drawn as at most
+  one period of a pure sinusoid centred on one explicitly documented
+  reference peak, ending at the current year where that period has not
+  ended. Nine of the ten cycles are paired with a real long-run empirical
+  data series, and a calibration panel lets a reader move a cycle's peak
+  and watch its correlation with the data change. The site is an
+  editorial comparison tool, not a forecasting instrument: for each of
+  the nine paired cycles, the calibration panel shows how changing the
+  reference peak year changes Pearson's r between a repeating cosine and
+  the full paired record. Data sources are documented on the site's
+  /methods page; per-source provenance is committed alongside each CSV.
+  Project website: https://sinusoidalhistory.com.
 # The site address stays in the abstract because Zenodo does not import
 # the url: field (the live v1.2.0 record, read 2026-12-05, links only the
 # GitHub tag), so this is the only way it reaches the archived description.
