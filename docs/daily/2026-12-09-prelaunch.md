@@ -99,3 +99,10 @@ git -C C:/dev/skylark/sinusoidal-cycles grep -n "Math.round(xScale.invert" -- sr
 - **Card:** 40c22bfc dismissed (the v1.2.1 release it asked for is published).
 - **Pending reads:** I-071 12-10 (build, then a new walker) · I-107 12-11 (the `/embed/docs` encounter) · I-109 12-15 (a labelled load-and-leave) · I-086 and I-087 12-16.
 - **Receipt:** the P3 receipt (5cdf5cf9) still holds; no bracket changed.
+- **Day's record (close-session):**
+  - Shipped live: commits 97c1993, cd1adb5 and 9ab1e35, live at 9ab1e351. A reader's drag on the zoom strip lands on round years, and a zoomed axis starts with its first year. Proven by check-deployed-sha-drift (in-sync), CI ci.yml green, check-brush-widened PASS and the live axis labels.
+  - Held commits: none.
+  - Codex r1 reviewed 97c1993. Verdict line: "Confirmed `main` at `97c19933…` with parent `33a6752f…`." 3 findings, 80,067 tokens.
+  - Codex r2 reviewed cd1adb5. Verdict line: "Confirmed `main` at `cd1adb5f…`. One round-2 finding." 73,156 tokens.
+  - David's cards: none answered today. 40c22bfc (answered 12-08) was dismissed today: v1.2.1 is published, and Zenodo concept 21998618 resolves to v1.2.1.
+  - Engineering zero after the last push: "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive (both counts are zero)".
