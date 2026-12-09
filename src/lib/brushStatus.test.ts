@@ -84,6 +84,31 @@ describe("resolveBrushEnd: drag ends land on round years (I-071)", () => {
     expect(resolveBrushEnd({ mode: "drag", lo: 1811, hi: 1961, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1810, end: 1960 });
   });
 
+  // Codex i071 r1: the 1898/1899–1901 legs snap both ends to 1900, so they would pass even if the
+  // click test ran after the snap. These snap to 1895–1900 (a 5-year span) and would not.
+  it("drags whose snapped ends are 5 years apart are still clicks", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1897, hi: 1899, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+    expect(resolveBrushEnd({ mode: "selection", lo: 1897, hi: 1900, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+  });
+
+  // Codex i071 r1 finding 3: the handler rounded to whole years first, so a 4.82-year drag at
+  // 320px (1889.29–1894.11) read as 1889–1894 and widened. The click test reads unrounded years.
+  it("an unrounded drag under 5 years is a click, however it rounds", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1889.29, hi: 1894.11, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+  });
+
+  it("unrounded edges still land on round years, and a still press on unrounded edges keeps the window", () => {
+    const ALL = { visibleStart: 1600, visibleEnd: 2050 };
+    expect(resolveBrushEnd({ mode: "selection", lo: 1801.4, hi: 1950.7, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1800, end: 1950 });
+    const fromUrl = { visibleStart: 1803, visibleEnd: 1953 };
+    expect(resolveBrushEnd({ mode: "drag", lo: 1803.0000001, hi: 1952.9999999, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1803, end: 1953 });
+  });
+
+  it("a pan to the right rail stays flush with it (DELIBERATE, Codex i071 r1 finding 2)", () => {
+    const fromUrl = { visibleStart: 1803, visibleEnd: 1954 };
+    expect(resolveBrushEnd({ mode: "drag", lo: 1899, hi: 2050, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1899, end: 2050 });
+  });
+
   it("snapped ends stay inside the chart", () => {
     expect(resolveBrushEnd({ mode: "selection", lo: 1601, hi: 2049, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
     expect(resolveBrushEnd({ mode: "selection", lo: 1602, hi: 1800, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1600, end: 1800 });
@@ -223,6 +248,14 @@ describe("nothing the chart loads is dated after the current year", () => {
 describe("TimeRangeBrush renders the drawn-end note in its readout", () => {
   const src = readFileSync(join(process.cwd(), "src", "components", "TimeRangeBrush.tsx"), "utf8");
   const viz = readFileSync(join(process.cwd(), "src", "components", "Viz.tsx"), "utf8");
+
+  // I-071 (Codex r1): the handler passes unrounded years, and a reset clears the drawn box (a
+  // near-full drag that snaps to every year would otherwise leave a 450-year box that pans).
+  it("passes unrounded years to resolveBrushEnd and clears the box on a reset", () => {
+    expect(src).not.toMatch(/Math\.round\(xScale\.invert/);
+    expect(src).toMatch(/lo: sel2 \? xScale\.invert\(sel2\[0\]\) : null/);
+    expect(src).toMatch(/r\.outcome === "reset"\)\s*\{[\s\S]{0,300}?sel\.call\(brush\.move, null\)/);
+  });
 
   it("computes both forms from the visible end and the current year", () => {
     expect(src).toMatch(/drawnEndNote\(visibleEndYear, currentYear\)/);

@@ -128,8 +128,9 @@ export default function TimeRangeBrush({
         const sel2 = event.selection as [number, number] | null;
         const r = resolveBrushEnd({
           mode: modeRef.current,
-          lo: sel2 ? Math.round(xScale.invert(sel2[0])) : null,
-          hi: sel2 ? Math.round(xScale.invert(sel2[1])) : null,
+          // Unrounded: resolveBrushEnd runs the click test on these, then snaps (I-071).
+          lo: sel2 ? xScale.invert(sel2[0]) : null,
+          hi: sel2 ? xScale.invert(sel2[1]) : null,
           visibleStart: visibleStartYear,
           visibleEnd: visibleEndYear,
           fullStart: fullStartYear,
@@ -146,6 +147,10 @@ export default function TimeRangeBrush({
         // effect below redraws only when the window changes).
         if (r.outcome === "widened" || r.outcome === "moved" || r.outcome === "chosen") {
           sel.call(brush.move, [xScale(r.start), xScale(r.end)]);
+        } else if (r.outcome === "reset") {
+          // A near-full drag snaps to the whole strip and resets; with every year already shown
+          // the effect does not re-run, so the drawn box would stay (Codex i071 r1 finding 1).
+          sel.call(brush.move, null);
         }
         onChange(r.start, r.end);
       });

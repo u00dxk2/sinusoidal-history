@@ -18,7 +18,8 @@ export interface BrushResult {
 export interface BrushEnd {
   /** The d3-brush start event's mode: "drag" is a pan of the selection, "handle" a resize. */
   mode: string | undefined;
-  /** The selection's edges in rounded years, or null when it was cleared. */
+  /** The selection's edges in years as drawn, UNROUNDED (the click test reads the raw span; Codex
+      i071 r1 finding 3: rounding first made a 4.8-year drag a window), or null when cleared. */
   lo: number | null;
   hi: number | null;
   visibleStart: number;
@@ -56,7 +57,11 @@ export function resolveBrushEnd(e: BrushEnd): BrushResult {
   // odd-year window from a URL (1803–1953) does not jump when it is only touched.
   if (e.mode === "drag") {
     const span = e.visibleEnd - e.visibleStart;
-    const aimed = lo === e.visibleStart ? lo : snapYear(lo);
+    // At a rail the rail wins: a URL window whose span is not a multiple of 5 (1803–1954) panned
+    // to the right edge lands at 1899–2050, flush with the strip, not one round start short of it
+    // (Codex i071 r1 finding 2, DELIBERATE).
+    const atYear = Math.round(lo);
+    const aimed = atYear === e.visibleStart ? atYear : snapYear(lo);
     const start = clamp(aimed, e.fullStart, e.fullEnd - span);
     return { outcome: "moved", start, end: start + span };
   }
