@@ -1,7 +1,7 @@
 # read-output sidecar for I-087 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-entry-folds.mjs https://sinusoidalhistory.com --width 320 --height 568
-# ran: 2026-12-02T16:09:12.901Z · exit: 0
-# lines: 15 · sha256: f5792a64acfffb99 (first 16 hex of the output below)
+# ran: 2026-12-09T15:39:32.860Z · exit: 0
+# lines: 15 · sha256: 5bc94c680d47414c (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 https://sinusoidalhistory.com @ 320x568
@@ -16,6 +16,6 @@ https://sinusoidalhistory.com @ 320x568
   OK      /cycles/turchin                  205px spare
   OK      /cycles/dalio                    205px spare
   OK      /cycles/strauss-howe             205px spare
-  OK      /cycles/modelski                 17px spare
+  OK      /cycles/modelski                 0px spare
   OK      /cycles/turchin-fathers-sons     20px spare
 OK: 13 of 13 entry-page legs answer on the first screen

@@ -1,6 +1,6 @@
 # read-output sidecar for I-086 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com
-# ran: 2026-12-02T16:05:50.244Z · exit: 0
+# ran: 2026-12-09T15:38:29.933Z · exit: 0
 # lines: 83 · sha256: c1dba2bdeb4280d9 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

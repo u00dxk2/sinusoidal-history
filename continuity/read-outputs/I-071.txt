@@ -1,8 +1,6 @@
 # read-output sidecar for I-071 — written by check-due-gates-dispositioned --run
 # readCommand: git -C C:/dev/skylark/sinusoidal-cycles grep -n "Math.round(xScale.invert" -- src/components/TimeRangeBrush.tsx
-# ran: 2026-12-02T16:54:58.095Z · exit: 0
-# lines: 2 · sha256: 2b4c4237325dd883 (first 16 hex of the output below)
+# ran: 2026-12-09T15:58:49.872Z · exit: 1
+# lines: 0 · sha256: e3b0c44298fc1c14 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-src/components/TimeRangeBrush.tsx:131:          lo: sel2 ? Math.round(xScale.invert(sel2[0])) : null,
-src/components/TimeRangeBrush.tsx:132:          hi: sel2 ? Math.round(xScale.invert(sel2[1])) : null,

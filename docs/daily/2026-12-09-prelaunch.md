@@ -84,3 +84,18 @@ git -C C:/dev/skylark/sinusoidal-cycles grep -n "Math.round(xScale.invert" -- sr
   - I-108: executed (closed 12-08, `docs/error-tracking.md`).
   - Q10 lead items 3–6: carrying today (I-071 this round; I-086, I-087 to hygiene; I-107 12-11; I-109 12-15; held branch stays).
 - **Prior retro, recurred and bears on the choice:** "words drifted past the round-0 list" — today's change carries no outward prose beyond axis numerals, so no round-0 list is owed; if P3 adds any sentence, round 0 first.
+
+### Close
+
+- **ACTION: DEFERRED — the start-year label failed its pre-registered walker read; next step dated · trigger 2026-12-10 (next rail session) · item I-071 · P3 5cdf5cf9.** Manager review 5a25d777: "DEFERRED (snap half live and checked; the label half failed its pre-registered walker read, so acceptance is not met)".
+- **Changed since the P3 post:** the live deploy trigger read `autoDeployTrigger checksPass` (`scripts/read-render-deploy-trigger.mjs`, exit 0). Nothing else.
+- **Ledger delta (continuity-edit):**
+  - I-071: `decision` field written with both decisions and their reasons (snap: yes, 5 years, plus the widened, pan, still-press and rail rules; left-edge label: yes, start year only, walker read failed). Re-dated 12-09 → 12-10. The note names the next step: a left-edge tick for the start label, then a NEW pre-registered walker.
+  - I-086: re-dated 12-09 → 12-16 with a re-point owed (AMENDED from the draft's bare re-date). Its check cannot see the 320px label wrap; one leg must be built before the read.
+  - I-087: re-dated 12-09 → 12-16 (draft ACCEPTED); 13 of 13, re-read after the deploy too.
+  - The `--run` stamps for I-071, I-086, I-087 and their `continuity/read-outputs/`.
+- **Hygiene draft: 3 lines — 2 accepted · 1 amended · 0 rejected.** I-087 accepted; I-109 accepted (command none, stays 12-15); I-086 amended as above. The six READ-MUTATED lines are this lane's own I-071 edits (HEAD stayed 33a6752 while the helper read). wait-justification: "RESULT: PASS — 35 of 117 row(s) carry `waitJustification`; 0 warn / 0 info". engineering-zero: "lane sinusoidal-cycles: 0 findings, 0 unreadable".
+- **Due-gate verification:** `check-due-gates-dispositioned.mjs`: "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-09).
+- **Card:** 40c22bfc dismissed (the v1.2.1 release it asked for is published).
+- **Pending reads:** I-071 12-10 (build, then a new walker) · I-107 12-11 (the `/embed/docs` encounter) · I-109 12-15 (a labelled load-and-leave) · I-086 and I-087 12-16.
+- **Receipt:** the P3 receipt (5cdf5cf9) still holds; no bracket changed.
