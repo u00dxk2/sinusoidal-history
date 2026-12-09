@@ -24,7 +24,9 @@ this repo needs to keep goes below the END marker.
 `.github/workflows/ci.yml` runs a dependency audit (`npm audit --omit=dev
 --audit-level=critical`, before `npm ci`), then lint, typecheck, test and build, on every
 push and PR to `main`. **Since 2026-10-05 Render deploys only after CI passes** (`autoDeployTrigger:
-checksPass`, I-026; read it with `scripts/read-render-deploy-trigger.mjs`, exit 0). A red
+checksPass`, I-026; read it with `scripts/read-render-deploy-trigger.mjs`, exit 0). The Render
+service is named `sinusoidal-history`, not the lane slug: `check-deployed-sha-drift --service
+sinusoidal-history` (`--service sinusoidal-cycles` matches nothing). A red
 run therefore holds the deploy: a push is not live until its CI is green AND its deploy row
 reads live, so read both before calling a ship delivered. Run only the gate you touched
 locally and let CI be the full battery.
