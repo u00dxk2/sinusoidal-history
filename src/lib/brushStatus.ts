@@ -30,6 +30,21 @@ export interface BrushEnd {
 /** A selection narrower than this is read as a click, and shows every year. */
 const CLICK_SPAN = 5;
 
+/**
+ * Drag ends land on multiples of this many years (I-071, 2026-12-09). The strip spans 450 years,
+ * so at phone width one pixel is more than a year: a walker who aimed at 1800–1950 got 1801–1951.
+ * The readout and status line still name the exact window the chart shows.
+ */
+const SNAP_YEARS = 5;
+
+function snapYear(year: number): number {
+  return Math.round(year / SNAP_YEARS) * SNAP_YEARS;
+}
+
+function clamp(value: number, lo: number, hi: number): number {
+  return Math.min(Math.max(value, lo), hi);
+}
+
 export function resolveBrushEnd(e: BrushEnd): BrushResult {
   const reset: BrushResult = { outcome: "reset", start: e.fullStart, end: e.fullEnd };
   if (e.lo === null || e.hi === null) return reset;
@@ -37,15 +52,28 @@ export function resolveBrushEnd(e: BrushEnd): BrushResult {
   const hi = Math.max(e.lo, e.hi);
   // A pan keeps the span it started with. Each edge is rounded on its own, so the span read back
   // can be off by a year, and a 150-year box would otherwise re-widen (manager review 704be81e).
+  // I-071: a pan that moved snaps its start; a still press keeps the window as it was, so an
+  // odd-year window from a URL (1803–1953) does not jump when it is only touched.
   if (e.mode === "drag") {
     const span = e.visibleEnd - e.visibleStart;
-    const start = Math.min(Math.max(lo, e.fullStart), e.fullEnd - span);
+    const aimed = lo === e.visibleStart ? lo : snapYear(lo);
+    const start = clamp(aimed, e.fullStart, e.fullEnd - span);
     return { outcome: "moved", start, end: start + span };
   }
+  // The click test reads the RAW years, before any snap (manager review 30223c7c): a 3-year drag
+  // across a 5 boundary is still a click, and a snap never turns a click into a window.
   if (hi - lo < CLICK_SPAN) return reset;
-  const wide = widenToMinSpan(lo, hi, e.fullStart, e.fullEnd);
-  const widened = wide.start !== lo || wide.end !== hi;
-  return { outcome: widened ? "widened" : "chosen", start: wide.start, end: wide.end };
+  const sLo = clamp(snapYear(lo), e.fullStart, e.fullEnd);
+  const sHi = clamp(snapYear(hi), e.fullStart, e.fullEnd);
+  if (sLo === e.fullStart && sHi === e.fullEnd) return reset;
+  const wide = widenToMinSpan(sLo, sHi, e.fullStart, e.fullEnd);
+  const widened = wide.start !== sLo || wide.end !== sHi;
+  if (!widened) return { outcome: "chosen", start: sLo, end: sHi };
+  // widenToMinSpan centres with Math.round (1900–1955 → 1853–2003); the widened window snaps too,
+  // keeping its span. URL windows still go through widenToMinSpan unsnapped (parseRange).
+  const span = wide.end - wide.start;
+  const start = clamp(snapYear(wide.start), e.fullStart, e.fullEnd - span);
+  return { outcome: "widened", start, end: start + span };
 }
 
 /**

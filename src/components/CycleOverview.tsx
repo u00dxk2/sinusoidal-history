@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { line as d3Line, curveCatmullRom } from "d3-shape";
 import { scaleLinear } from "d3-scale";
 import type { Cycle } from "@/data/types";
@@ -14,6 +14,7 @@ import {
   overviewRowReading,
 } from "@/lib/overviewReading";
 import { periodSideOutside } from "@/lib/cycleMath";
+import { overviewAxisTicks } from "@/lib/overviewAxis";
 import {
   useContainerWidth,
   useCycleValues,
@@ -48,9 +49,6 @@ const ROW_H = 24;
 // Horizontal inset so the curve's stroke is not clipped at either end of the
 // row.
 const PAD = 3;
-// Half the rendered width of a four-digit year label at 11px mono — keeps a
-// label centred on an edge tick from overflowing the page.
-const LABEL_HALF = 16;
 
 interface CycleOverviewProps {
   cycles: Cycle[];
@@ -80,27 +78,12 @@ export default function CycleOverview({
   const innerWidth = Math.max(0, chartWidth - PAD * 2);
   const xScale = useTimeScale(startYear, endYear, innerWidth);
 
-  const place = useCallback(
-    (x: number) => Math.min(Math.max(x, LABEL_HALF), chartWidth - LABEL_HALF),
-    [chartWidth]
+  // The window's start year is the first label, then the round ticks that
+  // clear it (I-071; placement rules in overviewAxisTicks).
+  const ticks = useMemo(
+    () => overviewAxisTicks(xScale, startYear, chartWidth),
+    [xScale, startYear, chartWidth]
   );
-
-  // Spacing is judged on PLACED positions: an edge label clamped inward can
-  // land on its neighbour even when the raw ticks are far apart (320px phone,
-  // default range: "16001700"). Each tick survives only if it clears every
-  // label already kept.
-  const ticks = useMemo(() => {
-    const kept: number[] = [];
-    const out: { year: number; x: number }[] = [];
-    for (const year of xScale.ticks(4).filter((t) => Number.isInteger(t))) {
-      const x = place(xScale(year) + PAD);
-      if (kept.every((k) => Math.abs(x - k) >= LABEL_HALF * 2)) {
-        kept.push(x);
-        out.push({ year, x });
-      }
-    }
-    return out;
-  }, [xScale, place]);
   const verdictLine = useMemo(() => glanceVerdictLine(cycles), [cycles]);
 
   return (

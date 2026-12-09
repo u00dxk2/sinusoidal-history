@@ -42,13 +42,51 @@ describe("resolveBrushEnd: what a gesture did to the chart's window", () => {
       const r = resolveBrushEnd({ mode: "drag", lo, hi, ...MODERN, ...FULL });
       expect(r.outcome).toBe("moved");
       expect(r.end - r.start).toBe(150);
-      expect(r.start).toBe(lo);
+      // I-071: a pan that moved lands its start on a round year (1801 → 1800).
+      expect(r.start).toBe(1800);
     }
   });
 
   it("a pan is kept inside the chart", () => {
     const r = resolveBrushEnd({ mode: "drag", lo: 1590, hi: 1739, visibleStart: 1700, visibleEnd: 1850, ...FULL });
     expect(r).toEqual({ outcome: "moved", start: 1600, end: 1750 });
+  });
+});
+
+// I-071 (2026-12-09): the walker aimed at 1800–1950 and got 1801–1951. At phone width a pixel of
+// the strip is more than a year, so drag ends snap to the nearest 5 years. The click test runs on
+// the RAW years first (manager review 30223c7c), so snapping can never turn a click into a window.
+describe("resolveBrushEnd: drag ends land on round years (I-071)", () => {
+  const ALL = { visibleStart: 1600, visibleEnd: 2050 };
+
+  it("a drag aimed at 1800–1950 reads 1800–1950", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1801, hi: 1951, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1800, end: 1950 });
+    expect(resolveBrushEnd({ mode: "handle", lo: 1798, hi: 1952, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1800, end: 1950 });
+  });
+
+  it("a 3-year and a 2-year drag across a 5 boundary are still clicks", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1898, hi: 1901, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+    expect(resolveBrushEnd({ mode: "selection", lo: 1899, hi: 1901, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+  });
+
+  it("a drag one year short of the floor snaps to it and is taken as drawn, not widened", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1700, hi: 1849, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1700, end: 1850 });
+  });
+
+  it("a widened window lands on round years too", () => {
+    // Raw centring alone gives 1853–2003 (urlState.ts widenToMinSpan rounds the centre).
+    expect(resolveBrushEnd({ mode: "selection", lo: 1900, hi: 1955, ...ALL, ...FULL })).toEqual({ outcome: "widened", start: 1855, end: 2005 });
+  });
+
+  it("a still press on an odd-year window from a URL keeps it; a real pan snaps its start", () => {
+    const fromUrl = { visibleStart: 1803, visibleEnd: 1953 };
+    expect(resolveBrushEnd({ mode: "drag", lo: 1803, hi: 1953, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1803, end: 1953 });
+    expect(resolveBrushEnd({ mode: "drag", lo: 1811, hi: 1961, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1810, end: 1960 });
+  });
+
+  it("snapped ends stay inside the chart", () => {
+    expect(resolveBrushEnd({ mode: "selection", lo: 1601, hi: 2049, ...MODERN, ...FULL })).toEqual({ outcome: "reset", start: 1600, end: 2050 });
+    expect(resolveBrushEnd({ mode: "selection", lo: 1602, hi: 1800, ...ALL, ...FULL })).toEqual({ outcome: "chosen", start: 1600, end: 1800 });
   });
 });
 

@@ -142,7 +142,9 @@ export default function TimeRangeBrush({
         // A widened drag or a pan is redrawn on the window the chart will show (I-060: widened
         // about its centre; I-064: a pan keeps its span). brush.move fires with no sourceEvent,
         // so this handler skips it.
-        if (r.outcome === "widened" || r.outcome === "moved") {
+        // I-071: a chosen drag snaps to round years, so its box is redrawn on them too (the
+        // effect below redraws only when the window changes).
+        if (r.outcome === "widened" || r.outcome === "moved" || r.outcome === "chosen") {
           sel.call(brush.move, [xScale(r.start), xScale(r.end)]);
         }
         onChange(r.start, r.end);
