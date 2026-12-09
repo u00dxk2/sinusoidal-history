@@ -2,13 +2,35 @@
 
 ## BLUF
 
-**P1 choice: I-071, the zoom strip on the home chart.** A drag aimed at 1800–1950 should read 1800–1950, and once the chart is zoomed, its axis should show the year it starts at. Both are reading problems a cold walker named in their own words. Today the build is a proposal for the P1 review; nothing has been built.
+**Shipped: the zoom strip on the home chart now lands drags on round years, and the zoomed axis shows its start year first (I-071, live at 9ab1e35).** A drag aimed at 1800–1950 now reads 1800–1950. Production checks pass: CI green, deploy in sync, check-brush-widened PASS, first screens 13 of 13. But the pre-registered walker read FAILED: a fresh reader would not take the leftmost label, 1800, as the start ("can't tell"). I-071 stays open on that half. No one has arrived since the deploy (0 page views).
 - New since 12-08: a 4th unlabelled page view on `/` (12-09 07:44:16Z), followed 7 s later by the **first `$pageleave` on record** (07:44:23Z). The open state of I-109 ("no `$pageleave` row while `$pageview` rows exist") no longer holds. It is not I-109's test (that wants a labelled load), so it goes to the close.
 - Unlabelled `/` landings since the counter went live: 4, none went to a second page. Under the readable bar of 10.
 
 ## What changed
 
-Nothing user-facing yet (P1 is the choice). Committed with this report: one AGENTS.md line naming the Render service (`sinusoidal-history`, not the slug), yesterday's Q12 #1.
+**Shipped (P3): the zoom strip's drag ends land on round years, and the zoomed axis names its start year (I-071). Live at 9ab1e35; the change is 97c1993, cd1adb5 and 9ab1e35.**
+- A drag aimed at 1800–1950 now reads 1800–1950 (each end snaps to the nearest 5 years). The click test reads the unrounded years first (manager review 30223c7c, item 1). A widened window snaps too: 1900–1955 now gives 1855–2005, where it gave 1853–2003 (item 2). A pan that moved snaps its start and keeps its span; a still press keeps the window, so an odd-year window from a link (1803–1953) does not jump (item 3). A drag whose snapped ends cover the whole strip resets, and the box is cleared.
+- The at-a-glance axis puts the window's start year first (`src/lib/overviewAxis.ts`).
+- I-071's two decisions, with reasons: (1) snap: yes, 5 years, because one pixel is more than a year at phone width; at a rail the rail wins (a link window with an odd span panned to the right edge stays flush with 2050). (2) label the left edge: yes, the start year; not the end year.
+- Proof:
+  - CI ci.yml green on 9ab1e351.
+  - check-deployed-sha-drift: in-sync, live 9ab1e351 = head.
+  - check-brush-widened on production: PASS at 390x664 with `--preset-return` and at 320x568.
+  - check-entry-folds 320x568: 13 of 13.
+  - Live DOM (`scripts/shoot-i071-axis.mjs`, `?range=1800-1950`): labels 1800, 1850, 1900, 1950 at 320x568 and 390x664.
+  - I-071 readCommand: no match (exit 1) for `Math.round(xScale.invert`; it matched 2 lines at 15:25Z today.
+  - Unit legs: 6 brush and 7 axis legs failed on 33a6752 and pass now; the review fixes' legs failed on their parent commits; 65 of 65 pass on 9ab1e35.
+- Review: Codex, read-only, gpt-6.2-sol, medium, banner workdir checked each round. Round 1 on 97c1993: 3 findings. Two were fixed in cd1adb5: a reset left the box drawn (my change caused it); the handler rounded before the click test (pre-existing). One is DELIBERATE: a link window panned to the right rail stays flush. Round 2 on cd1adb5: 1 finding (float error read a 5-year drag as 4.9999999999998), fixed in 9ab1e35.
+- Encounter: PostHog 454749, app sinusoidal-cycles, every event since 2026-12-06 17:00Z, read after the deploy: no event after 2026-12-09 07:44:23Z, so 0 arrivals since the deploy (15:58Z). Positive control: the same read shows the 4 unlabelled `/` views. no-arrival 0 of 0.
+
+Committed with the P1 report: one AGENTS.md line naming the Render service (`sinusoidal-history`, not the slug), yesterday's Q12 #1.
+
+<!-- findings:begin -->
+- **The pre-registered walker read FAILED** (`docs/walks/2026-12-09-i071-preregistration.md`, written and committed in 8909ef9 before the deploy). A fresh helper shown only the two cropped figures from production 9ab1e35 answered, at both 320x568 and 390x664: "can't tell what the first year is … 1800 is simply the leftmost label" and "Nothing on the axis says 'starts at'". The pre-registered bar counts "can't tell" as a fail, so it fails. The live DOM labels 1800 first at both sizes (`scripts/shoot-i071-axis.mjs`). So the label is there; what fails is a reader trusting the leftmost label as the window's start.
+- So I-071 stays OPEN. The snap decision is met; the label's half is not, because the closeWhen's walker leg failed. Next step, for a later session: make the first label read as the window's start (for example, a tick at the left edge that the label is attached to), then run a NEW pre-registered walker. Re-asking the same walker until it passes would be shopping for a pass.
+- The walker's other claim, that "1950" is cut off at the right edge at 320x568, is REFUTED by measurement. `scripts/measure-overview-axis-edge.mjs` on production found every label inside its figure, at both sizes, on four windows. At 320x568, "1950" spans 276.1–299.9px and the figure ends at 304.0. The Modern preset's "2050" sits in the same spot, so that position predates I-071.
+- Measured beside it: the first label is centred 13px right of the year's own position (1800 is at x=123, its label centred at x=136), because a label at the edge is clamped inward to fit. That may be part of why the walker would not take it as the start. HYPOTHESIS.
+<!-- findings:end -->
 
 ## Recommendation
 
