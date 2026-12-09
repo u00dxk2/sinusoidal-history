@@ -67,7 +67,9 @@ export function resolveBrushEnd(e: BrushEnd): BrushResult {
   }
   // The click test reads the RAW years, before any snap (manager review 30223c7c): a 3-year drag
   // across a 5 boundary is still a click, and a snap never turns a click into a window.
-  if (hi - lo < CLICK_SPAN) return reset;
+  // The tolerance absorbs float error in the pixel-to-year inverse: a 5-year drag can read back as
+  // 4.9999999999998 (Codex i071 r2, ?range=1600-1785 at 320px).
+  if (hi - lo < CLICK_SPAN - 1e-6) return reset;
   const sLo = clamp(snapYear(lo), e.fullStart, e.fullEnd);
   const sHi = clamp(snapYear(hi), e.fullStart, e.fullEnd);
   if (sLo === e.fullStart && sHi === e.fullEnd) return reset;

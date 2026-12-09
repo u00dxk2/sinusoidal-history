@@ -104,6 +104,12 @@ describe("resolveBrushEnd: drag ends land on round years (I-071)", () => {
     expect(resolveBrushEnd({ mode: "drag", lo: 1803.0000001, hi: 1952.9999999, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1803, end: 1953 });
   });
 
+  // Codex i071 r2: on ?range=1600-1785 at 320px, a 112px handle drag inverts to 1604.9999999999998.
+  it("a 5-year drag that float error reads a hair short is not a click", () => {
+    const fromUrl = { visibleStart: 1600, visibleEnd: 1785 };
+    expect(resolveBrushEnd({ mode: "handle", lo: 1600, hi: 1604.9999999999998, ...fromUrl, ...FULL })).toEqual({ outcome: "widened", start: 1600, end: 1750 });
+  });
+
   it("a pan to the right rail stays flush with it (DELIBERATE, Codex i071 r1 finding 2)", () => {
     const fromUrl = { visibleStart: 1803, visibleEnd: 1954 };
     expect(resolveBrushEnd({ mode: "drag", lo: 1899, hi: 2050, ...fromUrl, ...FULL })).toEqual({ outcome: "moved", start: 1899, end: 2050 });
