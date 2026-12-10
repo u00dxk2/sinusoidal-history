@@ -79,10 +79,11 @@ export default function CycleOverview({
   const xScale = useTimeScale(startYear, endYear, innerWidth);
 
   // The window's start year is the first label, then the round ticks that
-  // clear it (I-071; placement rules in overviewAxisTicks).
+  // clear it (I-071; placement rules in overviewAxisTicks). A zoomed window's
+  // start is an edge tick, pinned left-aligned to the chart's left edge.
   const ticks = useMemo(
-    () => overviewAxisTicks(xScale, startYear, chartWidth),
-    [xScale, startYear, chartWidth]
+    () => overviewAxisTicks(xScale, startYear, endYear, chartWidth),
+    [xScale, startYear, endYear, chartWidth]
   );
   const verdictLine = useMemo(() => glanceVerdictLine(cycles), [cycles]);
 
@@ -129,15 +130,29 @@ export default function CycleOverview({
           <span className="sr-only">{GLANCE_HEIGHT_READING}</span>
         </span>
         <div aria-hidden className="relative h-4 flex-1 min-w-0">
-          {ticks.map((t) => (
-            <span
-              key={t.year}
-              className="absolute top-0 -translate-x-1/2 font-mono text-[11px] leading-4 tabular-nums text-ink-soft/80"
-              style={{ left: t.x }}
-            >
-              {t.year}
-            </span>
-          ))}
+          {ticks.map((t) =>
+            t.edge ? (
+              // I-071 (12-10): the 12-09 walker read a centred start label as
+              // "simply the leftmost label". The start of a zoomed window sits
+              // ON its year, left-aligned, behind a rule, in full ink.
+              <span
+                key={t.year}
+                data-axis-edge
+                className="absolute top-0 border-l border-ink pl-[3px] font-mono text-[11px] leading-4 tabular-nums text-ink"
+                style={{ left: t.x }}
+              >
+                {t.year}
+              </span>
+            ) : (
+              <span
+                key={t.year}
+                className="absolute top-0 -translate-x-1/2 font-mono text-[11px] leading-4 tabular-nums text-ink-soft/80"
+                style={{ left: t.x }}
+              >
+                {t.year}
+              </span>
+            )
+          )}
         </div>
       </div>
       {/* I-048: the verdict, VISIBLE, under the curves it answers. The 10-15

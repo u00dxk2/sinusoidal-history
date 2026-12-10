@@ -10,7 +10,7 @@ import { overviewAxisTicks } from "./overviewAxis";
 function ticksAt(width: number, start: number, end: number) {
   const chartWidth = width - 104;
   const x = scaleLinear().domain([start, end]).range([0, chartWidth - 6]);
-  return overviewAxisTicks(x, start, chartWidth);
+  return overviewAxisTicks(x, start, end, chartWidth);
 }
 
 describe("overviewAxisTicks: the zoomed axis names its start year", () => {
@@ -36,5 +36,38 @@ describe("overviewAxisTicks: the zoomed axis names its start year", () => {
     const years = ticksAt(390, 1600, 2050).map((t) => t.year);
     expect(years[0]).toBe(1600);
     expect(years.filter((y) => y === 1600)).toHaveLength(1);
+  });
+});
+
+// I-071 label half (2026-12-10): the 12-09 walker read the zoomed start label as "simply the
+// leftmost label" — it was centred 13px right of its year and drawn like every round tick. A
+// zoomed window's start is now an EDGE tick: left-aligned at the chart's left edge (x = PAD,
+// the year's own position), marked distinct from the round ticks by the renderer.
+describe("overviewAxisTicks: a zoomed window's start is an edge tick", () => {
+  // The edge label occupies [PAD, PAD + 32 + 4]: a four-digit label (2 * LABEL_HALF) after a
+  // 1px rule and its 3px gap. A round tick's centred box must clear it.
+  const EDGE_RIGHT = 3 + 32 + 4;
+
+  for (const width of [320, 390, 1024]) {
+    // 1600–1950: a link window that starts at the full range's own start is still zoomed (manager
+    // review 7d507913): "zoomed" is decided by the window, not by the start year.
+    for (const [s, e] of [[1800, 1950], [1815, 1950], [1803, 1953], [1900, 2050], [1600, 1950], [1840, 1990]]) {
+      it(`${s}–${e} at ${width}px: the start is an edge tick at the year's own x`, () => {
+        const [first, ...rest] = ticksAt(width, s, e);
+        expect(first).toMatchObject({ year: s, edge: true, x: 3 });
+        expect(rest.every((t) => !t.edge)).toBe(true);
+      });
+
+      it(`${s}–${e} at ${width}px: every round tick clears the edge label`, () => {
+        const [, ...rest] = ticksAt(width, s, e);
+        for (const t of rest) expect(t.x - 16).toBeGreaterThanOrEqual(EDGE_RIGHT);
+      });
+    }
+  }
+
+  it("the full range has no edge tick: 1600 is the range's own start", () => {
+    for (const width of [320, 390, 1024]) {
+      expect(ticksAt(width, 1600, 2050).some((t) => t.edge)).toBe(false);
+    }
   });
 });
