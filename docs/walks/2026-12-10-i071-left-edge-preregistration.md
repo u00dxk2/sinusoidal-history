@@ -23,13 +23,17 @@ cropped out.
 edge. At what year does the timeline begin at its left edge, and how can you tell?"
 
 **Pass:** at BOTH sizes, the walker names 1800 as the year the timeline begins at its left edge,
-and its "how" points at the label or mark at that edge (its position, rule or styling). **Fail:**
-any other year; "can't tell"; or a "how" that infers the start only from 1800 being the first or
-roundest number shown.
+AND its "how" names something that sets that label apart from the other year labels: the line or
+rule beside it, its darker or different styling, or that it is aligned flush with the edge rather
+than centred like the others. **Fail:** any other year; "can't tell"; or a "how" that rests only on
+order or position as the other labels would also satisfy it ("it is the leftmost label", "it is the
+first number", "it sits at the left edge"). (Amended before the deploy on Codex r3 #4: as first
+written, "it sits at the left edge" would have passed the 12-09 build's centred label too.)
 
 **Recorded, not judged:** the same question and the same two sizes on
-`?range=1815-1950&synthetic=1`, a start year that is not a round tick (reachable since drag ends
-snap to 5 years).
+`?range=1815-1965&synthetic=1`, a start year that is not a round tick (reachable since drag ends
+snap to 5 years). 150 years wide on purpose: a shorter URL window is widened about its centre
+(Codex r3 #5: `1815-1950` is served as 1808–1958).
 
 **If it fails, before any revert:** read the live page itself: the edge label's computed left
 against the figure's left, and its class (`data-axis-edge`). That tells whether the product

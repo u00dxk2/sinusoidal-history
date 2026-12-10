@@ -48,10 +48,12 @@ describe("overviewAxisTicks: a zoomed window's start is an edge tick", () => {
   // 1px rule and its 3px gap. A round tick's centred box must clear it.
   const EDGE_RIGHT = 3 + 32 + 4;
 
-  for (const width of [320, 390, 1024]) {
+  // Codex r3 #1: the home page pads the figure 16px each side, so a 320px phone's axis is 184px,
+  // not 216 (ticksAt's `width - 104`). 352 and 422 here are the 320 and 390 phones' real widths.
+  for (const width of [320, 352, 390, 422, 1024]) {
     // 1600–1950: a link window that starts at the full range's own start is still zoomed (manager
     // review 7d507913): "zoomed" is decided by the window, not by the start year.
-    for (const [s, e] of [[1800, 1950], [1815, 1950], [1803, 1953], [1900, 2050], [1600, 1950], [1840, 1990]]) {
+    for (const [s, e] of [[1800, 1950], [1815, 1965], [1803, 1953], [1900, 2050], [1600, 1950], [1840, 1990]]) {
       it(`${s}–${e} at ${width}px: the start is an edge tick at the year's own x`, () => {
         const [first, ...rest] = ticksAt(width, s, e);
         expect(first).toMatchObject({ year: s, edge: true, x: 3 });
@@ -60,6 +62,8 @@ describe("overviewAxisTicks: a zoomed window's start is an edge tick", () => {
 
       it(`${s}–${e} at ${width}px: every round tick clears the edge label`, () => {
         const [, ...rest] = ticksAt(width, s, e);
+        // Codex r3 #1: not vacuous — the axis keeps at least one round tick after the edge.
+        expect(rest.length).toBeGreaterThan(0);
         for (const t of rest) expect(t.x - 16).toBeGreaterThanOrEqual(EDGE_RIGHT);
       });
     }
