@@ -81,3 +81,15 @@ npx vitest run src/lib/overviewAxis.test.ts
 - Harness: running 2.1.341 · fleet UNIFORM (29 of 30 panes read; manager-8b unreadable) · installed 2.1.341 (SAME). The tool exits 3 on CHANGED against its 09-18 record; this is a read, not a stop.
 - Recs yesterday (12-09 packet): I-071 snap half executed (live 9ab1e35). Label half carried to today → P3. I-086 / I-087 hygiene: carried to their 12-16 dates by the 12-09 close.
 - Due reads: `--snapshot` written, 1 due (I-071). `--run I-071`: exit 1, empty output. As expected: the grep looks for `Math.round(xScale.invert`, which 97c1993 removed. To be re-pointed at the close.
+
+### Close
+
+- **ACTION: COMPLETED** · item I-071 · P3 d3d7e71a. The acceptance condition was met on production: a pre-registered fresh walker PASS, check-brush-widened PASS, check-entry-folds 13 of 13, CI green, drift in-sync (manager review 5029d483: COMPLETED).
+- **Changed since P3:** cbb5a7b (docs and the read script): CI ci.yml green (`check-ci-status --workflow ci.yml`, 1 success, 0 failures).
+- **Ledger delta:**
+  - I-071 closed 2026-12-10.
+  - I-110 minted (monitoring, P4, nextEvaluation 2026-12-15). Trigger: the first real `$pageview` with `range=` in PostHog 454749 after 2026-12-10 16:05Z. First `--run`: exit 0, "RESULT: 0 rows". Positive control: the same read with no time filter returns 7 URL rows, including `/?focus=huntington` and `/?focus=dalio`, so allowlisted query keys reach `$current_url`. No `range=` URL has ever been recorded. The 320px caption-adjacency doubt is noted on I-110, not minted as a fix: both helpers named the right year at both sizes.
+- **Hygiene draft:** 0 lines (no inputs) — 0 accepted · 0 amended · 0 rejected. READ-MUTATED: none. check-wait-justification PASS (35 of 117 with waitJustification); check-engineering-zero PASS (0 findings, 0 unreadable).
+- **Due-gate verify:** `check-due-gates-dispositioned` "verdict: CLEAR", snapshot CURRENT (taken 2026-12-10), I-071 closed.
+- **Receipt:** P3's line stands unchanged (exposure no-arrival 0 of 0; outcome open on I-110).
+- **Pending reads:** 12-11 I-107 · 12-15 I-042, I-109, I-110 · 12-16 I-086, I-087, I-091, I-094, I-095, I-097 · 12-17 I-101.

@@ -1,0 +1,9 @@
+# read-output sidecar for I-110 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query "SELECT properties.$current_url AS url, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND properties.$current_url LIKE '%range=%' AND timestamp > toDateTime('2026-12-10 16:05:00') GROUP BY url, syn ORDER BY last DESC"
+# ran: 2026-12-10T16:20:36.129Z · exit: 0
+# lines: 3 · sha256: 78d3d1fba2e8cc7e (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+url	syn	n	last
+population: project 454749, query: SELECT properties.$current_url AS url, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND properties.$current_url LIKE '%range=%' AND timestamp > toDateTime('2026-12-10 16:05:00') GROUP BY url, syn O
+RESULT: 0 rows (exit 0)
