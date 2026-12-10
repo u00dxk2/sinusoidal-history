@@ -93,3 +93,20 @@ npx vitest run src/lib/overviewAxis.test.ts
 - **Due-gate verify:** `check-due-gates-dispositioned` "verdict: CLEAR", snapshot CURRENT (taken 2026-12-10), I-071 closed.
 - **Receipt:** P3's line stands unchanged (exposure no-arrival 0 of 0; outcome open on I-110).
 - **Pending reads:** 12-11 I-107 · 12-15 I-042, I-109, I-110 · 12-16 I-086, I-087, I-091, I-094, I-095, I-097 · 12-17 I-101.
+
+### Session close-out (09:33 MT)
+
+- **Shipped live:**
+  - commit a98014b: on a zoomed home chart the start year is pinned to the left edge with a rule and darker type. Proved live: drift in-sync at sha a4073d80, `shoot-i071-edge.mjs` OK 4 of 4, walker PASS.
+  - commit a4073d8: tests and pre-registration only.
+  - commit cbb5a7b: report and the read script; CI green.
+- **Held commits:** none. Unpushed: none.
+- **Codex:** one run, r3 on commit a98014b. Verdict: 5 findings (2 MEDIUM, 3 LOW; 3 CONFIRMED and fixed in commit a4073d8, 1 DELIBERATE, 1 PRE-EXISTING). Tokens used: 64,859.
+- **David's cards answered today:** none for this lane.
+- **Orchestrator notes:**
+  - P1 review 7d507913: its window rule and 320px test are in commit a98014b.
+  - P3 review 5029d483: I-071 closed and I-110 minted.
+  - P5 ack 21b54f48: accepted, no action owed.
+- **Permission classifier refusals today:** none.
+- **Engineering zero:** 0 findings, 0 unreadable.
+- **Processes:** listener pid 41872 and waker rungs pids 48908, 40184, 42760 stopped by PID at the close (see the close-out post for the verify line).
