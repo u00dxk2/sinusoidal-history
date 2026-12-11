@@ -75,3 +75,22 @@ git -C C:/dev/skylark/sinusoidal-cycles grep -n -E "onTouch|onPointer|touchstart
 - Harness: running 2.1.345 · fleet UNIFORM (30 of 30 panes) · installed 2.1.345 (SAME). The tool notes CHANGED against its 09-18 record; this is a read, not a stop.
 - Recs yesterday (12-10 packet): I-071 label half executed (live a4073d8, closed 12-10). I-107 carried to today → read above. I-086, I-109, I-110 carried to their dates.
 - Due reads: `--snapshot` written, 1 due (I-107), run by its readCommand from PowerShell (exit 0, 3 rows).
+
+### Close
+
+- **ACTION: COMPLETED** · item I-111 · P3 805b1d05. The acceptance condition in force was the packet's outcome (b), held by the manager review 1919863c and confirmed COMPLETED in review e4d5a577. No app-side reload path was reproduced; I-111 is open with dated hypotheses and the next iOS arrival as its trigger.
+- **Changed since P3:**
+  - I-111 `onTrigger` was re-numbered to match its notes (manager defect): (1) re-opening from outside Safari, (2) pull-to-refresh, (3) a memory reload.
+  - Encounter: no behaviour shipped. The pending encounter is I-111's next non-synthetic iOS `$pageview`, read 2026-12-15.
+- **Ledger delta (continuity-edit):**
+  - I-107 re-dated 12-11 → 12-15 (hygiene draft ACCEPTED);
+  - I-109 note appended, date unchanged (AMENDED: the draft gave the text but no command);
+  - I-111 `onTrigger` replaced.
+  - I-111 was minted at P3 (e46e0ab).
+- **Hygiene draft:** 2 lines, 1 accepted, 1 amended, 0 rejected.
+  - READ-MUTATED, quoted: "READ-MUTATED I-107 scripts/check-ios-touch-reload.mjs — NOT named in the readCommand: may be the lane's own concurrent P3 edit". It was: this lane's script (status aa6f294a).
+  - check-wait-justification: "RESULT: PASS — 35 of 118 row(s) carry `waitJustification`; 0 warn / 0 info".
+  - check-engineering-zero: "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable".
+- **Verify:** `check-due-gates-dispositioned` (no flag) printed "verdict: CLEAR — every gate due at Phase 0 was dispositioned", with the snapshot CURRENT (taken 2026-12-11).
+- **Pending reads:** 12-15: I-042, I-107, I-109, I-110, I-111 · 12-16: I-086, I-087, I-091, I-094, I-095, I-097 · 12-17: I-101.
+- **Receipt (unchanged from P3):** USER-VISIBLE: none — the iPhone reload investigation found no app-side cause, so nothing shipped.
