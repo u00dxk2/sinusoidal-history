@@ -3043,12 +3043,12 @@
       "updated": "2026-12-08",
       "lastEvaluated": "2026-12-08",
       "onTrigger": "Encounter read (manager review bfc3a2cf): trigger is the first non-synthetic $pageview on /embed/docs in PostHog 454749. Read at the next P1, 2026-12-08, with the readCommand query and its positive control. A still-zero read means no site owner has reached the embed page yet: it is a fact about the embed audience (nobody arriving), not about the button, and it does not reopen the Copy work. The outcome read (did the owner's embed go better) needs an owner's words or an embedding site and stays open until one exists.",
-      "readCommandLastRun": "2026-12-08T16:34:10.361Z",
+      "readCommandLastRun": "2026-12-11T16:12:31.435Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 14715,
+      "readCommandLastDurationMs": 11227,
       "readCommandLastOutputRef": {
-        "lines": 4,
-        "sha256": "6c1a29856e22a6c5"
+        "lines": 6,
+        "sha256": "19b134b5a47a8245"
       }
     },
     {
@@ -3109,6 +3109,22 @@
         "lines": 3,
         "sha256": "78d3d1fba2e8cc7e"
       }
+    },
+    {
+      "id": "I-111",
+      "title": "The first iPhone reader loaded /?focus=turchin four times in 3m25s (2026-12-11); no app-side reload path found",
+      "status": "monitoring",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-11",
+      "closeWhen": "Either (a) a later iOS visit shows the same pattern (>=2 full loads of one URL within 60s, <=1s from $pageleave to the next $pageview) AND an app-side cause is reproduced and fixed live, or (b) the next 3 non-synthetic iOS visits show no such pattern, and the row is closed as reader-driven re-opening with that read as its reason.",
+      "nextEvaluation": "2026-12-15",
+      "onTrigger": "Each new non-synthetic iOS $pageview in PostHog 454749: list that visitor's loads (distinct per-load ids) and the leave-to-load gaps. A repeat of the pattern on a second visitor reopens the investigation at hypothesis 1 (pull-to-refresh) with a real-device read; no repeat counts toward closeWhen (b).",
+      "readCommand": "node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query \"SELECT timestamp, event, distinct_id, properties.$current_url AS url, properties.$referring_domain AS ref, properties.is_synthetic AS syn FROM events WHERE properties.app = 'sinusoidal-cycles' AND properties.$os = 'iOS' AND timestamp > toDateTime('2026-12-11 11:05:00') ORDER BY timestamp ASC LIMIT 200\" — run from PowerShell with each $ escaped as `$; the failure shape is >=2 $pageview rows of one url with different distinct_id inside 60s, the next starting <=1s after a $pageleave. Positive control: the same query from 2026-12-11 10:59:00 returns the 11 rows of the first visit.",
+      "notes": "2026-12-11 (P3): minted. EVIDENCE (PostHog 454749, 10:59-11:05Z, 11 events, one iOS Mobile Safari visitor, FR, unlabelled): /?focus=dalio once, then /?focus=turchin four times; every $pageview has its own per-load distinct_id (no-client-storage mode, src/lib/analytics.ts:7-9), so each was a full document load. Four gaps from leave to next load: 22s, 2m17s, 0.54s, 0.59s (manager review 1919863c corrected my P1 count of three). Time on load: 9.2s, 17.9s, 3.1s, 46.1s, 1.5s. One orphan $pageleave (11:04:09.175Z, no $pageview, no $pageview_id) beside the last reload. Every $pageview is $direct, including the jump dalio -> turchin, so the reader did not reach turchin through a link on the site. INVESTIGATION: scripts/check-ios-touch-reload.mjs (WebKit, iPhone UA, isMobile+hasTouch, production, ?synthetic=1, through heavy-gate) at 390x664 and 402x656 on /?focus=turchin and /?focus=dalio: RESULT OK on 4 of 4, 1 load each over 15s idle + taps + scrolls, no page error, no console error. Once the chart renders, ?focus= arrives scrolled to the focused cycle (scrollY 1355 turchin, 1429 dalio), NOT at the top, so Safari pull-to-refresh right after arrival needs the reader to scroll back to the very top first. Computed touch-action is auto all the way up from both charts; WebKit's build exposes no overscrollBehaviorY (undefined). The brush gets touch-action:none from d3-brush (brush.js:210) and the Radix slider from Tailwind touch-none (src/components/ui/slider.tsx:34; my P1 grep for the literal 'touch-action' missed it); the main chart has hover/tap handlers only. HYPOTHESES, re-ranked: (1) the reader re-opened the same link from outside Safari (every load $direct, sub-second leave->load is how Safari replaces a page when an external link is re-tapped); (2) pull-to-refresh after scrolling back to the top; (3) a WebKit memory reload (a $pageleave on each load argues against it; the page is 669 elements, 33 svgs). OUTCOME (b): no app-side reload path reproduced; no fix shipped. Not shipped and why: an overscroll-behavior change would disable the page's refresh gesture for every reader on the precondition alone, and the precondition (scroll-top on arrival) is false for ?focus= arrivals. The check script is an investigation instrument, not a gate; its RED branch (self-reload or page error) was NOT seen fire.",
+      "created": "2026-12-11",
+      "updated": "2026-12-11"
     }
   ],
   "knownPatterns": [

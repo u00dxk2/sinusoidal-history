@@ -1,10 +1,12 @@
 # read-output sidecar for I-107 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query "SELECT properties.$pathname AS path, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND timestamp > toDateTime('2026-12-07 18:00:00') GROUP BY path, syn ORDER BY last DESC"
-# ran: 2026-12-08T16:34:10.361Z · exit: 0
-# lines: 4 · sha256: 6c1a29856e22a6c5 (first 16 hex of the output below)
+# ran: 2026-12-11T16:12:31.435Z · exit: 0
+# lines: 6 · sha256: 19b134b5a47a8245 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 path	syn	n	last
-/	false	3	2026-12-08T12:02:19.270000Z
+/	false	13	2026-12-11T11:29:18.601000Z
+/cycles/schlesinger-jr	false	1	2026-12-11T09:48:36.102000Z
+/cycles/kondratiev	false	1	2026-12-11T09:47:27.058000Z
 population: project 454749, query: SELECT properties.$pathname AS path, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND timestamp > toDateTime('2026-12-07 18:00:00') GROUP BY path, syn ORDER BY last DESC
-RESULT: 1 rows (exit 0)
+RESULT: 3 rows (exit 0)
