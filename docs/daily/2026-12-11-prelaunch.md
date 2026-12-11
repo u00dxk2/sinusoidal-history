@@ -94,3 +94,13 @@ git -C C:/dev/skylark/sinusoidal-cycles grep -n -E "onTouch|onPointer|touchstart
 - **Verify:** `check-due-gates-dispositioned` (no flag) printed "verdict: CLEAR — every gate due at Phase 0 was dispositioned", with the snapshot CURRENT (taken 2026-12-11).
 - **Pending reads:** 12-15: I-042, I-107, I-109, I-110, I-111 · 12-16: I-086, I-087, I-091, I-094, I-095, I-097 · 12-17: I-101.
 - **Receipt (unchanged from P3):** USER-VISIBLE: none — the iPhone reload investigation found no app-side cause, so nothing shipped.
+
+### Session close-out (10:25 MT)
+
+- **Shipped live:** nothing user-facing. Commit e46e0ab (the investigation script and I-111) and commit af9691e (the close) are both green on ci.yml (`check-ci-status --wait`: "GREEN after 2 poll(s), 82s" and "GREEN after 1 poll(s), 7s").
+- **Held:** branch `held/search-day-build` (030d293), unchanged; ask before deleting it. No saved Codex prompt is owed.
+- **Codex runs:** 0 (no product diff).
+- **Cards:** none of this lane's answered today.
+- **Engineering zero:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive".
+- **Retro:** bus msgId 6af307f6.
+- **Processes:** listener pid 26988 and waker rungs pids 67280 (rank 1), 41208 (rank 2) and 41856 (rank 3). Each was found by a `Win32_Process` command line naming this lane, then stopped by PID at the close.
