@@ -2,19 +2,19 @@
 
 ## BLUF
 
-**Shipped (P3):** I-086 is live and closed. On a narrow or zoomed phone, the calibrate sliders no longer jump about 19px on the first drag, because the "published" note moved under the slider. `check-focused-calibrate` read 29 FAIL of 90 at 240x600 before the fix and 378/378 at six sizes (240 to 1280) after it. The 320px premise below was false on today's build; see the findings. No reader has arrived since the deploy (0 events).
+**Shipped (P3):** I-086 is live. Its closeWhen was met, and it stays monitoring for its outcome read (12-19). On a narrow or zoomed phone, the calibrate sliders no longer jump about 19px on the first drag, because the "published" note moved under the slider. `check-focused-calibrate` read 29 FAIL of 90 at 240x600 before the fix and 378/378 at six sizes (240 to 1280) after it. The 320px premise below was false on today's build; see the findings. No reader has arrived since the deploy (0 events).
 
 **P1 (as chosen):** Nothing is due today (the earliest dated reads are on 12-15). The P1 choice is I-086, a small layout fault on the phone. On a 320px screen, when a reader drags the "Reference peak year" slider in a focused cycle card, a "published 1950" note appears beside the value. That pushes the label onto a second line and moves the slider about 19px down under the reader's finger. That reading is from the 11-16 production frames; it has never been measured before and after a drag. Three ledger reads have failed to answer this row's question, because no check measures it. Today's prep adds that measurement to `scripts/check-focused-calibrate.mjs`. P3 then fixes the shift in `SliderRow` (`src/components/CycleFacet.tsx:850`), if the new measurement reproduces it, and proves it on production. No new iPhone visitor has arrived since 12-11, so I-111 has nothing new to read.
 
 ## What changed
 
-**I-086 shipped and closed on the live read.** On a narrow or zoomed phone, the calibrate sliders in a focused cycle card no longer jump under the finger on the first drag. The "published <value>" note now sits between the min and max under each slider, not beside the value.
+**I-086 shipped and met its closeWhen on the live read (monitoring for the outcome since the close).** On a narrow or zoomed phone, the calibrate sliders in a focused cycle card no longer jump under the finger on the first drag. The "published <value>" note now sits between the min and max under each slider, not beside the value.
 
 - **Commits:** d07f02c (component and check leg 4) and c61ba47 (fixes from Codex round 1). CI ci.yml green on c61ba4726f ("GREEN after 2 poll(s), 96s"). `check-deployed-sha-drift --service sinusoidal-history --wait`: live c61ba472 = head, in-sync.
 - **Before** (af109df), `check-focused-calibrate --size 240x600 --size 200x600`: "61/90 PASS". At 240x600 every peak drag read label lines 1/2/2 with a slider drop of 17.9–18.9px.
 - **After** (live c61ba472), the same script at 390x664, 320x568, 280x653, 256x600, 240x600 and 1280x800: "378/378 PASS (9 paired cycles)", label lines 1/1/1, max shift 0.6px. Frame `tmp/i086-post/240x600-dalio-mid-drag.png`: "1920 published 1950 1980" sits on one line under the slider. A second default-size run had been meant as the pre-fix read, but it was admitted after the deploy; it read "252/252 PASS" on the fixed build.
 - `check-entry-folds --width 320 --height 568` on production: "OK: 13 of 13".
-- **Ledger:** `I-086.readCommand` re-pointed at leg 4 (`--size 320x568 --size 256x600 --size 240x600`). I-086 closed 2026-12-12.
+- **Ledger:** `I-086.readCommand` re-pointed at leg 4 (`--size 320x568 --size 256x600 --size 240x600`). I-086 was closed at P3 and reopened as monitoring at the close (see Close).
 - **Codex round 1** (gpt-6.2-sol, medium, banner workdir `C:\dev\skylark\sinusoidal-cycles`), on d07f02c:
   - Fixed in c61ba47: the period drag must now change `aria-valuenow`; the period track is now read across the peak drag; `--size` floor W ≥ 200, H ≥ 400; 256x600 is a default size; the period comment; `docs/key-user-flows.md`.
   - Deliberate: an intermediate-step transient (the note appears once when the value moves, so the mid read sits in that state); a label that already wraps fails by design; a short custom H fails leg 2 on its own (now documented).
@@ -71,3 +71,20 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https:
 - Harness: running 2.1.346 · fleet UNIFORM (30 of 30 panes) · installed 2.1.346 (SAME). The tool reports CHANGED against its 09-18 record; this is a read, not a stop.
 - Recs yesterday (the 12-11 packet): I-111 investigation executed, outcome (b) with no app-side cause (P3 805b1d05, closed COMPLETED). I-107 was re-dated to 12-15 at the close. I-109 and I-110 carried to their 12-15 dates. I-086 is carried into today, as the choice above.
 - Due reads: `--snapshot` written, 0 due.
+
+### Close
+
+- **ACTION: COMPLETED** · item I-086 · P3 3ccbe1da. The acceptance in force was the P1 packet as approved by manager review b52155f0 (new leg RED on production before the fix, GREEN after the deploy, both sliders, entry-folds 320x568, readCommand re-pointed). It was confirmed COMPLETED in the manager review of 3ccbe1da.
+- **Premise correction, kept in the record:** the jump did NOT reproduce at 320 on today's build. It reproduced at 240x600 on af109df (29 FAIL of 90), and the threshold lies between 240 and 280 CSS px. The fix shipped on the zoomed-phone basis (findings block above).
+- **Changed since P3:**
+  - CI on the close commit f9727a2: `check-ci-status --workflow ci.yml --sha f9727a2777c32b93232c073f5eaa11e543f306f1` → "GREEN — 1 completed non-scheduled success(es)".
+  - I-086 status closed → **monitoring**. The P5 rule: a shipped change still owed an outcome read is not closed. I closed it at P3; this corrects that.
+- **Ledger delta (continuity-edit):**
+  - I-086: status monitoring, `closedAt` removed, `onTrigger` = the first non-synthetic narrow-window (`$viewport_width` ≤ 320, or ≤ 400 zoomed) `/?focus=` `$pageview` in PostHog 454749 (query on the row), nextEvaluation 2026-12-19, note appended. readCommand stays leg 4 (re-pointed at P3).
+  - I-112 minted (open, P4, 2027-01-12): the slider thumb's accessible name carries no published value. This predates I-086 (Codex r1 and the manager suggestion).
+- **Hygiene draft:** 0 lines (0 accepted, 0 amended, 0 rejected). READ-MUTATED: none, 0 reads guarded.
+  - check-wait-justification, re-run after the ledger edits: "RESULT: PASS — 35 of 120 row(s) carry `waitJustification`; 0 warn / 0 info".
+  - check-engineering-zero (helper): "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable". Its Sentry zero means no registered Sentry project for this lane.
+- **Verify:** `check-due-gates-dispositioned` (no flag) → "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-12).
+- **Pending reads:** 12-15: I-042, I-107, I-109, I-110, I-111 · 12-16: I-087, I-091, I-094, I-095, I-097 · 12-17: I-101 · 12-19: I-086 (outcome; encounter so far no-arrival, 0 events since 16:46Z) · 2027-01-12: I-112.
+- **Receipt (unchanged from P3 3ccbe1da):** the USER-VISIBLE line there still holds. Exposure is still no-arrival, and no outcome read exists.
