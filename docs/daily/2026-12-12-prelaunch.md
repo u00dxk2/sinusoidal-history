@@ -145,3 +145,16 @@ The round 2 packet is posted on the bus as the P1 task-complete (title "P1 evide
 - **Receipt:** unchanged from P3 55a6d7a0. The USER-VISIBLE line there still holds: exposure blind, bug row I-112, outcome open.
 - **Codex runs (round 2):** 1. It reviewed e9c29a7 on gpt-6.2-sol, medium effort, read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`. It found 2 leg-5 findings, both fixed in 7be48ba.
 - **Cards:** none. Nothing waits on David.
+
+### Session close-out (round 2, 15:31 MT)
+
+- **Shipped live:** commit e9c29a7 plus commit 7be48ba. A screen-reader user dragging a calibrate slider now hears how far they are from the published figure. Proven live by `check-focused-calibrate` on 7be48ba, "486/486 PASS (9 paired cycles)" at six sizes, and by `check-deployed-sha-drift --wait`, "live commit IS the branch head".
+- **CI:** ci.yml green on 7be48ba. b80677a and afd72e9 are docs and ledger only.
+- **Held:** branch `held/search-day-build` (030d293), unchanged; ask before deleting it. No saved Codex prompt is owed.
+- **Codex runs:** 1. Codex r1 reviewed commit e9c29a7 on gpt-6.2-sol at medium effort (effort chosen at launch, model the default), read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`. Verdict line: "The thumb implementation meets the contract in static review, and leg 5 can still pass misleading comparison text." Both leg-5 findings were fixed in 7be48ba. Tokens used: 36,722.
+- **Cards:** none of this lane's answered today.
+- **Engineering zero:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive (both counts are zero)".
+- **Permission classifier:** refused nothing this round.
+- **Orchestrator notes:** the P1 review's distance wording shipped. Its HYPOTHESIS (the Root spread) stays untested and is recorded as such. The P3 review's process note, a commit message that stated it as fact, is corrected in the Close above. The P5 ack left nothing open.
+- **Retro:** bus msgId 69081961.
+- **Processes:** this session started 4 processes, and each was stopped by PID after reading its `Win32_Process` command line, which named this lane: listener pid 57820 (matches `tmp/.bus-listen.pid`; relaunched by the SessionStart hook) and waker rungs pids 66284 (rank 1), 51448 (rank 2) and 30544 (rank 3). Re-read: all four gone, and 0 node or codex processes name this lane. The Codex run and every heavy-gate job had already exited. **processes verified dead.**
