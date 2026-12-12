@@ -87,4 +87,18 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https:
   - check-engineering-zero (helper): "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable". Its Sentry zero means no registered Sentry project for this lane.
 - **Verify:** `check-due-gates-dispositioned` (no flag) → "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-12).
 - **Pending reads:** 12-15: I-042, I-107, I-109, I-110, I-111 · 12-16: I-087, I-091, I-094, I-095, I-097 · 12-17: I-101 · 12-19: I-086 (outcome; encounter so far no-arrival, 0 events since 16:46Z) · 2027-01-12: I-112.
+- **CI on the last close commit** e24d633: `check-ci-status --workflow ci.yml --sha e24d633edcd5d27935d366e96431824d39bde2ab` → "GREEN — 1 completed non-scheduled success(es)".
 - **Receipt (unchanged from P3 3ccbe1da):** the USER-VISIBLE line there still holds. Exposure is still no-arrival, and no outcome read exists.
+
+### Session close-out (10:38 MT)
+
+- **Shipped live:** commit d07f02c + commit c61ba47. On a narrow or zoomed phone the calibrate sliders no longer jump on the first drag, because the published note sits under the slider. Proven live: `check-focused-calibrate` on c61ba472, "378/378 PASS (9 paired cycles)" at six widths, with the frame read at 240x600; `check-deployed-sha-drift --wait`, "live commit IS the branch head".
+- **CI:** ci.yml green on c61ba47, f9727a2 and e24d633.
+- **Held:** branch `held/search-day-build` (030d293), unchanged; ask before deleting it. No saved Codex prompt is owed.
+- **Codex runs:** 1. It reviewed commit d07f02c (component and check leg 4) on gpt-6.2-sol at medium effort (both chosen at launch; no model pin), read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`. Verdict: no component defect; 5 findings on the check leg plus doc and comment notes. 6 were fixed in commit c61ba47 and 3 kept as deliberate. Tokens used: 61,967.
+- **Cards:** none of this lane's answered today.
+- **Engineering zero:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive".
+- **Permission classifier:** refused nothing today.
+- **Orchestrator notes:** the P1 review's "read both sliders" condition became the period half of leg 4. The P3 review's two carries went into the P5 close: the f9727a2 CI read was recorded GREEN, and I-086 went back to monitoring with its trigger. The P5 ack's one open item (CI on e24d633) is recorded above: GREEN.
+- **Retro:** bus msgId cddb9e59.
+- **Processes:** listener pid 42376 (matches `tmp/.bus-listen.pid`) and waker rungs pids 37904 (rank 1), 41936 (rank 2) and 43672 (rank 3). Each was found by a `Win32_Process` command line naming this lane and stopped by PID. Re-read: all four gone, and 0 node or codex processes name this lane. **processes verified dead.**
