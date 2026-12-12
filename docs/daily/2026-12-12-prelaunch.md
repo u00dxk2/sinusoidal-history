@@ -1,0 +1,73 @@
+# sinusoidal-cycles — 2026-12-12 (prelaunch)
+
+## BLUF
+
+**Shipped (P3):** I-086 is live and closed. On a narrow or zoomed phone, the calibrate sliders no longer jump about 19px on the first drag, because the "published" note moved under the slider. `check-focused-calibrate` read 29 FAIL of 90 at 240x600 before the fix and 378/378 at six sizes (240 to 1280) after it. The 320px premise below was false on today's build; see the findings. No reader has arrived since the deploy (0 events).
+
+**P1 (as chosen):** Nothing is due today (the earliest dated reads are on 12-15). The P1 choice is I-086, a small layout fault on the phone. On a 320px screen, when a reader drags the "Reference peak year" slider in a focused cycle card, a "published 1950" note appears beside the value. That pushes the label onto a second line and moves the slider about 19px down under the reader's finger. That reading is from the 11-16 production frames; it has never been measured before and after a drag. Three ledger reads have failed to answer this row's question, because no check measures it. Today's prep adds that measurement to `scripts/check-focused-calibrate.mjs`. P3 then fixes the shift in `SliderRow` (`src/components/CycleFacet.tsx:850`), if the new measurement reproduces it, and proves it on production. No new iPhone visitor has arrived since 12-11, so I-111 has nothing new to read.
+
+## What changed
+
+**I-086 shipped and closed on the live read.** On a narrow or zoomed phone, the calibrate sliders in a focused cycle card no longer jump under the finger on the first drag. The "published <value>" note now sits between the min and max under each slider, not beside the value.
+
+- **Commits:** d07f02c (component and check leg 4) and c61ba47 (fixes from Codex round 1). CI ci.yml green on c61ba4726f ("GREEN after 2 poll(s), 96s"). `check-deployed-sha-drift --service sinusoidal-history --wait`: live c61ba472 = head, in-sync.
+- **Before** (af109df), `check-focused-calibrate --size 240x600 --size 200x600`: "61/90 PASS". At 240x600 every peak drag read label lines 1/2/2 with a slider drop of 17.9–18.9px.
+- **After** (live c61ba472), the same script at 390x664, 320x568, 280x653, 256x600, 240x600 and 1280x800: "378/378 PASS (9 paired cycles)", label lines 1/1/1, max shift 0.6px. Frame `tmp/i086-post/240x600-dalio-mid-drag.png`: "1920 published 1950 1980" sits on one line under the slider. A second default-size run had been meant as the pre-fix read, but it was admitted after the deploy; it read "252/252 PASS" on the fixed build.
+- `check-entry-folds --width 320 --height 568` on production: "OK: 13 of 13".
+- **Ledger:** `I-086.readCommand` re-pointed at leg 4 (`--size 320x568 --size 256x600 --size 240x600`). I-086 closed 2026-12-12.
+- **Codex round 1** (gpt-6.2-sol, medium, banner workdir `C:\dev\skylark\sinusoidal-cycles`), on d07f02c:
+  - Fixed in c61ba47: the period drag must now change `aria-valuenow`; the period track is now read across the peak drag; `--size` floor W ≥ 200, H ≥ 400; 256x600 is a default size; the period comment; `docs/key-user-flows.md`.
+  - Deliberate: an intermediate-step transient (the note appears once when the value moves, so the mid read sits in that state); a label that already wraps fails by design; a short custom H fails leg 2 on its own (now documented).
+  - Before this diff, unchanged: the slider thumb's accessible name carries no published value.
+- **Encounter:** PostHog 454749, app `sinusoidal-cycles`, every event since 2026-12-12 16:46Z: 0 rows. Positive control: the same query shape returned 7 real rows from 12-11 11:05Z to 12-12 09:48Z. My runs go through `no-analytics-playwright` and cannot appear.
+
+<!-- findings:begin -->
+- **Correction to my P1 packet: the 320px premise was false on today's build.** The production check with the new leg (af109df) passed at 320x568 and 390x664: 27 of 27 peak-slider drags, then 90 of 90 checks (both sliders) at 280x653 and 320x568. Label lines were 1/1/1, and the slider moved at most 0.6px. The 280 mid-drag frame shows "Reference peak year 1807 published 1789" on one line. The 11-16 frames predate the design pass, which changed the faces (HYPOTHESIS: that is why 320 now fits).
+- **The fault was still in the code, below the narrowest phone.** The red arm: `check-focused-calibrate.mjs https://sinusoidalhistory.com --size 240x600 --size 200x600` on af109df gave "61/90 PASS" (exit 3). At 240x600 every peak drag read label lines 1/2/2 and a slider drop of 17.9–18.9px, the same shape as the 11-16 frames. The period slider failed the same way (17.8px). The threshold lies between 240 and 280 CSS px. A 320px phone at 125% browser zoom lays out at 256px. So the fix ships as the review's "great version", not as a 320 fix.
+<!-- findings:end -->
+
+## Recommendation
+
+### P1 selection packet
+
+- **Outcome + item:** improve. I-086, the calibrate slider shifts under the reader's finger on a small phone. The reader's own words: MISSING. What a reader would meet: at 320 wide, on `/?focus=<cycle>`, the first drag of "Reference peak year" wraps its label onto two lines and drops the slider about 19px mid-drag.
+- **Evidence:**
+  - OBSERVED · the I-084 production frames (`docs/evidence/2026-11-16-i084/`, Dalio and Perez at 320x568), 2026-11-16 · 2 cycles, 1 size · limits: one mid-drag frame per cycle and no before/after geometry. That frame is where "~19px" comes from.
+  - OBSERVED · `src/components/CycleFacet.tsx:871-881`, read today. The label and value share one flex row (`justify-between`). The `published {value}` span is rendered only when `value !== published`, so the row is one item wider from the first slider step onward. At 320 that can push it onto two lines.
+  - OBSERVED · `scripts/check-focused-calibrate.mjs`, read today. Its drag leg checks only that the slider is on screen and that the curve moved. No leg reads the label's line count or the slider's top before and after the drag. That is why the 11-25, 12-02 and 12-09 reads passed 81/81 and still could not answer the closeWhen (row notes).
+  - OBSERVED · PostHog 454749, app `sinusoidal-cycles`, every event since 2026-12-11 11:05Z · 7 rows, all `$pageview`, all unlabelled, all `$direct`, Windows or Mac only. That includes `/?focus=turchin` and `/cycles/dalio` today. 0 iOS rows, so I-111 has no repeat and no new data. Positive control: the same query shape returned the 11 rows of the first iOS visit on 12-11. Not proven: that any real reader used a slider at 320. The counter sends no interaction events.
+  - MISSING · interaction events (by design: one cookie-free page-view counter). No reader's words. `docs/evangelism-evidence.md` does not exist.
+- **Permission:** a lane-owned component and a lane-owned check script, P4 decision class. No card is open (`answered-cards`: 0 lane cards, 0 new). No freeze: the design pass is shipped and the flag is on in production. Product-love rotation: "no product-love cycle picks this lane today" (`check-cycle-rotation`, exit 0).
+- **Next action:** improve. First command, read-only: a baseline of the existing check against production. The new leg is then added as prep and is not committed before review.
+
+```
+node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com --frames C:/dev/skylark/sinusoidal-cycles/tmp/i086-baseline
+```
+
+  Prep before review: add a leg to `check-focused-calibrate.mjs` that, at 320x568, reads three things before and after a drag. (1) The line count of the "Reference peak year" label (its height ÷ line-height, or the label row's rects). (2) The slider's top. (3) The same on release. FAIL when the slider's top moves more than 2px or the label goes to two lines. Run it against production. It must go RED there, which is the red arm. P3's fix candidate is to stop the `published` note from changing the row's width: move it off the label's line (under the value, or into the min/max row beneath the slider), or reserve its space. The pick is made at P3 from the frames, and both slider rows get the same fix.
+- **Acceptance condition:** on production, the new leg passes for every paired cycle at 320x568, with the slider's top within 2px of where it started and the label on one line. The existing 81 legs still pass. `check-entry-folds --width 320 --height 568` still passes. The new leg is seen RED on the pre-fix build (production before the deploy), then GREEN after it. `I-086.readCommand` is re-pointed at the new leg, and the row closes on that live read.
+- **Delivery and encounter checks:** delivery is the new leg on production after the deploy (CI green and the deploy landed, both read first). Encounter: the counter records no slider use, so no encounter read exists. The nearest one is a `/?focus=` `$pageview` from a ≤360px-wide device, which PostHog's `$viewport_width` can show. It is readable at N = 1 as an arrival only, never as use. HYPOTHESIS: this will stay unread at today's traffic.
+- **USER-FACING: yes.** Paths: `src/components/CycleFacet.tsx` (`SliderRow`), `scripts/check-focused-calibrate.mjs`, `continuity/items.json`.
+- **Revenue:** what would make a stranger pay is not known. HYPOTHESIS, unchanged: a print of `/poster`. This session takes no revenue step: `/poster` has no real arrival in today's read (0 of 7 rows), and the first step waits on one.
+- **Grok:** none.
+- **Prior-retro finding that bears on the choice:** 12-11 Q6 said to probe a WebKit or Playwright script locally for syntax before queueing it. So the new leg runs once against a local `next start` before the production run goes through heavy-gate. The run reads the processor queue first, against Skylark's line of 32.
+- **Banner vs lead:** they agree. The banner's I-086 line ("build the 320px label-wrap leg before its read; no fourth bare re-date") is this choice.
+- **HYGIENE INPUTS:**
+  - (a) Due rows not bearing on the choice: none. Read: `check-due-gates-dispositioned --snapshot`, "0 gate(s) due on/before 2026-12-12", 119 rows swept.
+  - (b) Owed child rows: none. Read: the kickoff's skylark-site ledger line, 0 of 865.
+  - (c) State reads marked CROSSED: none. Non-zero reads to dispose of:
+    - board cards carrying David's word: 3 skylark-site riders (78c66a13 pricing memo, 37b8b2fc Astra tests, a6a035a0 SendGrid reputation). None names a lane row, and `answered-cards` shows 0 new.
+    - key numbers: "no list yet" (`docs/key-metrics.json` absent).
+  - Not due, noted: I-111 has no new iOS row since 12-11 11:05Z (7 rows read, above). No change to its date.
+
+## State Appendix
+
+### Section 0
+
+- Primer: `docs/cold-starts/2026-12-11.md` read whole (written yesterday; no 12-12 primer).
+- Listener: 🟢 SSE alive (session start 16:00:01Z, hello 16:00:16Z, slug sinusoidal-cycles, launched this session) + the wake armed by tool call. Waker rungs 1–3 are running; rank 1 was relaunched after a wake-shorten FIRE that surfaced this kickoff. The old pidfile's pid 26988 now belongs to a `conhost.exe` (a reused PID). The listener left it alone, as designed.
+- Codex: GREEN (the kickoff's `[codex-probe: GREEN …]` line, 15:58:29Z).
+- CI: GREEN, `check-ci-status --workflow ci.yml`, af109df9a6, 1 success, 0 failures. Drift: `check-deployed-sha-drift --service sinusoidal-history` in-sync, live af109df9 = head.
+- Harness: running 2.1.346 · fleet UNIFORM (30 of 30 panes) · installed 2.1.346 (SAME). The tool reports CHANGED against its 09-18 record; this is a read, not a stop.
+- Recs yesterday (the 12-11 packet): I-111 investigation executed, outcome (b) with no app-side cause (P3 805b1d05, closed COMPLETED). I-107 was re-dated to 12-15 at the close. I-109 and I-110 carried to their 12-15 dates. I-086 is carried into today, as the choice above.
+- Due reads: `--snapshot` written, 0 due.

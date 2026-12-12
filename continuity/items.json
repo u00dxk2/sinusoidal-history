@@ -2623,7 +2623,7 @@
     {
       "id": "I-086",
       "title": "At 320 wide, the focused card's 'Reference peak year' label wraps once its value differs from the published one, moving the slider ~19px down mid-drag",
-      "status": "open",
+      "status": "closed",
       "type": "issue",
       "priority": "P3",
       "owner": "sinusoidal-cycles",
@@ -2631,10 +2631,10 @@
       "description": "Observed 2026-11-16 in the I-084 production frames (docs/evidence/2026-11-16-i084/, Dalio and Perez at 320x568): the SliderRow label in src/components/CycleFacet.tsx goes to two lines once the peak value differs from the published one ('published 1950' joins the label), so the slider shifts ~19px down while it is being dragged. It stays on screen (slider bottom 342 of 568). Carried with no row on 11-16; rowed at the 11-17 close on the orchestrator's lead ('row it or fix it').",
       "closeWhen": "At 320x568 on production, dragging the 'Reference peak year' slider in a focused card leaves the slider's top within 2px of where it started (scripts/check-focused-calibrate.mjs drag leg or a frame read), with the label on one line or the 'published' note moved off the label's line.",
       "nextEvaluation": "2026-12-16",
-      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com — the drag leg at 320x568; read the frames for the label wrap",
-      "notes": "2026-11-17 (P5): minted at close. Fold into the next edit of SliderRow; no change today.\n\n\n\n | 2026-11-25 (P5): re-dated 11-24 -> 12-02 (hygiene draft ACCEPTED). --run I-086 exit 0, '81/81 PASS (9 paired cycles)', but no leg measures the label wrap or the ~19px slider drop (one mid-drag reading, no before/after). SliderRow untouched today; today's work was the worked-example release and I-089. | 2026-12-09 (P5): re-dated 12-09 -> 12-16 with a RE-POINT owed (hygiene draft AMENDED). --run I-086 exit 0, 105 s, \"81/81 PASS (9 paired cycles)\", but no leg of check-focused-calibrate measures the 320x568 label wrap or the ~19px slider drop. This is the third read that cannot answer the closeWhen. Before the 12-16 read, add one leg that, at 320x568, reads the 'Reference peak year' label's line count and the slider's top before and after a drag, and point readCommand at it. A fourth bare re-date is not an option. SliderRow untouched 12-09.",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com --size 320x568 --size 256x600 --size 240x600 — leg 4 (\"holds still\", both sliders): label lines 1/1/1 and slider top within 2px before/mid/after a drag. Red arm: af109df at 240x600 gave 29 FAIL of 90 (label 1/2/2, +17.9..18.9px).",
+      "notes": "2026-11-17 (P5): minted at close. Fold into the next edit of SliderRow; no change today.\n\n\n\n | 2026-11-25 (P5): re-dated 11-24 -> 12-02 (hygiene draft ACCEPTED). --run I-086 exit 0, '81/81 PASS (9 paired cycles)', but no leg measures the label wrap or the ~19px slider drop (one mid-drag reading, no before/after). SliderRow untouched today; today's work was the worked-example release and I-089. | 2026-12-09 (P5): re-dated 12-09 -> 12-16 with a RE-POINT owed (hygiene draft AMENDED). --run I-086 exit 0, 105 s, \"81/81 PASS (9 paired cycles)\", but no leg of check-focused-calibrate measures the 320x568 label wrap or the ~19px slider drop. This is the third read that cannot answer the closeWhen. Before the 12-16 read, add one leg that, at 320x568, reads the 'Reference peak year' label's line count and the slider's top before and after a drag, and point readCommand at it. A fourth bare re-date is not an option. SliderRow untouched 12-09. | 2026-12-12 (P3): CLOSED on the live read. Fix d07f02c + c61ba47 (the \"published\" note moved into the min/max row under each slider; check-focused-calibrate leg 4 for both sliders, --size). Before (af109df): 320x568 and 280x653 passed 90/90, so the 320 premise was false on the post-design-pass faces; 240x600 gave 29 FAIL of 90, label lines 1/2/2, slider +17.9..18.9px (the red arm). After (live c61ba472, deploy in-sync): --size 390x664/320x568/280x653/256x600/240x600/1280x800 gave \"378/378 PASS (9 paired cycles)\", label 1/1/1, max shift 0.6px; the 240x600 Dalio mid-drag frame shows \"1920 published 1950 1980\" on one line under the slider. check-entry-folds --width 320 --height 568: \"OK: 13 of 13\". CI ci.yml green on c61ba4726f. Codex r1 (gpt-6.2-sol, medium, workdir checked) on d07f02c: 6 findings fixed in c61ba47, 3 deliberate.",
       "created": "2026-11-17",
-      "updated": "2026-12-09",
+      "updated": "2026-12-12",
       "readCommandLastRun": "2026-12-09T15:38:29.933Z",
       "readCommandLastExit": 0,
       "readCommandLastDurationMs": 105424,
@@ -2642,8 +2642,9 @@
         "lines": 83,
         "sha256": "c1dba2bdeb4280d9"
       },
-      "lastEvaluated": "2026-12-09",
-      "readCommandTimeoutMs": 600000
+      "lastEvaluated": "2026-12-12",
+      "readCommandTimeoutMs": 600000,
+      "closedAt": "2026-12-12"
     },
     {
       "id": "I-087",
