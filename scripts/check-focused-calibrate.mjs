@@ -10,7 +10,14 @@
 //      check-calibrate-tab.mjs takes on the Calibrate tab);
 //   3. drag: the "Reference peak year" slider (found by its label) is dragged with a real pointer;
 //      while it is held, the chart's top and the slider are inside the viewport AND the theory
-//      curve (data-curve="theory", never the late-loading data path) differs from before.
+//      curve (data-curve="theory", never the late-loading data path) differs from before;
+//   4. hold still (I-086, added 2026-12-12): for BOTH sliders ("Reference peak year", then
+//      "Period (years)"), the label stays on one line and the slider's track top moves no more
+//      than 2px, read before the drag, mid-drag and after release. Red arm: production af109df
+//      with `--size 240x600`, where the "published <year>" note joined the label's row on the
+//      first step: label lines 1/2/2, slider top +17.9..18.9px, 29 FAIL of 90. (At 280 and 320 the
+//      same build passed: the fault sat below the narrowest phone, but browser zoom reaches it.)
+//      --size WxH (repeatable) replaces the default sizes.
 // Hardened after Codex r1 on 35b22e6 (6 findings, all in this checker and its test); narrowed after
 // r2 on dc7d921 (leg 1 is DOM order only). Not seen: paint (a zero-opacity or clipped curve, or
 // text repositioned by CSS between chart and slider without moving the slider, passes leg 1; the
@@ -30,6 +37,7 @@ import { fileURLToPath } from "node:url";
 // Codex r1 #1/#6: parse positionally so an origin alone is honoured, and refuse a bare --frames.
 const args = process.argv.slice(2);
 let framesDir = null;
+const sizes = [];
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--frames") {
@@ -38,6 +46,13 @@ for (let i = 0; i < args.length; i++) {
       console.error("check-focused-calibrate: --frames needs a directory");
       process.exit(2);
     }
+  } else if (args[i] === "--size") {
+    const m = /^(\d{3,4})x(\d{3,4})$/.exec(args[++i] ?? "");
+    if (!m) {
+      console.error("check-focused-calibrate: --size needs WxH, e.g. 280x653");
+      process.exit(2);
+    }
+    sizes.push([Number(m[1]), Number(m[2])]);
   } else if (args[i].startsWith("--")) {
     console.error(`check-focused-calibrate: unknown flag ${args[i]}`);
     process.exit(2);
@@ -68,7 +83,8 @@ const check = (name, ok, detail = "") => {
 };
 
 const browser = await chromium.launch();
-for (const [w, h] of [[390, 664], [320, 568], [1280, 800]]) {
+// --size (repeatable) replaces the default sizes; 280x653 is the Galaxy Z Fold cover screen.
+for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [1280, 800]]) {
   const tag = `${w}x${h}`;
   for (const id of paired) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -121,8 +137,34 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800]]) {
     const paths = async () => (await theory.getAttribute("d")) ?? "";
     const d0 = await paths();
     if (framesDir) await page.screenshot({ path: join(framesDir, `${tag}-${id}-before.png`) });
+    // I-086 leg: a slider row's geometry, read before, mid-drag and after release. The label's
+    // line count is the number of distinct line tops of its text (a Range's client rects), and
+    // the slider's top is its track's top in viewport px (the drag does not scroll the page).
+    // Track 0 is "Reference peak year", track 1 "Period (years)" (CycleFacet.tsx SliderRow order).
+    const trackLoc = facet.locator('[data-slot="slider-track"]').first();
+    const geomOf = (label, trackL) => async () => {
+      const lines = await facet.evaluate((el, text) => {
+        const span = [...el.querySelectorAll("span")].find((s) => s.textContent.trim() === text);
+        if (!span) return -1;
+        const r = document.createRange();
+        r.selectNodeContents(span);
+        return new Set([...r.getClientRects()].filter((b) => b.width > 0).map((b) => Math.round(b.top))).size;
+      }, label);
+      const tb = await trackL.boundingBox();
+      return { lines, top: tb ? tb.y : NaN };
+    };
+    const holdStill = (what, g0, g1, g2) => {
+      const shift = Math.max(Math.abs(g1.top - g0.top), Math.abs(g2.top - g0.top));
+      check(
+        `${tag} ${id}: the ${what} slider holds still under the drag (I-086)`,
+        g0.lines === 1 && g1.lines === 1 && g2.lines === 1 && shift <= 2,
+        `label lines ${g0.lines}/${g1.lines}/${g2.lines} (before/mid/after), slider top ${g0.top.toFixed(1)} → ${g1.top.toFixed(1)} → ${g2.top.toFixed(1)}, max shift ${shift.toFixed(1)}px`,
+      );
+    };
+    const rowGeom = geomOf("Reference peak year", trackLoc);
+    const g0 = await rowGeom();
     const thumb = await slider.boundingBox();
-    const track = await facet.locator('[data-slot="slider-track"]').first().boundingBox();
+    const track = await trackLoc.boundingBox();
     track.right = track.x + track.width;
     const cx = thumb.x + thumb.width / 2;
     const cy = thumb.y + thumb.height / 2;
@@ -135,8 +177,32 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800]]) {
     const mid = await svg.boundingBox();
     const thumbMid = await slider.boundingBox();
     const moved = (await paths()) !== d0;
+    const g1 = await rowGeom();
     if (framesDir) await page.screenshot({ path: join(framesDir, `${tag}-${id}-mid-drag.png`) });
     await page.mouse.up();
+    await page.waitForTimeout(150);
+    const g2 = await rowGeom();
+    holdStill("peak", g0, g1, g2);
+    // The same read for "Period (years)", dragged toward its minimum (a value that differs from
+    // the published one and, for 3-digit periods, keeps its width).
+    const pTrackLoc = facet.locator('[data-slot="slider-track"]').nth(1);
+    const pSlider = facet.getByRole("slider", { name: "Period (years)" });
+    const pGeom = geomOf("Period (years)", pTrackLoc);
+    const p0 = await pGeom();
+    const pThumb = await pSlider.boundingBox();
+    const pTrack = await pTrackLoc.boundingBox();
+    if (pThumb && pTrack) {
+      const pcx = pThumb.x + pThumb.width / 2;
+      const pcy = pThumb.y + pThumb.height / 2;
+      await page.mouse.move(pcx, pcy);
+      await page.mouse.down();
+      await page.mouse.move(Math.max(pTrack.x + 2, pcx - (pcx - pTrack.x) * 0.6), pcy, { steps: 8 });
+      await page.waitForTimeout(250);
+      const p1 = await pGeom();
+      await page.mouse.up();
+      await page.waitForTimeout(150);
+      holdStill("period", p0, p1, await pGeom());
+    } else check(`${tag} ${id}: the period slider holds still under the drag (I-086)`, false, "period slider not found");
     check(
       `${tag} ${id}: mid-drag, the curve is on screen and has moved`,
       // -1px: scrollIntoView can leave the chart's top a sub-pixel above 0 (it read -0.x on 4 of

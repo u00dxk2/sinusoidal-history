@@ -874,11 +874,6 @@ function SliderRow({
         </span>
         <span className="font-display text-[20px] tabular-nums text-ink leading-none">
           {formatValue(value)}
-          {value !== published && (
-            <span className="ml-1.5 text-ink-soft/65 text-[11px] font-mono">
-              published {formatValue(published)}
-            </span>
-          )}
         </span>
       </div>
       <Slider
@@ -889,8 +884,18 @@ function SliderRow({
         onValueChange={(vals) => onChange(vals[0])}
         aria-label={label}
       />
-      <div className="flex justify-between text-[11px] text-ink-soft/55 font-mono">
+      {/* The "published" note lives in the min/max row, which always holds one
+          line, so it appearing on the first drag step moves nothing. On the
+          label's row it widened the row and wrapped the label below ~280px
+          (I-086: the slider dropped ~19px under the finger, measured at 240x600
+          on 2026-12-12 by scripts/check-focused-calibrate.mjs). */}
+      <div className="flex justify-between gap-2 text-[11px] text-ink-soft/55 font-mono">
         <span>{formatValue(min)}</span>
+        {value !== published && (
+          <span className="text-ink-soft/80">
+            published {formatValue(published)}
+          </span>
+        )}
         <span>{formatValue(max)}</span>
       </div>
     </label>
