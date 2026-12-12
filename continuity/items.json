@@ -3130,7 +3130,7 @@
     {
       "id": "I-112",
       "title": "A screen-reader user focused on a calibrate slider does not hear the published value it is being compared with",
-      "status": "open",
+      "status": "monitoring",
       "type": "issue",
       "priority": "P4",
       "owner": "sinusoidal-cycles",
@@ -3138,9 +3138,11 @@
       "description": "Codex round 1 on d07f02c (I-086), STATIC: the Radix slider thumb (src/components/ui/slider.tsx:56) takes its accessible name from aria-label (the row's label) and its value from aria-valuenow, with no aria-valuetext or aria-describedby tying it to the 'published <value>' note in its SliderRow (src/components/CycleFacet.tsx). A browse-mode reader meets the note as text after the slider; a reader focused on the thumb hears only the current value. Predates I-086 (before 12-12 the note sat beside the value, same gap). Named by the manager review of P3 3ccbe1da as a SUGGESTION.",
       "closeWhen": "On production, the 'Reference peak year' and 'Period (years)' slider thumbs in a focused card expose the published value to assistive technology when the value differs from it (aria-valuetext or aria-describedby read from the live DOM after a drag), and say nothing extra when it does not.",
       "nextEvaluation": "2027-01-12",
-      "notes": "2026-12-12 (P5): minted at close on the manager review of P3 3ccbe1da. No change today.",
+      "notes": "2026-12-12 (P5): minted at close on the manager review of P3 3ccbe1da. No change today.\n\n2026-12-12 (P3, round 2): shipped e9c29a7 + 7be48ba (Codex r1: leg 5 exact match). The thumb carries aria-valuetext with the distance from the published value; at the published value only the value. Live 7be48ba: check-focused-calibrate 486/486 PASS at 390/320/280/256/240/1280 (legs 1-5), check-entry-folds 320x568 13 of 13. Red arm 189b186: 63/81, 18 leg-5 FAILs. Status open -> monitoring (outcome open, encounter blind).",
       "created": "2026-12-12",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com --size 320x568 --size 240x600 — leg 5 (\"says the published value\", both sliders): the role=\"slider\" node's aria-valuetext reads exactly the value before the drag (\"1950\", \"75 years\") and the distance after it (\"1968, 18 years after the published 1950\"). Red arm: production 189b186 at 320x568 gave 63/81, the 18 FAILs all leg 5 (empty value text).",
+      "onTrigger": "Outcome read (the fix is live, 7be48ba; closeWhen met 2026-12-12). The page-view counter sends no interaction or assistive-technology signal, so no instrument can see a screen-reader user meet the slider (encounter blind by design). The outcome needs a reader's words (an email, a mention, an accessibility report). With none by 2027-01-12, close as \"outcome unreadable by design\", the regression guard being the readCommand (leg 5)."
     }
   ],
   "knownPatterns": [

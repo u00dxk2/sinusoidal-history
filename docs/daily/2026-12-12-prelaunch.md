@@ -6,7 +6,18 @@
 
 **P1 (as chosen):** Nothing is due today (the earliest dated reads are on 12-15). The P1 choice is I-086, a small layout fault on the phone. On a 320px screen, when a reader drags the "Reference peak year" slider in a focused cycle card, a "published 1950" note appears beside the value. That pushes the label onto a second line and moves the slider about 19px down under the reader's finger. That reading is from the 11-16 production frames; it has never been measured before and after a drag. Three ledger reads have failed to answer this row's question, because no check measures it. Today's prep adds that measurement to `scripts/check-focused-calibrate.mjs`. P3 then fixes the shift in `SliderRow` (`src/components/CycleFacet.tsx:850`), if the new measurement reproduces it, and proves it on production. No new iPhone visitor has arrived since 12-11, so I-111 has nothing new to read.
 
+**Round 2 P1 (as chosen):** I-112. A screen-reader user focused on a calibrate slider hears only its current value, never the published value it is compared with. The thumb carries no `aria-valuetext` or `aria-describedby` (`src/components/ui/slider.tsx:56-61`). Prep adds leg 5 to `check-focused-calibrate` (RED on production first). P3 then passes the published value to the thumb. Nothing is due before 12-15. PostHog shows 0 events since the I-086 deploy.
+
 ## What changed
+
+**Round 2: I-112 shipped and met its closeWhen on the live read (monitoring for the outcome).** A screen-reader user dragging a calibrate slider now hears how far they are from the published figure. Examples: "1968, 18 years after the published 1950" and "64 years, 11 fewer than the published 75". At the published value the thumb says only the value ("1950", "75 years"). The visible note under the slider is unchanged.
+
+- **Commits:** e9c29a7 adds the thumb's `aria-valuetext`, the formatter `src/lib/sliderValueText.ts` with its test, and check leg 5. 7be48ba makes leg 5 match the wording exactly (Codex r1). `ui/slider.tsx` now hands `aria-valuetext` to the Thumb, the `role="slider"` node. The manager's hypothesis that the props spread had been putting it on the Root was never tested separately: the Thumb is passed the prop directly, so the answer does not change what ships.
+- **Before** (production 189b186, 320x568): legs 1-4 read 189/189 at 320, 256 and 240. Leg 5 read "63/81 PASS", and every one of the 18 FAILs was leg 5 (before "", after ""). That was measured twice, on the first leg 5 and on the tightened one.
+- **After** (live 7be48ba): `check-focused-calibrate` at 390x664, 320x568, 280x653, 256x600, 240x600 and 1280x800 read "486/486 PASS (9 paired cycles)". `check-entry-folds --width 320 --height 568`: "OK: 13 of 13". CI ci.yml green on 7be48ba. `check-deployed-sha-drift --wait`: live 7be48ba3 = head.
+- **Codex r1** (gpt-6.2-sol, medium, read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`), on e9c29a7. Thumb wiring: no defect (Radix 1.3.6 spreads the prop onto the `role="slider"` span, and CycleFacet is the wrapper's only consumer). Leg 5 had two STATIC findings, both confirmed and fixed in 7be48ba. First, a substring match accepted a wrong sign or "unpublished 75". Second, before the drag it accepted extra words. Leg 5 now builds its own expected wording, without importing the product formatter, and compares it exactly. Not seen by leg 5: what a screen reader speaks, the computed accessible description, and the Calibrate tab (it renders the same `SliderRow`).
+- **Sibling sweep:** `<Slider`, `<SliderRow` and `aria-valuetext` across `src/` found 2 `SliderRow` uses and 1 `Slider` use, all in CycleFacet, and both rows got the change.
+- **Encounter:** MISSING, and blind by design. The counter sends no interaction or assistive-technology signal. The outcome needs a reader's words, and with none by 2027-01-12 the row closes as "outcome unreadable by design" (I-112 onTrigger).
 
 **I-086 shipped and met its closeWhen on the live read (monitoring for the outcome since the close).** On a narrow or zoomed phone, the calibrate sliders in a focused cycle card no longer jump under the finger on the first drag. The "published <value>" note now sits between the min and max under each slider, not beside the value.
 
@@ -59,6 +70,15 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https:
     - board cards carrying David's word: 3 skylark-site riders (78c66a13 pricing memo, 37b8b2fc Astra tests, a6a035a0 SendGrid reputation). None names a lane row, and `answered-cards` shows 0 new.
     - key numbers: "no list yet" (`docs/key-metrics.json` absent).
   - Not due, noted: I-111 has no new iOS row since 12-11 11:05Z (7 rows read, above). No change to its date.
+
+### P1 selection packet (round 2)
+
+The round 2 packet is posted on the bus as the P1 task-complete (title "P1 evidence and choice 2026-12-12 — sinusoidal-cycles: I-112 slider thumb names its published value"). In brief:
+- **Item:** I-112, improve. **USER-FACING: yes.** Paths: `src/components/ui/slider.tsx`, `src/components/CycleFacet.tsx` (`SliderRow`), `scripts/check-focused-calibrate.mjs`, `continuity/items.json`.
+- **Evidence:** the thumb gets only `aria-label` (slider.tsx:56-61). The "published" span is not tied to it (CycleFacet.tsx:894-898). The PostHog read since 12-11 11:05Z: 7 `$pageview` rows, all desktop, none since 16:46Z. MISSING: a reader's words and any assistive-technology signal.
+- **Acceptance:** on production after a drag, both thumbs expose the published value to assistive technology (live DOM), and say nothing extra at the published value. Leg 5 goes RED on the current build, then GREEN after the deploy. Legs 1-4 and `check-entry-folds 320x568` still pass. `I-112.readCommand` is set to leg 5.
+- **HYGIENE INPUTS:** (a) none (`--snapshot`: 0 due, 120 swept). (b) none (0 of 865). (c) none CROSSED. Riders 37b8b2fc and a6a035a0 name no lane row. Key metrics: no list yet.
+- **Revenue:** no step this session (`/poster` has 0 real arrivals in the read).
 
 ## State Appendix
 
