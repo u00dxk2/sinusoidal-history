@@ -11,6 +11,7 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  "aria-valuetext": valueText,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   const _values = React.useMemo(
@@ -57,6 +58,9 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={props["aria-label"]}
+          // aria-valuetext belongs on the role="slider" node, which is the Thumb. Spread onto the
+          // Root it reached no assistive technology (I-112, 2026-12-12).
+          aria-valuetext={valueText}
           className="block size-4 shrink-0 rounded-full border border-ink bg-white shadow-sm ring-ink/20 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
         />
       ))}

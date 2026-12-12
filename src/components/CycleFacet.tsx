@@ -10,6 +10,7 @@ import { holdsUpCard, shownDetail, shownHeadline } from "@/lib/holdsUp";
 import { periodSideOutside, pointsSideOutside } from "@/lib/cycleMath";
 import { facetOutsideWords, outsideWindowWords } from "@/lib/overviewReading";
 import { normalizeSeries, pearsonCorrelation } from "@/lib/seriesMath";
+import { peakYearValueText, periodValueText } from "@/lib/sliderValueText";
 import { useCsvSeries } from "@/lib/useCsvSeries";
 import {
   useCycleValues,
@@ -769,6 +770,7 @@ function ExpandedTail({
         max={peakMax}
         step={1}
         formatValue={(v) => String(v)}
+        valueText={peakYearValueText}
         onChange={(v) =>
           onChange({ ...override, reference_peak_year: v })
         }
@@ -781,6 +783,7 @@ function ExpandedTail({
         max={periodMax}
         step={1}
         formatValue={(v) => `${v}y`}
+        valueText={periodValueText}
         onChange={(v) => onChange({ ...override, period_years: v })}
       />
       <div
@@ -855,6 +858,7 @@ function SliderRow({
   max,
   step,
   formatValue,
+  valueText,
   onChange,
 }: {
   label: string;
@@ -864,6 +868,8 @@ function SliderRow({
   max: number;
   step: number;
   formatValue: (v: number) => string;
+  /** The thumb's spoken value, carrying the published comparison (I-112). */
+  valueText: (v: number, published: number) => string;
   onChange: (v: number) => void;
 }) {
   return (
@@ -883,6 +889,7 @@ function SliderRow({
         value={[value]}
         onValueChange={(vals) => onChange(vals[0])}
         aria-label={label}
+        aria-valuetext={valueText(value, published)}
       />
       {/* The "published" note lives in the min/max row, which always holds one
           line, so it appearing on the first drag step moves nothing. On the

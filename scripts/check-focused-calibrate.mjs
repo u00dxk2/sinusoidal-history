@@ -17,6 +17,11 @@
 //      with `--size 240x600`, where the "published <year>" note joined the label's row on the
 //      first step: label lines 1/2/2, slider top +17.9..18.9px, 29 FAIL of 90. (At 280 and 320 the
 //      same build passed: the fault sat below the narrowest phone, but browser zoom reaches it.)
+//   5. says the published value (I-112, added 2026-12-12): for BOTH sliders, the role="slider"
+//      node itself (aria-valuetext plus any aria-describedby text) names "published <value>" after
+//      the drag moved it off the published value, and does not say "published" before the drag,
+//      at the published value. Red arm: production 189b186, whose thumbs carry no aria-valuetext.
+//      Not seen: what a given screen reader actually speaks (it reads the attributes only).
 //      --size WxH (repeatable) replaces the default sizes.
 // Hardened after Codex r1 on 35b22e6 (6 findings, all in this checker and its test); narrowed after
 // r2 on dc7d921 (leg 1 is DOM order only). Not seen: paint (a zero-opacity or clipped curve, or
@@ -163,6 +168,26 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600],
         `label lines ${g0.lines}/${g1.lines}/${g2.lines} (before/mid/after), slider top ${g0.top.toFixed(1)} → ${g1.top.toFixed(1)} → ${g2.top.toFixed(1)}, max shift ${shift.toFixed(1)}px`,
       );
     };
+    // I-112 leg: what the role="slider" node itself says, before and after its drag.
+    const spoken = (loc) =>
+      loc.evaluate((el) => {
+        const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+        const desc = ids.map((i) => document.getElementById(i)?.textContent ?? "").join(" ");
+        return {
+          now: el.getAttribute("aria-valuenow"),
+          text: [el.getAttribute("aria-valuetext") ?? "", desc].join(" ").trim(),
+        };
+      });
+    const pub = cycles.find((c) => c.id === id);
+    const saysPublished = (what, published, s0, s2) => {
+      const moved = s2.now !== null && Number(s2.now) !== published;
+      check(
+        `${tag} ${id}: the ${what} slider says the published ${published} after a drag, and nothing extra before it (I-112)`,
+        Number(s0.now) === published && !/published/i.test(s0.text) && moved && new RegExp(`published\\D*${published}\\b`).test(s2.text),
+        `before: now ${s0.now} "${s0.text}" · after: now ${s2.now} "${s2.text}"`,
+      );
+    };
+    const s0 = await spoken(slider);
     const rowGeom = geomOf("Reference peak year", trackLoc);
     const pTrackLoc = facet.locator('[data-slot="slider-track"]').nth(1);
     // Codex r1 (d07f02c): the period track's top is read across the PEAK drag too, so a shift the
@@ -189,6 +214,7 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600],
     await page.waitForTimeout(150);
     const g2 = await rowGeom();
     holdStill("peak", g0, g1, g2);
+    saysPublished("peak", pub.reference_peak_year, s0, await spoken(slider));
     const pTopAfter = (await pTrackLoc.boundingBox())?.y ?? NaN;
     check(
       `${tag} ${id}: the period slider holds still while the peak is dragged (I-086)`,
@@ -201,6 +227,7 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600],
     const pGeom = geomOf("Period (years)", pTrackLoc);
     await pSlider.scrollIntoViewIfNeeded();
     const p0 = await pGeom();
+    const ps0 = await spoken(pSlider);
     const pThumb = await pSlider.boundingBox();
     const pTrack = await pTrackLoc.boundingBox();
     if (pThumb && pTrack) {
@@ -218,7 +245,11 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600],
       // Codex r1: a drag that never reached the thumb would leave the geometry unchanged and pass.
       check(`${tag} ${id}: the period drag changed the period`, v0 !== null && v1 !== v0, `aria-valuenow ${v0} → ${v1}`);
       holdStill("period", p0, p1, await pGeom());
-    } else check(`${tag} ${id}: the period slider holds still under the drag (I-086)`, false, "period slider not found");
+      saysPublished("period", pub.period_years, ps0, await spoken(pSlider));
+    } else {
+      check(`${tag} ${id}: the period slider holds still under the drag (I-086)`, false, "period slider not found");
+      check(`${tag} ${id}: the period slider says the published value (I-112)`, false, "period slider not found");
+    }
     check(
       `${tag} ${id}: mid-drag, the curve is on screen and has moved`,
       // -1px: scrollIntoView can leave the chart's top a sub-pixel above 0 (it read -0.x on 4 of
