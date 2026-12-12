@@ -122,3 +122,26 @@ The round 2 packet is posted on the bus as the P1 task-complete (title "P1 evide
 - **Orchestrator notes:** the P1 review's "read both sliders" condition became the period half of leg 4. The P3 review's two carries went into the P5 close: the f9727a2 CI read was recorded GREEN, and I-086 went back to monitoring with its trigger. The P5 ack's one open item (CI on e24d633) is recorded above: GREEN.
 - **Retro:** bus msgId cddb9e59.
 - **Processes:** listener pid 42376 (matches `tmp/.bus-listen.pid`) and waker rungs pids 37904 (rank 1), 41936 (rank 2) and 43672 (rank 3). Each was found by a `Win32_Process` command line naming this lane and stopped by PID. Re-read: all four gone, and 0 node or codex processes name this lane. **processes verified dead.**
+
+### Close (round 2)
+
+- **ACTION: COMPLETED** · item I-112 · P3 55a6d7a0. The acceptance condition in force was the P1 packet as approved by the manager review: leg 5 RED on 189b186, GREEN live after CI and deploy, legs 1-4 and entry-folds 320x568 still passing. The manager review of 55a6d7a0 confirmed it COMPLETED.
+- **Changed since P3:** nothing on the surface.
+  - **Correction:** the Root-spread hypothesis is **untested**. The e9c29a7 commit message states it as fact ("not the Root, where the props spread had put it"). That was not measured: the fix passes `aria-valuetext` to the Thumb directly, so nothing read where the prop would have landed otherwise. This record outranks that message.
+- **Ledger delta (continuity-edit, at P3, b80677a):** I-112 status open → **monitoring**, readCommand = leg 5, onTrigger = the outcome read, plus a ship note. nextEvaluation stays **2027-01-12**.
+  - The outcome read is a reader's words (an email, a mention, an accessibility report).
+  - With none by 2027-01-12, the row closes as "outcome unreadable by design", and the regression guard is leg 5.
+  - Encounter: blind (the counter sends no interaction or assistive-technology signal).
+- **Hygiene draft (round 2):** 0 lines, 0 accepted, 0 amended, 0 rejected. READ-MUTATED: none.
+  - check-wait-justification: "RESULT: PASS — 35 of 120 row(s) carry waitJustification; 0 warn / 0 info".
+  - check-engineering-zero: "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable" (Sentry: no registered project).
+- **Verify:** `check-due-gates-dispositioned` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-12).
+- **Pending reads:**
+  - 12-15: I-042, I-107, I-109, I-110, I-111
+  - 12-16: I-087, I-091, I-094, I-095, I-097
+  - 12-17: I-101
+  - 12-19: I-086 (outcome)
+  - 2027-01-12: I-112 (outcome, a reader's words)
+- **Receipt:** unchanged from P3 55a6d7a0. The USER-VISIBLE line there still holds: exposure blind, bug row I-112, outcome open.
+- **Codex runs (round 2):** 1. It reviewed e9c29a7 on gpt-6.2-sol, medium effort, read-only, banner workdir `C:\dev\skylark\sinusoidal-cycles`. It found 2 leg-5 findings, both fixed in 7be48ba.
+- **Cards:** none. Nothing waits on David.
