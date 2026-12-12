@@ -47,7 +47,8 @@ journey-walk); update when a surface is added or a flow's steps change.
 4. Focus a cycle: summary-row select (scrolls to the facet since 2026-08-24)
    or facet-title click. Focused facet = expanded chart + axis + rationale +
    caveat + **Full page →** + CALIBRATE: two sliders (reference peak year,
-   period) with their min/max, "published <value>" beside a moved value, a
+   period) with their min/max, "published <value>" between the min and max
+   under a moved slider (beside the value until 2026-12-12, I-086), a
    "reset to published" link, and a live Pearson r labelled "Diagnostic, not
    a test statistic". No card shows a phase word or a now-line (I-061,
    2026-10-21); before that, moving the peak re-labelled the phase live. The slider

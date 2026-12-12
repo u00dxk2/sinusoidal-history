@@ -48,8 +48,8 @@ for (let i = 0; i < args.length; i++) {
     }
   } else if (args[i] === "--size") {
     const m = /^(\d{3,4})x(\d{3,4})$/.exec(args[++i] ?? "");
-    if (!m) {
-      console.error("check-focused-calibrate: --size needs WxH, e.g. 280x653");
+    if (!m || Number(m[1]) < 200 || Number(m[2]) < 400) {
+      console.error("check-focused-calibrate: --size needs WxH with W >= 200 and H >= 400, e.g. 280x653");
       process.exit(2);
     }
     sizes.push([Number(m[1]), Number(m[2])]);
@@ -84,7 +84,9 @@ const check = (name, ok, detail = "") => {
 
 const browser = await chromium.launch();
 // --size (repeatable) replaces the default sizes; 280x653 is the Galaxy Z Fold cover screen.
-for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [1280, 800]]) {
+// 256x600 is a 320px phone at 125% zoom (I-086's fault showed from below ~280 to 240 on af109df).
+// Leg 2 compares the chart+slider span to H, so a short custom H fails leg 2 on its own.
+for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600], [1280, 800]]) {
   const tag = `${w}x${h}`;
   for (const id of paired) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -162,6 +164,10 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [1280, 800]
       );
     };
     const rowGeom = geomOf("Reference peak year", trackLoc);
+    const pTrackLoc = facet.locator('[data-slot="slider-track"]').nth(1);
+    // Codex r1 (d07f02c): the period track's top is read across the PEAK drag too, so a shift the
+    // peak's own note causes below it is caught, not baked into the period baseline.
+    const pTopBefore = (await pTrackLoc.boundingBox())?.y ?? NaN;
     const g0 = await rowGeom();
     const thumb = await slider.boundingBox();
     const track = await trackLoc.boundingBox();
@@ -183,15 +189,22 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [1280, 800]
     await page.waitForTimeout(150);
     const g2 = await rowGeom();
     holdStill("peak", g0, g1, g2);
-    // The same read for "Period (years)", dragged toward its minimum (a value that differs from
-    // the published one and, for 3-digit periods, keeps its width).
-    const pTrackLoc = facet.locator('[data-slot="slider-track"]').nth(1);
+    const pTopAfter = (await pTrackLoc.boundingBox())?.y ?? NaN;
+    check(
+      `${tag} ${id}: the period slider holds still while the peak is dragged (I-086)`,
+      Math.abs(pTopAfter - pTopBefore) <= 2,
+      `period slider top ${pTopBefore.toFixed(1)} → ${pTopAfter.toFixed(1)}`,
+    );
+    // The same read for "Period (years)", dragged toward its minimum so the value differs from the
+    // published one (Modelski's 110 lands near 94, so the value's width can shrink by a digit).
     const pSlider = facet.getByRole("slider", { name: "Period (years)" });
     const pGeom = geomOf("Period (years)", pTrackLoc);
+    await pSlider.scrollIntoViewIfNeeded();
     const p0 = await pGeom();
     const pThumb = await pSlider.boundingBox();
     const pTrack = await pTrackLoc.boundingBox();
     if (pThumb && pTrack) {
+      const v0 = await pSlider.getAttribute("aria-valuenow");
       const pcx = pThumb.x + pThumb.width / 2;
       const pcy = pThumb.y + pThumb.height / 2;
       await page.mouse.move(pcx, pcy);
@@ -199,8 +212,11 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [1280, 800]
       await page.mouse.move(Math.max(pTrack.x + 2, pcx - (pcx - pTrack.x) * 0.6), pcy, { steps: 8 });
       await page.waitForTimeout(250);
       const p1 = await pGeom();
+      const v1 = await pSlider.getAttribute("aria-valuenow");
       await page.mouse.up();
       await page.waitForTimeout(150);
+      // Codex r1: a drag that never reached the thumb would leave the geometry unchanged and pass.
+      check(`${tag} ${id}: the period drag changed the period`, v0 !== null && v1 !== v0, `aria-valuenow ${v0} → ${v1}`);
       holdStill("period", p0, p1, await pGeom());
     } else check(`${tag} ${id}: the period slider holds still under the drag (I-086)`, false, "period slider not found");
     check(
