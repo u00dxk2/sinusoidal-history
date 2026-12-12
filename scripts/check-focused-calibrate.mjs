@@ -18,10 +18,13 @@
 //      first step: label lines 1/2/2, slider top +17.9..18.9px, 29 FAIL of 90. (At 280 and 320 the
 //      same build passed: the fault sat below the narrowest phone, but browser zoom reaches it.)
 //   5. says the published value (I-112, added 2026-12-12): for BOTH sliders, the role="slider"
-//      node itself (aria-valuetext plus any aria-describedby text) names "published <value>" after
-//      the drag moved it off the published value, and does not say "published" before the drag,
-//      at the published value. Red arm: production 189b186, whose thumbs carry no aria-valuetext.
-//      Not seen: what a given screen reader actually speaks (it reads the attributes only).
+//      node itself (aria-valuetext plus any aria-describedby text) reads EXACTLY the wording this
+//      script builds: before the drag, at the published value, only the value ("1789", "75 years");
+//      after it, the distance from the published value ("1807, 18 years after the published 1789").
+//      Red arm: production 189b186, whose thumbs carry no aria-valuetext (63/81, 18 leg-5 FAILs).
+//      Not seen: what a given screen reader speaks, the computed accessible description (an
+//      aria-hidden child of a describedby target is read as text), and the Calibrate tab, which
+//      renders the same SliderRow.
 //      --size WxH (repeatable) replaces the default sizes.
 // Hardened after Codex r1 on 35b22e6 (6 findings, all in this checker and its test); narrowed after
 // r2 on dc7d921 (leg 1 is DOM order only). Not seen: paint (a zero-opacity or clipped curve, or
@@ -179,12 +182,22 @@ for (const [w, h] of sizes.length ? sizes : [[390, 664], [320, 568], [256, 600],
         };
       });
     const pub = cycles.find((c) => c.id === id);
+    // Codex r1 (e9c29a7): the spoken text is compared EXACTLY with a wording this checker builds
+    // itself (no import of src/lib/sliderValueText.ts), so a wrong sign, a wrong number, an
+    // "unpublished 75" or extra words at the published value all fail.
+    const yrs = (n) => `${n} ${n === 1 ? "year" : "years"}`;
+    const expected = (what, v, p) => {
+      const d = v - p;
+      if (what === "peak") return d === 0 ? String(v) : `${v}, ${yrs(Math.abs(d))} ${d > 0 ? "after" : "before"} the published ${p}`;
+      return d === 0 ? yrs(v) : `${yrs(v)}, ${Math.abs(d)} ${d > 0 ? "more" : "fewer"} than the published ${p}`;
+    };
     const saysPublished = (what, published, s0, s2) => {
-      const moved = s2.now !== null && Number(s2.now) !== published;
+      const v2 = Number(s2.now);
+      const moved = s2.now !== null && v2 !== published;
       check(
         `${tag} ${id}: the ${what} slider says the published ${published} after a drag, and nothing extra before it (I-112)`,
-        Number(s0.now) === published && !/published/i.test(s0.text) && moved && new RegExp(`published\\D*${published}\\b`).test(s2.text),
-        `before: now ${s0.now} "${s0.text}" · after: now ${s2.now} "${s2.text}"`,
+        Number(s0.now) === published && s0.text === expected(what, published, published) && moved && s2.text === expected(what, v2, published),
+        `before: now ${s0.now} "${s0.text}" · after: now ${s2.now} "${s2.text}" (want "${moved ? expected(what, v2, published) : "a moved value"}")`,
       );
     };
     const s0 = await spoken(slider);
