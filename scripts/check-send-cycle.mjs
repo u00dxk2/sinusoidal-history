@@ -122,7 +122,9 @@ const read = (page, id) =>
     const links = [...el.querySelectorAll("a")].filter((a) => a.getClientRects().length > 0);
     const row = el.firstElementChild.getBoundingClientRect();
     const note = el.querySelector("[data-send-note]");
-    const n = note?.getBoundingClientRect();
+    // The note's BLOCK (its line boxes), not the inline span: an inline box's rect is the font's
+    // content area, which runs past its line height, so a span that fits reads as overflowing.
+    const n = note?.parentElement.getBoundingClientRect();
     return {
       ...window.__sent,
       copied: flat(el.querySelector('[data-send-copied][role="status"]')),
@@ -131,6 +133,7 @@ const read = (page, id) =>
       note: note ? flat(note) : null,
       described: !!note && el.querySelector("button").getAttribute("aria-describedby") === note.id,
       fits: !!n && n.top >= row.top - 0.5 && n.bottom <= row.bottom + 0.5 && n.left >= row.left && n.right <= row.right + 0.5,
+      box: n ? [n.top - row.top, row.bottom - n.bottom, n.left - row.left, row.right - n.right].map((v) => Math.round(v * 10) / 10) : null,
       height: el.getBoundingClientRect().height,
     };
   }, id);
@@ -232,7 +235,7 @@ for (const [w, h] of sizes) {
           check(
             `${tag}: the note shows, fits its row, describes the button and adds no height`,
             before.note === NOTE && before.fits && before.described && Math.abs(before.height - plainHeight) < 0.5,
-            `note=${JSON.stringify(before.note)} fits=${before.fits} described=${before.described} height=${before.height} plain=${plainHeight}`
+            `note=${JSON.stringify(before.note)} fits=${before.fits} margins(top,bottom,left,right)=${JSON.stringify(before.box)} described=${before.described} height=${before.height} plain=${plainHeight}`
           );
           await frame(page, "moved");
         }
