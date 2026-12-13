@@ -1,8 +1,9 @@
 // Can a reader send a cycle to someone, and does the link they send carry the verdict? (I-113)
 //
-//   node scripts/check-send-cycle.mjs [origin] [--frames <dir>]
+//   node scripts/check-send-cycle.mjs [origin] [--frames <dir>] [--size WxH]
 //
-// origin defaults to https://sinusoidalhistory.com. Exit 0 all PASS, 3 any FAIL, 2 bad usage.
+// origin defaults to https://sinusoidalhistory.com. --size replaces the four default sizes with one.
+// Exit 0 all PASS, 3 any FAIL, 2 bad usage.
 // For every cycle in src/data/cycles.json, at 390x664, 320x568 and 1280x800, on two surfaces:
 // the focused card (/?focus=<id>) and the cycle page (/cycles/<slug>):
 //   1. present: exactly one visible [data-send-cycle="<id>"] button, at least 44px tall, inside the
@@ -15,11 +16,13 @@
 //   5. copy: with navigator.share absent, the same;
 //   6. blocked: with share absent and the clipboard rejecting, the url was tried and the link is
 //      shown; a second press that the browser never answers leaves it shown.
-//   The copy leg presses with the keyboard (Tab focus and Enter), the others with a click, and the
-//   button and the link are found by role and name, so one hidden from assistive technology fails.
+//   The copy leg presses with the keyboard (Tab focus and Enter), the others with a click. The button
+//   in every leg, and the link in the blocked leg, are found by role and name, so one hidden from
+//   assistive technology fails there.
 //   "Said so" is exactly "Link copied."; "shown" is exactly one visible link to the url, reading the
 //   url, inside a role="status" that reads "Here is the link: <url>".
-// Once per cycle, at those sizes and 256x600 (a 320px phone at 125% zoom), on the card with a
+// At 256x600 (a 320px phone at 125% zoom) only the card is read, with legs 1 and 2 and leg 7.
+// Once per cycle, at all four sizes, on the card with a
 // moved peak (/?focus=<id>&peak.<id>=<peak+5>):
 //   7. the note "Sends the published cycle." shows, fits the control's row, describes the button,
 //      and the control is exactly as tall as without it; after a copy the words are
@@ -35,8 +38,9 @@
 // sheet on a phone, the words drawn in the card image (leg 8 reads its alt text), what any
 // messaging app renders or clips from the preview, text enlarged beyond browser zoom, a press
 // before the page has hydrated, a result that lands after the card was closed, how long the words
-// stay, and whether the wording reads well.
-// Red arm: production ae35bd36, which has no control: 10/70 PASS, all 60 leg-1 reads FAIL.
+// stay, whether the PNG body is a valid image, and whether the wording reads well.
+// Red arms, 2026-12-13: production ae35bd36 (no control) and a build with one fault per leg; the
+// outputs are in docs/daily/2026-12-13-prelaunch.md.
 import { chromium } from "./lib/no-analytics-playwright.mjs";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -44,6 +48,17 @@ import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 let framesDir = null;
+let sizes = [[390, 664], [320, 568], [1280, 800], [256, 600]];
+const s = args.indexOf("--size");
+if (s !== -1) {
+  const m = /^(\d{3,4})x(\d{3,4})$/.exec(args[s + 1] ?? "");
+  if (!m) {
+    console.error("check-send-cycle: --size needs WxH, e.g. 320x568");
+    process.exit(2);
+  }
+  sizes = [[Number(m[1]), Number(m[2])]];
+  args.splice(s, 2);
+}
 const f = args.indexOf("--frames");
 if (f !== -1) {
   framesDir = args[f + 1];
@@ -125,7 +140,7 @@ const linkAbsent = (r) => r.links.length === 0 && r.line === "";
 
 console.log(`origin ${origin} · ${cycles.length} cycles`);
 const browser = await chromium.launch();
-for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
+for (const [w, h] of sizes) {
   for (const { id, reference_peak_year: peak, period_years: period } of cycles) {
     const url = sentUrl(id);
     const open = async (path, mode) => {
