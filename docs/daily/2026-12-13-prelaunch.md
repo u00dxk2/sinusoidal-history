@@ -75,3 +75,25 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-send-cycle.mjs https://sinus
 - Harness: running 2.1.346 · fleet UNIFORM (29 of 29 panes) · installed 2.1.346 (SAME).
 - Recs yesterday (the 12-12 packets): I-086 executed (c61ba47, live) and I-112 executed (7be48ba, live). Both are monitoring.
 - Due reads: `--snapshot` written, 0 due.
+
+### Close
+
+- **ACTION: COMPLETED** · item I-113 · P3 3c1dd1bd. The acceptance condition in force was the P1 packet plus the review's three additions. The manager review of 3c1dd1bd confirmed it COMPLETED.
+- **Changed since P3:** nothing on the surface. One finding fate was missing from P3, and it is recorded here.
+  - **Kondratiev's description: KEPT as written, with this reason.** It says "…plotted against US TFP growth (annual, unsmoothed). The paired record is too short for this site's test." Codex r1 marked it HOLDS, and its finding (Low) asked only for a sharper word. The record named in the sentence before "paired record" is the judged annual cut. The card alt says "Judged on US TFP growth (annual, unsmoothed)", and the page's "Judged on · why?" link explains the two labels. Changing "paired" to "annual" would make this the one description of the six that differs. That is not worth a second preview change on a page with no recorded visitor.
+- **Ledger delta (continuity-edit):**
+  - I-113 minted at P1. At P3 it moved open → monitoring. Its readCommand is now `check-send-cycle` on production (570/570), with nextEvaluation 2026-12-16.
+  - I-113's onTrigger holds the encounter and outcome query (PostHog 454749 since 2026-12-13 19:20Z). With no outcome by 2027-01-13, the row closes as "outcome unreadable at this traffic".
+  - I-114 minted (open, P3, 2026-12-17): `check-calibrate-tab` reads 86/93 on production ae35bd36 and on this build alike. Found by this work, not caused by it.
+- **Hygiene draft:** 0 lines (0 accepted, 0 amended, 0 rejected). READ-MUTATED: none, 0 reads guarded.
+  - check-wait-justification: "RESULT: PASS — 35 of 121 row(s) carry `waitJustification`; 0 warn / 0 info". Re-run after the I-114 mint: "35 of 122".
+  - check-engineering-zero: "RESULT: PASS — lane sinusoidal-cycles: 0 findings, 0 unreadable". Dependabot 0 open; Sentry has no registered project for this lane.
+- **Verify:** `check-due-gates-dispositioned` reads "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-13).
+- **Pending reads:**
+  - 12-15: I-042, I-107, I-109, I-110, I-111
+  - 12-16: I-087, I-091, I-094, I-095, I-097, I-113 (encounter)
+  - 12-17: I-101, I-114
+  - 12-19: I-086
+  - 2027-01-12: I-112
+  - 2027-01-13: I-113 (outcome)
+- **Receipt:** unchanged from P3 3c1dd1bd. Exposure is no-arrival 0 of 0, and the outcome is open.
