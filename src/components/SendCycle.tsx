@@ -13,8 +13,9 @@ import { sendLink, type SendOutcome } from "@/lib/sendLink";
  * - That slot sits in a fixed-height row, so the note appearing on the first drag step moves
  *   nothing under the finger (the I-086 fault). Its words are short enough for three 14px lines
  *   at 256px wide (a 320px phone at 125% zoom).
- * - No press ends in silence: unless the sheet took the link or the copy resolved, the link itself
- *   is shown, as a real link, so it can be reached by keyboard and long-pressed.
+ * - Once the browser answers a press, the sheet took the link, or the copy resolved, or the link
+ *   itself is shown, as a real link, so it can be reached by keyboard and long-pressed. While the
+ *   browser has not answered (an open sheet, a permission prompt), the control says nothing.
  * - Both status regions are always in the DOM, so a screen reader hears the result.
  * - It sends no event and stores nothing: /colophon#privacy stays true as written.
  */
@@ -31,29 +32,24 @@ export default function SendCycle({
 }) {
   const [outcome, setOutcome] = useState<SendOutcome | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const attempt = useRef(0);
   const noteId = useId();
 
   useEffect(
     () => () => {
-      attempt.current += 1; // a send still in flight at unmount can no longer set anything
       if (timer.current) clearTimeout(timer.current);
     },
     [],
   );
 
   async function onSend() {
-    const mine = ++attempt.current;
     if (timer.current) clearTimeout(timer.current);
-    setOutcome(null);
+    // A link already shown stays until a later press really shares or copies (Codex r2).
+    setOutcome((was) => (was === "show" ? was : null));
     const result = await sendLink(url, navigator);
-    if (mine !== attempt.current) return;
+    // Every result lands, whichever press it belongs to: each is true of the one link there is.
+    if (timer.current) clearTimeout(timer.current);
     setOutcome(result);
-    if (result === "copied") {
-      timer.current = setTimeout(() => {
-        if (mine === attempt.current) setOutcome(null);
-      }, 4000);
-    }
+    if (result === "copied") timer.current = setTimeout(() => setOutcome(null), 4000);
   }
 
   const copied = outcome === "copied";

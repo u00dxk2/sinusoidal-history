@@ -13,14 +13,18 @@
 //      browser has no targets), nothing is copied and the link is shown;
 //   4. refused: with navigator.share rejecting NotAllowedError, the url is copied and said so;
 //   5. copy: with navigator.share absent, the same;
-//   6. blocked: with share absent and the clipboard rejecting, the link is shown.
+//   6. blocked: with share absent and the clipboard rejecting, the url was tried and the link is
+//      shown; a second press that the browser never answers leaves it shown.
+//   The copy leg presses with the keyboard (Tab focus and Enter), the others with a click, and the
+//   button and the link are found by role and name, so one hidden from assistive technology fails.
 //   "Said so" is exactly "Link copied."; "shown" is exactly one visible link to the url, reading the
 //   url, inside a role="status" that reads "Here is the link: <url>".
 // Once per cycle, at those sizes and 256x600 (a 320px phone at 125% zoom), on the card with a
 // moved peak (/?focus=<id>&peak.<id>=<peak+5>):
 //   7. the note "Sends the published cycle." shows, fits the control's row, describes the button,
 //      and the control is exactly as tall as without it; after a copy the words are
-//      "Published cycle link copied.", and after a blocked copy the note still shows.
+//      "Published cycle link copied.". With a moved period instead, after a blocked copy, the note
+//      still shows and nothing says copied.
 //      (That a live drag moves no slider is check-focused-calibrate.mjs leg 4, not this script.)
 // Once per cycle, over plain HTTP:
 //   8. the sent page's og:title, og:description and og:image:alt read exactly the reviewed words in
@@ -30,7 +34,8 @@
 // The stubs stand in for the OS share sheet, which no headless browser opens. Not seen: the real
 // sheet on a phone, the words drawn in the card image (leg 8 reads its alt text), what any
 // messaging app renders or clips from the preview, text enlarged beyond browser zoom, a press
-// before the page has hydrated, and whether the wording reads well.
+// before the page has hydrated, a result that lands after the card was closed, how long the words
+// stay, and whether the wording reads well.
 // Red arm: production ae35bd36, which has no control: 10/70 PASS, all 60 leg-1 reads FAIL.
 import { chromium } from "./lib/no-analytics-playwright.mjs";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -72,7 +77,7 @@ const MODES = {
   abort: { share: "AbortError", shares: 1, writes: 0, copied: "", link: true },
   refused: { share: "NotAllowedError", shares: 1, writes: 1, copied: "Link copied.", link: false },
   copy: { share: null, shares: 0, writes: 1, copied: "Link copied.", link: false },
-  blocked: { share: null, clipboard: "blocked", shares: 0, writes: 0, copied: "", link: true },
+  blocked: { share: null, clipboard: "blocked", shares: 0, writes: 1, copied: "", link: true },
 };
 // Runs before any page script.
 const stub = ({ share, clipboard }) => {
@@ -86,8 +91,10 @@ const stub = ({ share, clipboard }) => {
     configurable: true,
     value: {
       writeText: async (text) => {
-        if (clipboard === "blocked") throw new DOMException("stub", "NotAllowedError");
         window.__sent.writes.push(text);
+        if (clipboard !== "blocked") return;
+        if (window.__sent.writes.length > 1) await new Promise(() => {}); // never answered
+        throw new DOMException("stub", "NotAllowedError");
       },
     },
   });
@@ -108,7 +115,7 @@ const read = (page, id) =>
       links: links.map((a) => [a.href, flat(a), line.contains(a)]),
       note: note ? flat(note) : null,
       described: !!note && el.querySelector("button").getAttribute("aria-describedby") === note.id,
-      fits: !!n && n.top >= row.top - 0.5 && n.bottom <= row.bottom + 0.5 && n.right <= innerWidth,
+      fits: !!n && n.top >= row.top - 0.5 && n.bottom <= row.bottom + 0.5 && n.left >= row.left && n.right <= row.right + 0.5,
       height: el.getBoundingClientRect().height,
     };
   }, id);
@@ -119,7 +126,7 @@ const linkAbsent = (r) => r.links.length === 0 && r.line === "";
 console.log(`origin ${origin} · ${cycles.length} cycles`);
 const browser = await chromium.launch();
 for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
-  for (const { id, reference_peak_year: peak } of cycles) {
+  for (const { id, reference_peak_year: peak, period_years: period } of cycles) {
     const url = sentUrl(id);
     const open = async (path, mode) => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -159,7 +166,18 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
             if (mode !== "share") check(`${tag}: ${mode}`, false, "no single control to press");
             break; // leg 1 has already failed; the other modes would only wait for the same absence
           }
-          await button(page).click();
+          const named = page.locator(`[data-send-cycle-root="${id}"]`).getByRole("button", { name: "Send this cycle", exact: true });
+          if ((await named.count()) !== 1) {
+            check(`${tag}: ${mode}`, false, "no button with the accessible name \"Send this cycle\"");
+            continue;
+          }
+          if (mode === "copy") {
+            // Reached by Tab from the focusable just before it, so a button out of the Tab order fails.
+            await named.focus();
+            await page.keyboard.press("Shift+Tab");
+            await page.keyboard.press("Tab");
+            await page.keyboard.press("Enter");
+          } else await named.click();
           await page.waitForTimeout(250);
           const r = await read(page, id);
           const want = MODES[mode];
@@ -171,7 +189,14 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
               (want.link ? linkShown(r, url) : linkAbsent(r)),
             `shares=${JSON.stringify(r.shares)} writes=${JSON.stringify(r.writes)} copied=${JSON.stringify(r.copied)} line=${JSON.stringify(r.line)}`
           );
-          if (mode === "blocked") await frame(page, `${surface}-blocked`);
+          if (mode === "blocked") {
+            await frame(page, `${surface}-blocked`);
+            await named.click();
+            await page.waitForTimeout(250);
+            const again = await read(page, id);
+            const byRole = await page.locator(`[data-send-cycle-root="${id}"]`).getByRole("link", { name: url, exact: true }).count();
+            check(`${tag}: a second, unanswered press leaves the link`, again.writes.length === 2 && linkShown(again, url) && byRole === 1, `writes=${again.writes.length} line=${JSON.stringify(again.line)} byRole=${byRole}`);
+          }
         } finally {
           await page.close();
         }
@@ -184,7 +209,8 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
       continue;
     }
     for (const mode of ["copy", "blocked"]) {
-      const page = await open(`/?focus=${id}&peak.${id}=${peak + 5}`, mode);
+      const moved = mode === "copy" ? `peak.${id}=${peak + 5}` : `period.${id}=${period + 2}`;
+      const page = await open(`/?focus=${id}&${moved}`, mode);
       try {
         const before = await read(page, id);
         if (mode === "copy") {
@@ -201,7 +227,7 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
         const ok =
           mode === "copy"
             ? after.copied === "Published cycle link copied." && same(after.writes, [url]) && linkAbsent(after)
-            : after.note === NOTE && linkShown(after, url);
+            : after.note === NOTE && after.copied === "" && linkShown(after, url);
         check(`${tag}: ${mode}`, ok, `copied=${JSON.stringify(after.copied)} note=${JSON.stringify(after.note)} line=${JSON.stringify(after.line)}`);
       } finally {
         await page.close();
