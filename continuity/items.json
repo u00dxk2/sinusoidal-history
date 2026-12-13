@@ -3143,6 +3143,38 @@
       "updated": "2026-12-12",
       "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com --size 320x568 --size 240x600 — leg 5 (\"says the published value\", both sliders): the role=\"slider\" node's aria-valuetext reads exactly the value before the drag (\"1950\", \"75 years\") and the distance after it (\"1968, 18 years after the published 1950\"). Red arm: production 189b186 at 320x568 gave 63/81, the 18 FAILs all leg 5 (empty value text).",
       "onTrigger": "Outcome read (the fix is live, 7be48ba; closeWhen met 2026-12-12). The page-view counter sends no interaction or assistive-technology signal, so no instrument can see a screen-reader user meet the slider (encounter blind by design). The outcome needs a reader's words (an email, a mention, an accessibility report). With none by 2027-01-12, close as \"outcome unreadable by design\", the regression guard being the readCommand (leg 5)."
+    },
+    {
+      "id": "I-113",
+      "title": "A reader who wants to send a cycle to someone has no way to on the page, and the focused card's own address previews as the generic home card with no verdict",
+      "status": "monitoring",
+      "type": "improvement",
+      "priority": "P2",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-13",
+      "nextEvaluation": "2026-12-16",
+      "closeWhen": "On production, the focused card and every /cycles/<slug> page carry a control that hands over https://sinusoidalhistory.com/cycles/<slug> (share sheet where the browser has one, else a copied link with a visible and spoken result, else the link selected), measured on all ten cycles at phone and desktop sizes, and every check-entry-folds leg still reads OK.",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-send-cycle.mjs https://sinusoidalhistory.com — every leg: the control on the focused card and all ten cycle pages at 390x664, 320x568, 1280x800 and 256x600, each press outcome, the moved-slider note, and the ten previews against src/lib/sentPreviews.json. Live 2c29f363: 570/570. Red arms: production ae35bd36 (no control) 4/40 at 320x568; a build with one planted fault per leg 34/180, every leg red.",
+      "notes": "2026-12-13 (P1): minted. Finding 7 of docs/journey-walk-2026-10-14.md (\"No share action on the cycle page\") was marked Carried and never given a row. Read live 2026-12-13: /?focus=turchin serves og:title \"Sinusoidal History\" and og:image /og, no cycle and no verdict; /cycles/turchin serves og:title \"Does Turchin's secular cycle hold up? The theory against the record\" with the verdict in og:description and its own card. | 2026-12-13 (P3): shipped 358db49..2c29f36 (5 commits), live 2c29f363 (check-deployed-sha-drift: live commit IS the branch head), CI ci.yml green on 2c29f363. \"Send this cycle\" on the focused card and every cycle page: share sheet with the URL alone, else a copy that says so, else the link shown as a real link; a moved slider is named before the press. Six plain previews said \"too short to test the period\"; now \"too short for this site's test\". All ten previews pinned in src/lib/sentPreviews.json. Codex 3 rounds (gpt-6.2-sol, medium, read-only): no false sentence in the previews; control defects fixed in bab4cae and 4c5b3a6; two concurrency edges accepted. Production: check-send-cycle 570/570, check-entry-folds 13/13 at 390, 360 and 320, check-focused-calibrate 324/324, check-holds-up-line 46/46. Status open -> monitoring (encounter no-arrival, 0 events since 19:20Z).",
+      "created": "2026-12-13",
+      "updated": "2026-12-13",
+      "onTrigger": "Outcome read (the fix is live, 2c29f363; closeWhen met 2026-12-13). The control sends no event, so a press is unseen by design. Encounter: the first unlabelled $pageview on /?focus=<cycle> or /cycles/<slug> after 2026-12-13 19:20Z in PostHog 454749 (someone shown the control). Outcome: an arrival on /cycles/<slug> whose $referring_domain is a messaging or social host (a sent link opened), or a reader's words. Query: node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query \"SELECT timestamp, event, properties.$current_url AS url, properties.$referring_domain AS ref, properties.is_synthetic AS syn FROM events WHERE properties.app = 'sinusoidal-cycles' AND timestamp > toDateTime('2026-12-13 19:20:00') ORDER BY timestamp ASC LIMIT 200\" (run from PowerShell with each $ escaped as `$). With neither by 2027-01-13, close as \"outcome unreadable at this traffic\", the regression guard being the readCommand.",
+      "lastEvaluated": "2026-12-13"
+    },
+    {
+      "id": "I-114",
+      "title": "check-calibrate-tab reads 7 FAILs on production: the picker's second chip opens the same cycle, and hand-opening Calibrate at 320x568 scrolls 706 to 662",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-13",
+      "nextEvaluation": "2026-12-17",
+      "closeWhen": "check-calibrate-tab reads all PASS on production, or each FAIL is shown to be the check's own fault and the check is corrected with a red arm.",
+      "readCommand": "node C:/dev/skylark/sinusoidal-cycles/scripts/check-calibrate-tab.mjs https://sinusoidalhistory.com — 86/93 on 2026-12-13 (production ae35bd36 and the I-113 build alike).",
+      "notes": "2026-12-13 (P3, found by the I-113 battery; not caused by it): production ae35bd36 read 86/93, the same 7 FAILs as the I-113 local build. 'picker switches the facet' khaldun -> khaldun at all three sizes (the check clicks button[aria-pressed].nth(1)); 'opening Calibrate by hand does not scroll' scrollY 706 -> 662 at 320x568 (schlesinger_jr, kondratiev, plus the stray-arrive and cancelled-arrival legs). Whether the product or the check moved is UNREAD; when this check last passed is UNREAD.",
+      "created": "2026-12-13",
+      "updated": "2026-12-13"
     }
   ],
   "knownPatterns": [
