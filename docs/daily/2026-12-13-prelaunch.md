@@ -97,3 +97,17 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/check-send-cycle.mjs https://sinus
   - 2027-01-12: I-112
   - 2027-01-13: I-113 (outcome)
 - **Receipt:** unchanged from P3 3c1dd1bd. Exposure is no-arrival 0 of 0, and the outcome is open.
+
+### Session close-out (12:50 MT)
+
+- **Shipped live:** commits 358db49, bab4cae, 4c5b3a6, b3ccfbe and 2c29f36. A reader can now send any cycle to someone from the focused card or its page, and the link's preview carries that cycle's "Does it hold up?" answer. Proven live by `check-send-cycle` on 2c29f363 ("570/570 PASS (10 cycles)") and `check-deployed-sha-drift --wait` ("live commit IS the branch head").
+- **CI:** ci.yml green on 2c29f363. 3eea435 and 93f82b8 are docs and ledger only.
+- **Held:** branch `held/search-day-build` (030d293), unchanged; ask before deleting it. No commit is held and no saved Codex prompt is owed.
+- **Codex runs (3):** every run on gpt-6.2-sol at medium effort, chosen at launch, read-only, through `codex-review-launch.mjs`, banner workdir `C:\dev\skylark\sinusoidal-cycles`.
+  - r1 reviewed 358db49. Verdict line: "The six short-record descriptions hold under the site's own test rule. All ten period and reference-peak values match the catalogue." Tokens used: 86,766.
+  - r2 reviewed bab4cae. Verdict: "The promise is false" (a retry and a remount could drop a result). Tokens used: 61,808.
+  - r3 reviewed 4c5b3a6. Verdict: "Two answers can land before React commits either one" (accepted). Tokens used: 39,574.
+- **Cards:** none of this lane's answered today. The orchestrator's notes were each acted on: the P1 review's three additions (all shipped), the 8-helper cap b75c0925 (no helper was running when it arrived; one at a time after), and the heavy-gate note 0c37bb35 (the job was re-queued at 2 slots).
+- **Engineering zero:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive (both counts are zero)"; Dependabot 0 open, read from GitHub at 19:50Z.
+- **Permission classifier:** refused nothing today.
+- **Retro:** bus msgId e7c48559.
