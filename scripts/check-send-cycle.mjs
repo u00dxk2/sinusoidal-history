@@ -6,26 +6,31 @@
 // For every cycle in src/data/cycles.json, at 390x664, 320x568 and 1280x800, on two surfaces:
 // the focused card (/?focus=<id>) and the cycle page (/cycles/<slug>):
 //   1. present: exactly one visible [data-send-cycle="<id>"] button, at least 44px tall, inside the
-//      page's width;
+//      page's width, and no moved-slider note;
 //   2. share: with navigator.share stubbed, a click calls it once with EXACTLY {url: <the cycle
-//      page>} (no title, no text), and nothing is written to the clipboard;
-//   3. cancel: with navigator.share rejecting AbortError (the reader closed the sheet), nothing
-//      is copied and the status stays empty;
-//   4. copy: with navigator.share absent, a click writes exactly that url, and the role="status"
-//      reads "Link copied.";
-//   5. blocked: with share absent and the clipboard rejecting, the status reads the failure words
-//      and the link itself is on the page to copy by hand.
-// Once per cycle and size, on the card with a moved peak (/?focus=<id>&peak.<id>=<peak+5>):
-//   6. the note that the link opens the published cycle shows, fits the control's row, and the
-//      control is exactly as tall as without it (the I-086 fault was a note that moved the slider).
-//      Without a moved slider there is no note.
+//      page>} (no title, no text); nothing is copied and nothing is said;
+//   3. abort: with navigator.share rejecting AbortError (the reader closed the sheet, or an in-app
+//      browser has no targets), nothing is copied and the link is shown;
+//   4. refused: with navigator.share rejecting NotAllowedError, the url is copied and said so;
+//   5. copy: with navigator.share absent, the same;
+//   6. blocked: with share absent and the clipboard rejecting, the link is shown.
+//   "Said so" is exactly "Link copied."; "shown" is exactly one visible link to the url, reading the
+//   url, inside a role="status" that reads "Here is the link: <url>".
+// Once per cycle, at those sizes and 256x600 (a 320px phone at 125% zoom), on the card with a
+// moved peak (/?focus=<id>&peak.<id>=<peak+5>):
+//   7. the note "Sends the published cycle." shows, fits the control's row, describes the button,
+//      and the control is exactly as tall as without it; after a copy the words are
+//      "Published cycle link copied.", and after a blocked copy the note still shows.
+//      (That a live drag moves no slider is check-focused-calibrate.mjs leg 4, not this script.)
 // Once per cycle, over plain HTTP:
-//   7. the sent page's og:title, og:description and og:image:alt read exactly the reviewed words in
-//      src/lib/sentPreviews.json, and its og:image is /og?cycle=<id>.
+//   8. the sent page's og:title, og:description and og:image:alt read exactly the reviewed words in
+//      src/lib/sentPreviews.json, its og:image is exactly this site's /og?cycle=<id>, and that path
+//      answers with a PNG.
 //
 // The stubs stand in for the OS share sheet, which no headless browser opens. Not seen: the real
-// sheet on a phone, the pixels of the card image (leg 7 reads its alt text), what any messaging app
-// renders from the preview, and whether the wording reads well.
+// sheet on a phone, the words drawn in the card image (leg 8 reads its alt text), what any
+// messaging app renders or clips from the preview, text enlarged beyond browser zoom, a press
+// before the page has hydrated, and whether the wording reads well.
 // Red arm: production ae35bd36, which has no control: 10/70 PASS, all 60 leg-1 reads FAIL.
 import { chromium } from "./lib/no-analytics-playwright.mjs";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -51,10 +56,9 @@ const cycles = readJson("src/data/cycles.json");
 const reviewed = readJson("src/lib/sentPreviews.json");
 const slugOf = (id) => id.replace(/_/g, "-");
 // Built here, not imported from the product, so a wrong path in the product cannot agree with itself.
-const sentUrl = (id) => `https://sinusoidalhistory.com/cycles/${slugOf(id)}`;
-const COPIED = "Link copied.";
-const BLOCKED = "Couldn't copy. Here is the link:";
-const NOTE = "The link opens the published cycle.";
+const SITE = "https://sinusoidalhistory.com";
+const sentUrl = (id) => `${SITE}/cycles/${slugOf(id)}`;
+const NOTE = "Sends the published cycle.";
 
 const results = [];
 const check = (name, ok, detail = "") => {
@@ -62,81 +66,112 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`);
 };
 
-// mode: "share" | "cancel" | "copy" | "blocked". Runs before any page script.
-const stub = (mode) => {
+// What each press must leave behind: the calls made, the copied words, and whether the link shows.
+const MODES = {
+  share: { share: "ok", shares: 1, writes: 0, copied: "", link: false },
+  abort: { share: "AbortError", shares: 1, writes: 0, copied: "", link: true },
+  refused: { share: "NotAllowedError", shares: 1, writes: 1, copied: "Link copied.", link: false },
+  copy: { share: null, shares: 0, writes: 1, copied: "Link copied.", link: false },
+  blocked: { share: null, clipboard: "blocked", shares: 0, writes: 0, copied: "", link: true },
+};
+// Runs before any page script.
+const stub = ({ share, clipboard }) => {
   window.__sent = { shares: [], writes: [] };
-  const share = async (data) => {
+  const fake = async (data) => {
     window.__sent.shares.push(data);
-    if (mode === "cancel") throw new DOMException("cancelled", "AbortError");
+    if (share !== "ok") throw new DOMException("stub", share);
   };
-  const hasShare = mode === "share" || mode === "cancel";
-  Object.defineProperty(navigator, "share", { configurable: true, value: hasShare ? share : undefined });
+  Object.defineProperty(navigator, "share", { configurable: true, value: share ? fake : undefined });
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
     value: {
       writeText: async (text) => {
-        if (mode === "blocked") throw new DOMException("blocked", "NotAllowedError");
+        if (clipboard === "blocked") throw new DOMException("stub", "NotAllowedError");
         window.__sent.writes.push(text);
       },
     },
   });
 };
+const read = (page, id) =>
+  page.evaluate((cycleId) => {
+    const el = document.querySelector(`[data-send-cycle-root="${cycleId}"]`);
+    const flat = (n) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
+    const line = el.querySelector('[data-send-link][role="status"]');
+    const links = [...el.querySelectorAll("a")].filter((a) => a.getClientRects().length > 0);
+    const row = el.firstElementChild.getBoundingClientRect();
+    const note = el.querySelector("[data-send-note]");
+    const n = note?.getBoundingClientRect();
+    return {
+      ...window.__sent,
+      copied: flat(el.querySelector('[data-send-copied][role="status"]')),
+      line: flat(line),
+      links: links.map((a) => [a.href, flat(a), line.contains(a)]),
+      note: note ? flat(note) : null,
+      described: !!note && el.querySelector("button").getAttribute("aria-describedby") === note.id,
+      fits: !!n && n.top >= row.top - 0.5 && n.bottom <= row.bottom + 0.5 && n.right <= innerWidth,
+      height: el.getBoundingClientRect().height,
+    };
+  }, id);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const linkShown = (r, url) => same(r.links, [[url, url, true]]) && r.line === `Here is the link: ${url}`;
+const linkAbsent = (r) => r.links.length === 0 && r.line === "";
 
 console.log(`origin ${origin} · ${cycles.length} cycles`);
 const browser = await chromium.launch();
-for (const [w, h] of [[390, 664], [320, 568], [1280, 800]]) {
+for (const [w, h] of [[390, 664], [320, 568], [1280, 800], [256, 600]]) {
   for (const { id, reference_peak_year: peak } of cycles) {
     const url = sentUrl(id);
     const open = async (path, mode) => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
-      await page.addInitScript(stub, mode);
+      await page.addInitScript(stub, MODES[mode]);
       await page.goto(`${origin}${path}`, { waitUntil: "load" });
       await page.locator(`[data-send-cycle="${id}"]:visible`).first().waitFor({ timeout: 5000 }).catch(() => {});
       return page;
     };
-    const rootOf = (page) => page.locator(`[data-send-cycle-root="${id}"]`);
+    const button = (page) => page.locator(`[data-send-cycle="${id}"]:visible`);
+    const frame = async (page, name) => {
+      if (!framesDir) return;
+      await button(page).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(framesDir, `${w}x${h}-${name}-${id}.png`) });
+    };
     let plainHeight = null;
 
     for (const [surface, path] of [["card", `/?focus=${id}`], ["page", `/cycles/${slugOf(id)}`]]) {
       const tag = `${w}x${h} ${surface} ${id}`;
-      for (const mode of ["share", "cancel", "copy", "blocked"]) {
+      // 256 wide is for the note's fit only; one unpressed read of the card gives its plain height.
+      if (w === 256 && surface === "page") continue;
+      for (const mode of w === 256 ? ["share"] : Object.keys(MODES)) {
         const page = await open(path, mode);
         try {
-          const button = page.locator(`[data-send-cycle="${id}"]:visible`);
-          const count = await button.count();
+          const count = await button(page).count();
           if (mode === "share") {
-            const box = count === 1 ? await button.boundingBox() : null;
+            const box = count === 1 ? await button(page).boundingBox() : null;
+            const before = count === 1 ? await read(page, id) : null;
+            if (surface === "card") plainHeight = before?.height ?? null;
             check(
-              `${tag}: one visible control, >= 44px tall, inside the page`,
-              count === 1 && box.height >= 44 && box.x >= 0 && box.x + box.width <= w,
+              `${tag}: one visible control, >= 44px tall, inside the page, no note`,
+              count === 1 && box.height >= 44 && box.x >= 0 && box.x + box.width <= w && before.note === null,
               `count=${count} height=${box?.height ?? "none"}`
             );
+            if (count === 1) await frame(page, surface);
           }
           if (count !== 1) {
             if (mode !== "share") check(`${tag}: ${mode}`, false, "no single control to press");
             break; // leg 1 has already failed; the other modes would only wait for the same absence
           }
-          if (surface === "card" && mode === "share") plainHeight = (await rootOf(page).boundingBox()).height;
-          await button.click();
+          await button(page).click();
           await page.waitForTimeout(250);
-          const { shares, writes } = await page.evaluate(() => window.__sent);
-          const status = ((await rootOf(page).locator('[role="status"]').textContent()) ?? "").trim();
-          const link = rootOf(page).locator("[data-send-link]:visible");
-          const links = await link.count();
-          const shown = links === 1 ? (await link.textContent()).trim() : null;
-          const seen = `shares=${JSON.stringify(shares)} writes=${JSON.stringify(writes)} status=${JSON.stringify(status)} link=${JSON.stringify(shown)}`;
-          const sharedOnce = JSON.stringify(shares) === JSON.stringify([{ url }]);
-          if (mode === "share") check(`${tag}: share`, sharedOnce && writes.length === 0 && status === "" && links === 0, seen);
-          if (mode === "cancel") check(`${tag}: cancel`, sharedOnce && writes.length === 0 && status === "" && links === 0, seen);
-          if (mode === "copy") check(`${tag}: copy`, JSON.stringify(writes) === JSON.stringify([url]) && status === COPIED && links === 0, seen);
-          if (mode === "blocked") check(`${tag}: blocked`, writes.length === 0 && status === BLOCKED && shown === url, seen);
-          if (framesDir && mode === "blocked") {
-            await rootOf(page).scrollIntoViewIfNeeded();
-            await page.screenshot({ path: join(framesDir, `${w}x${h}-${surface}-${id}-blocked.png`) });
-          }
-          if (mode === "copy" && surface === "card") {
-            check(`${tag}: no note while the sliders are at the published values`, (await rootOf(page).locator("[data-send-note]").count()) === 0);
-          }
+          const r = await read(page, id);
+          const want = MODES[mode];
+          check(
+            `${tag}: ${mode}`,
+            same(r.shares, want.shares ? [{ url }] : []) &&
+              same(r.writes, want.writes ? [url] : []) &&
+              r.copied === want.copied &&
+              (want.link ? linkShown(r, url) : linkAbsent(r)),
+            `shares=${JSON.stringify(r.shares)} writes=${JSON.stringify(r.writes)} copied=${JSON.stringify(r.copied)} line=${JSON.stringify(r.line)}`
+          );
+          if (mode === "blocked") await frame(page, `${surface}-blocked`);
         } finally {
           await page.close();
         }
@@ -148,22 +183,29 @@ for (const [w, h] of [[390, 664], [320, 568], [1280, 800]]) {
       check(tag, false, "no control on the card to compare with");
       continue;
     }
-    const page = await open(`/?focus=${id}&peak.${id}=${peak + 5}`, "share");
-    try {
-      const m = await rootOf(page).evaluate((el) => {
-        const note = el.querySelector("[data-send-note]");
-        const row = el.firstElementChild.getBoundingClientRect();
-        const n = note?.getBoundingClientRect();
-        return {
-          text: note?.textContent.trim() ?? null,
-          height: el.getBoundingClientRect().height,
-          fits: !!n && n.top >= row.top - 0.5 && n.bottom <= row.bottom + 0.5 && n.right <= innerWidth,
-        };
-      });
-      check(`${tag}: the note shows, fits its row and moves nothing`, m.text === NOTE && m.fits && Math.abs(m.height - plainHeight) < 0.5, `${JSON.stringify(m)} plain=${plainHeight}`);
-      if (framesDir) await page.screenshot({ path: join(framesDir, `${w}x${h}-moved-${id}.png`) });
-    } finally {
-      await page.close();
+    for (const mode of ["copy", "blocked"]) {
+      const page = await open(`/?focus=${id}&peak.${id}=${peak + 5}`, mode);
+      try {
+        const before = await read(page, id);
+        if (mode === "copy") {
+          check(
+            `${tag}: the note shows, fits its row, describes the button and adds no height`,
+            before.note === NOTE && before.fits && before.described && Math.abs(before.height - plainHeight) < 0.5,
+            `note=${JSON.stringify(before.note)} fits=${before.fits} described=${before.described} height=${before.height} plain=${plainHeight}`
+          );
+          await frame(page, "moved");
+        }
+        await button(page).click();
+        await page.waitForTimeout(250);
+        const after = await read(page, id);
+        const ok =
+          mode === "copy"
+            ? after.copied === "Published cycle link copied." && same(after.writes, [url]) && linkAbsent(after)
+            : after.note === NOTE && linkShown(after, url);
+        check(`${tag}: ${mode}`, ok, `copied=${JSON.stringify(after.copied)} note=${JSON.stringify(after.note)} line=${JSON.stringify(after.line)}`);
+      } finally {
+        await page.close();
+      }
     }
   }
 }
@@ -178,9 +220,14 @@ for (const { id } of cycles) {
     return { title: all("og:title"), description: all("og:description"), card: all("og:image:alt"), image: all("og:image") };
   }, await res.text());
   const want = reviewed[id];
-  const bad = ["title", "description", "card"].filter((k) => got[k].length !== 1 || got[k][0] !== want?.[k]);
-  const imageOk = got.image.length === 1 && got.image[0].endsWith(`/og?cycle=${id}`);
-  check(`preview ${id}: the reviewed words and this cycle's card`, res.ok && bad.length === 0 && imageOk, `HTTP ${res.status} ${bad.length ? bad.map((k) => `${k}: ${JSON.stringify(got[k])}`).join(" ") : "exact"} image=${got.image}`);
+  const bad = ["title", "description", "card"].filter((k) => !same(got[k], [want?.[k]]));
+  const png = await fetch(`${origin}/og?cycle=${id}`);
+  const pngOk = png.ok && (png.headers.get("content-type") ?? "").startsWith("image/png");
+  check(
+    `preview ${id}: the reviewed words and this cycle's card`,
+    res.ok && bad.length === 0 && same(got.image, [`${SITE}/og?cycle=${id}`]) && pngOk,
+    `HTTP ${res.status} ${bad.length ? bad.map((k) => `${k}: ${JSON.stringify(got[k])}`).join(" ") : "exact"} image=${got.image} card HTTP ${png.status}`
+  );
 }
 await browser.close();
 

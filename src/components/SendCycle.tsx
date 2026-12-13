@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { sendLink, type SendOutcome } from "@/lib/sendLink";
 
 /**
@@ -9,10 +9,13 @@ import { sendLink, type SendOutcome } from "@/lib/sendLink";
  * whose preview names the cycle and carries its "Does it hold up?" card.
  *
  * - `changed`: the reader has moved a slider. The page they send draws the published cycle, so the
- *   control says so BEFORE the press.
- * - The note and the status share one slot in a fixed-height row, so the note appearing on the
- *   first drag step moves nothing under the finger (the I-086 fault).
- * - The status region is always in the DOM, so a screen reader hears the result.
+ *   control says so beside the button, and the copied words say it too while they stand in for it.
+ * - That slot sits in a fixed-height row, so the note appearing on the first drag step moves
+ *   nothing under the finger (the I-086 fault). Its words are short enough for three 14px lines
+ *   at 256px wide (a 320px phone at 125% zoom).
+ * - No press ends in silence: unless the sheet took the link or the copy resolved, the link itself
+ *   is shown, as a real link, so it can be reached by keyboard and long-pressed.
+ * - Both status regions are always in the DOM, so a screen reader hears the result.
  * - It sends no event and stores nothing: /colophon#privacy stays true as written.
  */
 export default function SendCycle({
@@ -29,6 +32,7 @@ export default function SendCycle({
   const [outcome, setOutcome] = useState<SendOutcome | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const attempt = useRef(0);
+  const noteId = useId();
 
   useEffect(
     () => () => {
@@ -52,8 +56,7 @@ export default function SendCycle({
     }
   }
 
-  const status =
-    outcome === "copied" ? "Link copied." : outcome === "failed" ? "Couldn't copy. Here is the link:" : "";
+  const copied = outcome === "copied";
 
   return (
     <div data-send-cycle-root={cycleId} className={className}>
@@ -62,20 +65,35 @@ export default function SendCycle({
           type="button"
           data-send-cycle={cycleId}
           onClick={onSend}
+          aria-describedby={changed && !copied ? noteId : undefined}
           className="h-11 flex-shrink-0 px-3 rounded-sm border border-rule/50 text-[13px] font-medium text-ink hover:bg-paper-deep transition-colors"
         >
           Send this cycle
         </button>
         <div className="min-w-0 text-[12px] leading-[14px] text-ink-soft">
-          <span role="status">{status}</span>
-          {changed && !status && <span data-send-note>The link opens the published cycle.</span>}
+          <span role="status" data-send-copied>
+            {copied ? (changed ? "Published cycle link copied." : "Link copied.") : ""}
+          </span>
+          {changed && !copied && (
+            <span id={noteId} data-send-note>
+              Sends the published cycle.
+            </span>
+          )}
         </div>
       </div>
-      {outcome === "failed" && (
-        <p data-send-link className="mt-1 text-[13px] leading-snug text-ink break-all select-all">
-          {url}
-        </p>
-      )}
+      <p role="status" data-send-link className="text-[13px] leading-snug text-ink-soft">
+        {outcome === "show" && (
+          <>
+            Here is the link:{" "}
+            <a
+              href={url}
+              className="inline-block py-[13px] text-ink break-all underline decoration-ink/30 underline-offset-[3px]"
+            >
+              {url}
+            </a>
+          </>
+        )}
+      </p>
     </div>
   );
 }

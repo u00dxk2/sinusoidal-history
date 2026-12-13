@@ -15,9 +15,9 @@ describe("sendLink", () => {
     expect(writeText).not.toHaveBeenCalled();
   });
 
-  it.each(["AbortError", "InvalidStateError"])("copies nothing on %s", async (name) => {
+  it.each(["AbortError", "InvalidStateError"])("on %s copies nothing and asks for the link to be shown", async (name) => {
     const writeText = vi.fn(async () => {});
-    expect(await sendLink(URL, { share: rejects(name), clipboard: { writeText } })).toBe("dismissed");
+    expect(await sendLink(URL, { share: rejects(name), clipboard: { writeText } })).toBe("show");
     expect(writeText).not.toHaveBeenCalled();
   });
 
@@ -30,8 +30,8 @@ describe("sendLink", () => {
   });
 
   it("never reports a copy that did not happen", async () => {
-    expect(await sendLink(URL, {})).toBe("failed");
-    expect(await sendLink(URL, { clipboard: { writeText: rejects("NotAllowedError") } })).toBe("failed");
+    expect(await sendLink(URL, {})).toBe("show");
+    expect(await sendLink(URL, { clipboard: { writeText: rejects("NotAllowedError") } })).toBe("show");
   });
 
   it("calls share as a method, as browsers require", async () => {

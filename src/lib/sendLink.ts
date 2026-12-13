@@ -3,14 +3,16 @@
  * outcome are in docs/claims/i113-round0-claims.md).
  *
  * - "shared": the share call resolved. It says nothing about delivery, so no words go with it.
- * - "dismissed": the reader closed the sheet, or one is already open. Nothing is copied.
  * - "copied": the clipboard write RESOLVED. Nothing else returns it.
- * - "failed": neither route worked, so the caller shows the link itself.
+ * - "show": neither happened, so the caller shows the link itself. That covers a closed sheet, a
+ *   sheet that is already open, an in-app browser with no share targets (it rejects with the same
+ *   AbortError as a reader closing the sheet, Codex r1 on 358db49), and a blocked clipboard. The
+ *   reasons cannot be told apart, so none is named and no press ends in silence.
  *
  * Only the URL is sent, never a title or text: the preview's words are the page's own metadata,
  * which src/lib/sentPreviews.test.ts pins.
  */
-export type SendOutcome = "shared" | "dismissed" | "copied" | "failed";
+export type SendOutcome = "shared" | "copied" | "show";
 
 export interface SenderLike {
   share?: (data: { url: string }) => Promise<void>;
@@ -23,10 +25,10 @@ export async function sendLink(url: string, nav: SenderLike): Promise<SendOutcom
       await nav.share({ url });
       return "shared";
     } catch (error) {
+      // The reader may have closed the sheet: never put something on their clipboard after that.
       const name = (error as { name?: string } | null)?.name;
-      // AbortError: the reader closed the sheet. InvalidStateError: a sheet is already open.
-      if (name === "AbortError" || name === "InvalidStateError") return "dismissed";
-      // Anything else (blocked by policy, an in-app browser): fall through to copying.
+      if (name === "AbortError" || name === "InvalidStateError") return "show";
+      // Anything else (blocked by policy): fall through to copying.
     }
   }
   try {
@@ -37,5 +39,5 @@ export async function sendLink(url: string, nav: SenderLike): Promise<SendOutcom
   } catch {
     // Blocked: the caller shows the link.
   }
-  return "failed";
+  return "show";
 }
