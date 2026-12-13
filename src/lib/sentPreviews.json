@@ -1,0 +1,52 @@
+{
+  "khaldun": {
+    "title": "Ibn Khaldun — dynastic cycle · 120-year period",
+    "description": "A 120-year sinusoid anchored to a 1789 peak, plotted against Deaths in conventional wars (Project Mars, log). The paired record is too short for this site's test.",
+    "card": "Ibn Khaldun — dynastic cycle — period 120 years, reference peak 1789. Does it hold up? Not testable on its paired record. Its paired record covers 1.8 of the 3.0 full periods this site requires before testing."
+  },
+  "kondratiev": {
+    "title": "Kondratiev wave · 54-year period",
+    "description": "A 54-year sinusoid anchored to a 1973 peak, plotted against US TFP growth (annual, unsmoothed). The paired record is too short for this site's test.",
+    "card": "Kondratiev wave — period 54 years, reference peak 1973. Does it hold up? Not testable on its paired record. Judged on US TFP growth (annual, unsmoothed): 1.4 of the 3.0 full periods this site requires before testing."
+  },
+  "huntington": {
+    "title": "Huntington — creedal passion · 60-year period",
+    "description": "A 60-year sinusoid anchored to a 1968 peak, plotted against US House Polarization (DW-NOMINATE). The paired record is too short for this site's test.",
+    "card": "Huntington — creedal passion — period 60 years, reference peak 1968. Does it hold up? Not testable on its paired record. Its paired record covers 2.4 of the 3.0 full periods this site requires before testing."
+  },
+  "schlesinger_jr": {
+    "title": "Schlesinger Jr. — liberal/conservative cycle · 30-year period",
+    "description": "A 30-year sinusoid anchored to a 1970 peak, plotted against US Policy Mood (Stimson). The paired record is too short for this site's test.",
+    "card": "Schlesinger Jr. — liberal/conservative cycle — period 30 years, reference peak 1970. Does it hold up? Not testable on its paired record. Its paired record covers 2.4 of the 3.0 full periods this site requires before testing."
+  },
+  "perez": {
+    "title": "Carlota Perez — techno-economic paradigm · 55-year period",
+    "description": "A 55-year sinusoid anchored to a 2000 peak, plotted against US Technology-Diffusion Intensity (HATCH). The paired record is too short for this site's test.",
+    "card": "Carlota Perez — techno-economic paradigm — period 55 years, reference peak 2000. Does it hold up? Not testable on its paired record. Its paired record covers 2.9 of the 3.0 full periods this site requires before testing."
+  },
+  "turchin": {
+    "title": "Does Turchin's secular cycle hold up? The theory against the record",
+    "description": "Does Turchin's secular cycle hold up? Not testable on its paired record. Judged on US top 1% wealth share (1913 onward): 0.7 of the 3.0 full periods this site requires before testing.",
+    "card": "Peter Turchin — secular cycles — period 150 years, reference peak 2020. Does it hold up? Not testable on its paired record. Judged on US top 1% wealth share (1913 onward): 0.7 of the 3.0 full periods this site requires before testing."
+  },
+  "dalio": {
+    "title": "Is Ray Dalio's Big Cycle peaking? The theory against the record",
+    "description": "Is Ray Dalio's Big Cycle peaking? Not testable on its paired record. Its paired record covers 2.0 of the 3.0 full periods this site requires before testing.",
+    "card": "Ray Dalio — Big Cycle — period 75 years, reference peak 1950. Does it hold up? Not testable on its paired record. Its paired record covers 2.0 of the 3.0 full periods this site requires before testing."
+  },
+  "strauss_howe": {
+    "title": "Are we in the Fourth Turning? The theory against the record",
+    "description": "Are we in the Fourth Turning? Not testable on its paired record. Its paired record covers 2.8 of the 3.0 full periods this site requires before testing.",
+    "card": "Strauss-Howe — saeculum — period 84 years, reference peak 1955. Does it hold up? Not testable on its paired record. Its paired record covers 2.8 of the 3.0 full periods this site requires before testing."
+  },
+  "modelski": {
+    "title": "Modelski — long cycle of world leadership · 110-year period",
+    "description": "A 110-year sinusoid anchored to a 1945 peak, plotted against Leading Economy's Share of World GDP. The paired record is too short for this site's test.",
+    "card": "Modelski — long cycle of world leadership — period 110 years, reference peak 1945. Does it hold up? Not testable on its paired record. Its paired record covers 1.4 of the 3.0 full periods this site requires before testing."
+  },
+  "turchin_fathers_sons": {
+    "title": "Turchin (50y) — fathers-and-sons cycle · 50-year period",
+    "description": "A 50-year sinusoid anchored to a 1970 peak, with no paired data series in this version.",
+    "card": "Turchin (50y) — fathers-and-sons cycle — period 50 years, reference peak 1970. Does it hold up? No paired data series. This site pairs no data series with this cycle, so it gives the cycle no verdict."
+  }
+}

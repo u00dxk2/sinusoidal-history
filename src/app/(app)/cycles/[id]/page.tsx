@@ -26,6 +26,7 @@ import {
   troughYearsInRange,
 } from "@/lib/cycleRoutes";
 import { CopyAttribution, FigureDownloads } from "@/components/ReusePacket";
+import SendCycle from "@/components/SendCycle";
 import WorkedExample from "@/components/WorkedExample";
 import FigureScroller from "@/components/FigureScroller";
 import CurveFigure from "@/components/CycleCurveFigure";
@@ -423,6 +424,14 @@ export default async function CyclePage({ params }: Params) {
           )}
         </section>
       )}
+
+      {/* After the answer on all ten pages (on a claim page also after its reasons and curve), so
+          nothing above the verdict moves (check-entry-folds). I-113. */}
+      <SendCycle
+        cycleId={cycle.id}
+        url={`${SITE_URL}${cycleRoutePath(cycle)}`}
+        className="mt-4 sm:mt-6"
+      />
 
       <p className="mt-4 max-[360px]:mt-3 sm:mt-6 text-[15px] leading-[1.55] sm:text-[17px] sm:leading-[1.6] text-ink/85">
         {cycle.short_description}

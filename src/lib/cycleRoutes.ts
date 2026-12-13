@@ -164,7 +164,10 @@ function spectralMetaClause(cycle: Cycle): string {
   if (!verdict) return "";
   switch (verdict.state) {
     case "INSUFFICIENT_DATA":
-      return " The paired record is too short to test the period.";
+      // "this site's test", never a bare "too short to test": the 3.0-period floor is this site's
+      // rule, and a link preview travels without the page's caveats (I-113; holdsUp.ts says the
+      // same of the card).
+      return " The paired record is too short for this site's test.";
     case "NO_SIGNIFICANT_TARGET_POWER":
       return " The spectral test finds no significant power at that period.";
     case "MODEL_SENSITIVE":

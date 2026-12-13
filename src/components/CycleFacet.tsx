@@ -11,6 +11,7 @@ import { periodSideOutside, pointsSideOutside } from "@/lib/cycleMath";
 import { facetOutsideWords, outsideWindowWords } from "@/lib/overviewReading";
 import { normalizeSeries, pearsonCorrelation } from "@/lib/seriesMath";
 import { peakYearValueText, periodValueText } from "@/lib/sliderValueText";
+import { SITE_URL } from "@/lib/siteConfig";
 import { useCsvSeries } from "@/lib/useCsvSeries";
 import {
   useCycleValues,
@@ -18,6 +19,7 @@ import {
   useVisibleData,
   useContainerWidth,
 } from "@/lib/hooks";
+import SendCycle from "@/components/SendCycle";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 
@@ -136,6 +138,18 @@ export default function CycleFacet({
           cycle={effective}
           newTab={readOnly}
           compact={mode !== "expanded"}
+        />
+      )}
+
+      {/* Right under the answer, and outside the `series` gate below, so the unpaired cycle has it
+          too (I-113). Never in an embed: its mode is never "expanded". */}
+      {mode === "expanded" && !readOnly && (
+        <SendCycle
+          key={cycle.id}
+          cycleId={cycle.id}
+          url={`${SITE_URL}${cycleRoutePath(cycle)}`}
+          changed={overridden}
+          className="mt-1 mb-1"
         />
       )}
 
