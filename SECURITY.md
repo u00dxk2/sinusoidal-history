@@ -39,8 +39,8 @@ Scope: this repository and `sinusoidalhistory.com`. Out of scope: the hosting pr
   carry secret-shaped content; it is installed by `npm install`, so a clone that never
   ran it has no hook.
 - **Dependabot alerts** are enabled.
-- **Inline JSON-LD is escaped** through one helper (`src/lib/jsonLdHtml.ts`), used by both
-  pages that emit it (`/cycles` and `/cycles/<slug>`). The helper is unit-tested; no automated check yet stops a new
+- **Inline JSON-LD is escaped** through one helper (`src/lib/jsonLdHtml.ts`), used by the three
+  pages that emit it (`/`, `/cycles` and `/cycles/<slug>`). The helper is unit-tested; no automated check yet stops a new
   page from bypassing it.
 
 ## Known gaps, stated plainly

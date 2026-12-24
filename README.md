@@ -68,7 +68,8 @@ history before that (Phases 8 to 15) is in `docs/archive/status-history.md`.
 - Tailwind CSS v4 + shadcn/ui (Tabs, Slider, Tooltip) on
   Radix UI primitives
 - D3 for the viz (`d3-scale`, `d3-shape`, `d3-selection`, `d3-brush`)
-- Fraunces variable serif for editorial typography
+- Self-hosted IBM Plex Serif and IBM Plex Sans Condensed (`src/fonts/`) on the live design pass;
+  Fraunces, Geist and Geist Mono (`next/font/google`) are still loaded
 - `papaparse` for CSV ingestion
 - `nuqs` for URL-state
 - `html-to-image` for poster PNG export

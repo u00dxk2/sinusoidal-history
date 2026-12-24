@@ -13,8 +13,10 @@ journey-walk); update when a surface is added or a flow's steps change.
    map — which is a finding by this document's own rule. It is also the step
    with the best evidence behind it: the first GSC window recorded 59
    impressions and 0 clicks at average position 16 (orchestrator read of
-   David's screenshots, card ef5842ec). Everything below step 1 is currently
-   downstream of a step that converts at zero. Owned by the root layout's
+   David's screenshots, card ef5842ec). A read on
+   2026-12-23, from 2026-11-05 on, showed 3 clicks (two on `/`) and 165
+   impressions; its newest days were still incomplete (`scripts/gsc-read.mjs`,
+   W-005). Owned by the root layout's
    title template, each route's `metadata`, and `cycleMetaDescription()`;
    guarded by `src/lib/siteConfig.test.ts`.
 1. Land on `/` cold (organic / LLM-crawler referral / skylarkcreations.com link).
@@ -35,15 +37,11 @@ journey-walk); update when a surface is added or a flow's steps change.
    screen (since 2026-09-22; 1 of 10 before, 6 of 10 at 360x560). The rows are
    a figure, not controls — a 24px row cannot meet the 44px tap floor — which
    is why the dek no longer says "tap a row". **Desktop (≥640px):** masthead,
-   H1, dek, tabs (Facets default; Overlay; Calibrate), and the first facet
-   charts. Until 2026-09-21 the summary panel (then "State of the cycles", now
+   H1, dek, the range strip (above the tabs since 2026-10-25, I-066), tabs
+   (Facets default; Overlay; Calibrate), and the first facet charts. Until 2026-09-21 the summary panel (then "State of the cycles", now
    the verdict panel) and the editor's note came first, and the first curve sat at 1381px on a 390x664 phone and
    1113px on a 1440x900 desktop — below the fold at both.
-3. Scroll: (phone: glance figure →) range strip, directly under the chart it
-   zooms since I-066 → tabs → ten facet charts → shared time axis → editor's
-   note → verdict panel (`NowSummaryPanel`; "State of the cycles" until I-061,
-   with no reading of the present since) → closing note (methods link +
-   spectral-headline sentence).
+3. Scroll.
 4. Focus a cycle: summary-row select (scrolls to the facet since 2026-08-24)
    or facet-title click. Focused facet = expanded chart + axis + rationale +
    caveat + **Full page →** + CALIBRATE: two sliders (reference peak year,

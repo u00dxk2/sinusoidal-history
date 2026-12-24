@@ -4,17 +4,18 @@ repoPath: C:\dev\skylark\sinusoidal-cycles
 liveUrl: https://sinusoidalhistory.com
 reportPath: docs/daily/<MT-date>-prelaunch.md
 primerPath: docs/cold-starts/<MT-date>.md
-primerOffset: +1
+primerOffset: 0
 ---
 
 <!-- primer convention, declared 2026-09-16 because check-next-primer-exists.mjs read
      this lane as UNRESOLVABLE (no PRIMER_CONVENTIONS row, no primary cold-starts entry
-     in REPORT_CONFIGS): the primer written at tonight's close is named for TOMORROW's
-     MT date, i.e. offset = filename date − write date = +1. Evidence: the section
-     inside docs/cold-starts/archive/2026-09-09.md is headed "Session close-out — 03:30Z
-     (2026-09-08 ~21:30 MT)", so that file was written the evening before its own
-     filename date. The fleet registry row lives in skylark-site and is the
-     orchestrator's to add; this declaration is the lane-side half. -->
+     in REPORT_CONFIGS). Corrected 2026-12-23: a primer is named for the MT date it is
+     WRITTEN, and its "First action" section is headed with the next day's date, i.e.
+     offset = filename date − write date = 0. Evidence: docs/cold-starts/2026-12-13.md was
+     closed on 12-13 and its first action is headed 2026-12-14. Files dated up to
+     2026-09-29 were named for the next day (docs/cold-starts/archive/2026-09-09.md was
+     written 09-08), which is what the old value, +1, recorded; the 2026-09-30 file was begun
+     on 09-29 and closed on 09-30. No script in this repo reads this key. -->
 
 
 # Daily config — sinusoidal-cycles (Sinusoidal History)
@@ -109,8 +110,8 @@ are Pacific time, so label ship dates in MT and say which bucket a ship day fell
 
 **Tier-2, monthly coverage check: `scripts/crawl-read.mjs`.** It reads Render's HTTP
 request logs and answers who *crawls* the site; it can never see impressions, queries,
-position or clicks. Nothing is instrumented in the app (no client script, no cookie,
-no consent surface) and that is deliberate.
+position or clicks. It does not see page loads by people as such; that is the
+page-view counter below.
 
 ```powershell
 $env:RENDER_API_KEY = [System.Environment]::GetEnvironmentVariable('RENDER_API_KEY','User')
@@ -130,12 +131,24 @@ Two standing cautions on its output:
   `Googlebot` / `Google-Extended` branches, and the buckets sum to the raw line
   count. Cite that positive control when the zero rides a claim.
 
+**The page-view counter (since the 2026-12-06 deploy).** Cookie-free PostHog, project 454749,
+app `sinusoidal-cycles`: `$pageview` and `$pageleave` only (`src/lib/analytics.ts`; AGENTS.md
+has the rules for scripts that load production). Read it with skylark-site's
+`scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749`. Two cautions:
+
+- **A query-only change sends no `$pageview`.** The counter's `history_change` mode counts path
+  changes only, so a zoom (`?range=`) or an opened cycle (`?focus=`) on the home page sends
+  nothing when it happens (read 2026-12-23, I-110).
+- **An unlabelled row is not proof of a person.** Between 03:17 and 11:17 UTC on 2026-12-19,
+  eight loads of one URL arrived 68 to 69 minutes apart from rotating systems, none with a page-leave.
+
 ## The two leading product numbers (declared 2026-09-25, I-004)
 
 Both are **secondary to the organic-clicks north star, not a replacement for it.** They
-exist because the site carries no analytics, so the only product quality this lane can
-measure before a human arrives is whether the arriving reader gets the page's answer
-without scrolling. Both are read at **390x664**, the real visible area of an iPhone 14 in
+were chosen when the site carried no analytics. The page-view counter now counts some
+arrivals (not `/embed`, not browsers that report themselves automated, not readers who send Do
+Not Track or Global Privacy Control), but it cannot see comprehension. So these two still measure
+the page itself: whether it puts its answer on the first screen. Both are read at **390x664**, the real visible area of an iPhone 14 in
 Safari (`scripts/measure-fold.mjs` explains why not 844).
 
 1. **Entry-page legs that answer on the first screen, out of the roster walked.** The
@@ -147,7 +160,11 @@ Safari (`scripts/measure-fold.mjs` explains why not 844).
    node scripts/check-entry-folds.mjs
    ```
 
-   **Current value: 13 of 13** — production, 2026-09-25 ~8:20 AM MT, after `27ec7df`.
+   **Latest value on record: 13 of 13 at 390x664, 360x560 and 320x568** — production,
+   2026-12-13, on 2c29f363 (I-113's notes). The spare-pixel figures below are the 2026-09-25/26
+   readings, kept as history: the design pass moved them (`docs/SCREENS.md` has later ones).
+
+   **2026-09-25: 13 of 13** — production, ~8:20 AM MT, after `27ec7df`.
    The first run, before `5838ca8`, read 11 of 13 (`/cycles/turchin` cut 37px,
    `/cycles/turchin-fathers-sons` had no answer). Thinnest leg at 390x664: `/`, 72px.
 
@@ -163,13 +180,13 @@ Safari (`scripts/measure-fold.mjs` explains why not 844).
    so the last row clearing the fold means all ten do; the `/` leg above measures the
    last row (`[data-overview-id="turchin_fathers_sons"] svg`).
 
-   **Current value: 10 of 10** — the same 2026-09-25 production run, 72px spare. It was
+   **10 of 10** in the 2026-09-25 production run, 72px spare; the `/` leg read OK again on 2026-12-13. It was
    1 of 10 before `57ca745` (2026-09-22); 320x568 and 360x560 fit since `be29b3a`
    (2026-09-24, 12px and 4px spare).
 
 ## Prose invariants that will silently break
 
-See `AGENTS.md` for the full set. The two that catch people:
+See `AGENTS.md` for the full set. The three that catch people:
 
 - The three prose pages have plain-markdown mirrors (`public/about.md`,
   `methods.md`, `colophon.md`) — **edit both sides in the same commit.**
