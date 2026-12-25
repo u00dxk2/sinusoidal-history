@@ -48,8 +48,8 @@ describe("glanceCaption", () => {
   });
 
   it("falls back to the claim-free caption when the verdict line has nothing to state", () => {
-    expect(glanceCaption(null, false)).toBe("Theory shapes, not findings");
-    expect(glanceCaption(null, true)).toBe("Theory shapes, not findings");
+    expect(glanceCaption(null, false)).toBe("Drawn shapes, not findings");
+    expect(glanceCaption(null, true)).toBe("Drawn shapes, not findings");
   });
 
   it("fits the measured one-line budget at 320px in every state", () => {
@@ -253,8 +253,8 @@ describe("a calibrated chart (I-078)", () => {
   });
 
   it("the caption drops its verdict on a changed period, and keeps it for a moved peak", () => {
-    expect(glanceCaption(glanceVerdictLine(periodOnly), peaksMoved(cycles, periodOnly))).toBe("Theory shapes, not findings");
-    expect(glanceCaption(glanceVerdictLine(both), peaksMoved(cycles, both))).toBe("Theory shapes, not findings");
+    expect(glanceCaption(glanceVerdictLine(periodOnly), peaksMoved(cycles, periodOnly))).toBe("Drawn shapes, not findings");
+    expect(glanceCaption(glanceVerdictLine(both), peaksMoved(cycles, both))).toBe("Drawn shapes, not findings");
     expect(glanceCaption(glanceVerdictLine(peakOnly), peaksMoved(cycles, peakOnly))).toBe("Peaks chosen · no cycle confirmed");
     expect(glanceCaption(glanceVerdictLine(reset), peaksMoved(cycles, reset))).toBe("Site's peaks · no cycle confirmed");
   });
@@ -293,7 +293,7 @@ describe("a calibrated chart (I-078)", () => {
     expect(stored).toContain(">Site's peaks · no cycle confirmed<");
     expect(stored).toContain(`>${glanceVerdictLine(cycles)}<`);
     const changed = render(periodOnly, false);
-    expect(changed).toContain(">Theory shapes, not findings<");
+    expect(changed).toContain(">Drawn shapes, not findings<");
     expect(changed).toContain(`>${GLANCE_VERDICT_CALIBRATED}<`);
     expect(changed).toContain("Not testable on its paired record at this site's 55-year period.");
     const moved = render(peakOnly, true);

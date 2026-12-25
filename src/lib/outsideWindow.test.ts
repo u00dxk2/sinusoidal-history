@@ -152,11 +152,11 @@ describe("pointsSideOutside", () => {
 describe("facetOutsideWords", () => {
   it("names the missing line on a paired card, so it is never false beside a drawn one", () => {
     expect(facetOutsideWords("after", null, true)).toEqual({
-      words: "theory: none drawn in these years →",
+      words: "wave: none drawn in these years →",
       side: "after",
     });
     expect(facetOutsideWords("after", "after", true)).toEqual({
-      words: "theory and data: none drawn in these years →",
+      words: "wave and data: none drawn in these years →",
       side: "after",
     });
     expect(facetOutsideWords(null, "before", true)).toEqual({
@@ -167,7 +167,7 @@ describe("facetOutsideWords", () => {
 
   it("gives no arrow when theory and data are missing on different sides", () => {
     expect(facetOutsideWords("after", "before", true)).toEqual({
-      words: "theory and data: none drawn in these years",
+      words: "wave and data: none drawn in these years",
       side: null,
     });
   });
@@ -185,13 +185,13 @@ describe("facetOutsideWords", () => {
       pointsSideOutside(seriesYears("schlesinger_jr"), 1801, 1951),
       true,
     );
-    expect(s?.words).toBe("theory and data: none drawn in these years →");
+    expect(s?.words).toBe("wave and data: none drawn in these years →");
     const p = facetOutsideWords(
       periodSideOutside(byId("perez"), 1801, 1951, YEAR),
       pointsSideOutside(seriesYears("perez"), 1801, 1951),
       true,
     );
-    expect(p?.words).toBe("theory: none drawn in these years →");
+    expect(p?.words).toBe("wave: none drawn in these years →");
   });
 
   it("follows a calibrated cycle, not the stored one", () => {
@@ -213,9 +213,11 @@ describe("facetOutsideWords", () => {
       ),
     );
     all.push(namedOutsideWords("Schlesinger Jr.", "after"), namedOutsideWords("Ibn Khaldun", "before"));
-    // The overlay line names the THEORY: Perez's HATCH line is drawn beside it (Codex r1).
-    expect(namedOutsideWords("Carlota Perez", "after")).toBe("Carlota Perez theory: none drawn in these years →");
-    expect(namedOutsideWords("Ibn Khaldun", "before")).toBe("← Ibn Khaldun theory: none drawn in these years");
+    // The overlay line names the CURVE: Perez's HATCH line is drawn beside it (Codex r1).
+    expect(namedOutsideWords("Carlota Perez", "after")).toBe("Carlota Perez curve: none drawn in these years →");
+    expect(namedOutsideWords("Ibn Khaldun", "before")).toBe("← Ibn Khaldun curve: none drawn in these years");
+    // "curve", not "wave": the overlay passes cycleTheorist(), and one of those names is "Kondratiev wave".
+    expect(namedOutsideWords("Kondratiev wave", "after")).toBe("Kondratiev wave curve: none drawn in these years →");
     for (const words of all) {
       expect(words).not.toMatch(/\d/);
       for (const w of ["now", "today", "present", "rising", "peaking", "falling", "troughing"])
@@ -249,7 +251,7 @@ describe("the facet card and the overlay wire the word in (source check)", () =>
     expect(overlay).toMatch(/effectiveCycles\s*\.filter\(\(c\) => activeCycleIds\.has\(c\.id\)\)/);
     expect(overlay).toContain("periodSideOutside(c, startYear, endYear, currentYear)");
     expect(overlay).toMatch(/>\s*\{namedOutsideWords\(cycleTheorist\(r\.cycle\), side\)\}\s*<\/text>/);
-    expect(overlay).toContain("No theory curve drawn in these years:");
+    expect(overlay).toContain("No curve drawn in these years:");
   });
 
   it("each Data chip judges its loaded, active series and shows the glance word (I-081)", () => {

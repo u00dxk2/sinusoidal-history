@@ -8,7 +8,7 @@ import type { Cycle, DataSeries } from "@/data/types";
 import { cycleRoutePath } from "@/lib/cycleRoutes";
 import { holdsUpCard, shownDetail, shownHeadline } from "@/lib/holdsUp";
 import { periodSideOutside, pointsSideOutside } from "@/lib/cycleMath";
-import { facetOutsideWords, outsideWindowWords } from "@/lib/overviewReading";
+import { WAVE_LEGEND, facetOutsideWords, outsideWindowWords } from "@/lib/overviewReading";
 import { normalizeSeries, pearsonCorrelation } from "@/lib/seriesMath";
 import { peakYearValueText, periodValueText } from "@/lib/sliderValueText";
 import { SITE_URL } from "@/lib/siteConfig";
@@ -421,7 +421,9 @@ function FacetLegend({
           className="block w-3.5 h-[2px] rounded-full"
           style={{ backgroundColor: cycle.color }}
         />
-        <span>theory</span>
+        {/* Not "theory": the wave is this site's drawing (cycles.json rationales; the words match
+            cardCurve.ts). "wave" is the word facetOutsideWords uses for this line. */}
+        <span>{WAVE_LEGEND}</span>
       </span>
       <span className="text-ink-soft/35">·</span>
       <span className="inline-flex items-center gap-1.5">

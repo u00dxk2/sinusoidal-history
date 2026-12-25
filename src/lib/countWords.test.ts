@@ -53,14 +53,14 @@ describe("the count surfaces derive from the data", () => {
     expect(cycles.length).toBe(10);
     expect(dataSeries.length).toBe(9);
     expect(posterStandfirst(cycles.length)).toBe(
-      "Ten long-wave cycles of history, each calibrated to a single documented peak. Drawn together to ask whose curve fits whose century — and where every cycle's reach exceeds its grasp.",
+      "Ten long-wave cycles of history, each drawn around a single peak year, some of those years chosen by this site. Drawn together to ask whose curve fits whose century — and where every cycle's reach exceeds its grasp.",
     );
     expect(homeDek(cycles.length, dataSeries.length)).toContain(
       "nine of the ten carry a paired empirical series for stress-testing.",
     );
     // I-065: a period that would run past today is cut there, so it is "at most" one period.
     expect(homeDek(cycles.length, dataSeries.length)).toContain(
-      "each drawn as at most one period of a pure sinusoid around one documented peak, cut at today;",
+      "each drawn as at most one period of a pure sinusoid around one peak year, cut at today;",
     );
     expect(cyclesIndexTitle(cycles.length)).toBe("The ten cycles");
   });

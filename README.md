@@ -4,8 +4,8 @@ An interactive editorial chart-room overlaying ten named long-wave cycles
 of history — Khaldun, Kondratiev, Huntington, Schlesinger Jr., Perez, Turchin
 (secular and fathers-and-sons), Dalio, Strauss-Howe, Modelski — on a shared
 1600–2050 time axis. Each cycle is drawn as one period of a
-unit-amplitude sinusoid centred on a single explicitly documented reference
-peak, stopping at the present, and nine of the ten are paired with a real long-run empirical data
+unit-amplitude sinusoid centred on one reference peak
+year, stopping at the present, and nine of the ten are paired with a real long-run empirical data
 series for stress-testing.
 
 **Live:** https://sinusoidalhistory.com

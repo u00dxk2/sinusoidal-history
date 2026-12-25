@@ -319,7 +319,7 @@ describe("I-080 row 1: no surface calls a period the theory's own or stated peri
 
   it("the colophon names the period's provenance, on both mirrors", () => {
     // Codex r1: "for some … for others" is non-exhaustive on purpose; no held line classifies Khaldun's 120.
-    const s = "Each cycle is a single sinusoid built from one period per theory (for some theories the theorist's own figure, for others the midpoint of a stated range or a value this site derived) and one explicitly documented peak.";
+    const s = "Each cycle is a single sinusoid built from one period per theory (for some theories the theorist's own figure, for others the midpoint of a stated range or a value this site derived) and one peak year, in some cases chosen by this site.";
     expect(flat(surfaces["colophon.md"])).toContain(s);
     expect(flat(surfaces["colophon/page.tsx"])).toContain(s);
   });

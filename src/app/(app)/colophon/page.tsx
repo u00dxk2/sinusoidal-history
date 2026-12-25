@@ -77,7 +77,7 @@ export default function Colophon() {
           Each cycle is a single sinusoid built from one period per theory
           (for some theories the theorist&apos;s own figure, for others the
           midpoint of a stated range or a value this site derived) and one
-          explicitly documented peak. That&apos;s deliberately
+          peak year, in some cases chosen by this site. That&apos;s deliberately
           naïve. The cycles aren&apos;t real with more fidelity than that, and
           the simple math keeps the calibration drawer doing the most
           consequential work - move the peak year, watch the correlation move.

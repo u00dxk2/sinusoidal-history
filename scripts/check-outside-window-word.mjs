@@ -81,8 +81,8 @@ const arrow = (w, side) => (side === "after" ? `${w} →` : side === "before" ? 
 /** The words a facet card should carry; null when it should carry none. */
 export function expectedFacetWord(theory, data, paired, collapsed) {
   if (collapsed || !paired) return theory ? arrow(NONE, theory) : null;
-  if (theory && data) return theory === data ? arrow(`theory and data: ${NONE}`, theory) : `theory and data: ${NONE}`;
-  if (theory) return arrow(`theory: ${NONE}`, theory);
+  if (theory && data) return theory === data ? arrow(`wave and data: ${NONE}`, theory) : `wave and data: ${NONE}`;
+  if (theory) return arrow(`wave: ${NONE}`, theory);
   if (data) return arrow(`data: ${NONE}`, data);
   return null;
 }
@@ -267,7 +267,7 @@ async function run(origin) {
         }
         for (const [cy, side] of want) {
           judged++;
-          const exp = arrow(`${cy.name.split("—")[0].trim()} theory: ${NONE}`, side);
+          const exp = arrow(`${cy.name.split("—")[0].trim()} curve: ${NONE}`, side);
           if (!got.has(cy.id)) defects.push(`blank-without-word ${cy.id} (expected "${exp}")`);
           else if (got.get(cy.id) !== exp) defects.push(`wrong-word ${cy.id} (got "${got.get(cy.id)}", expected "${exp}")`);
         }
@@ -328,21 +328,21 @@ function selftest() {
     ["the right chip word passes", judgeChip({ word: "none drawn in these years →", lineDrawn: false }, "after") === null],
     ["a drawn series with no word passes", judgeChip({ word: null, lineDrawn: true }, null) === null],
     ["no points is not judged", dataSide([], 1801, 1951) === null],
-    ["paired, both missing, one side", expectedFacetWord("after", "after", true, false) === "theory and data: none drawn in these years →"],
-    ["paired, theory missing only", expectedFacetWord("after", null, true, false) === "theory: none drawn in these years →"],
+    ["paired, both missing, one side", expectedFacetWord("after", "after", true, false) === "wave and data: none drawn in these years →"],
+    ["paired, theory missing only", expectedFacetWord("after", null, true, false) === "wave: none drawn in these years →"],
     ["collapsed uses the glance word", expectedFacetWord("before", "after", true, true) === "← none drawn in these years"],
     ["all drawn: no word", expectedFacetWord(null, null, true, false) === null],
     // The red arms: the production state before I-074, and a word left on a drawn card.
-    ["a blank card with no word is a defect", judgeCard({ theoryBlank: true, words: [] }, "theory: none drawn in these years →")?.kind === "blank-without-word"],
+    ["a blank card with no word is a defect", judgeCard({ theoryBlank: true, words: [] }, "wave: none drawn in these years →")?.kind === "blank-without-word"],
     ["a blank card with no word and no oracle word is still a defect", judgeCard({ theoryBlank: true, words: [] }, null)?.kind === "blank-without-word"],
     ["a word on a drawn card is a defect", judgeCard({ theoryBlank: false, words: ["none drawn in these years →"] }, null)?.kind === "word-on-drawn"],
-    ["a bare word beside a drawn data line is the wrong word", judgeCard({ theoryBlank: true, words: ["none drawn in these years →"] }, "theory: none drawn in these years →")?.kind === "wrong-word"],
-    ["the right word passes", judgeCard({ theoryBlank: true, words: ["theory: none drawn in these years →"] }, "theory: none drawn in these years →") === null],
+    ["a bare word beside a drawn data line is the wrong word", judgeCard({ theoryBlank: true, words: ["none drawn in these years →"] }, "wave: none drawn in these years →")?.kind === "wrong-word"],
+    ["the right word passes", judgeCard({ theoryBlank: true, words: ["wave: none drawn in these years →"] }, "wave: none drawn in these years →") === null],
     // Codex r1 red arms: the right word beside a line the page drew, or a line it left blank.
-    ["the right word beside a drawn theory curve is a defect", judgeCard({ theoryBlank: false, words: ["theory: none drawn in these years →"] }, "theory: none drawn in these years →", { theory: "after" })?.kind === "line-drawn-against-oracle"],
+    ["the right word beside a drawn theory curve is a defect", judgeCard({ theoryBlank: false, words: ["wave: none drawn in these years →"] }, "wave: none drawn in these years →", { theory: "after" })?.kind === "line-drawn-against-oracle"],
     ["a data word beside a drawn data line is a defect", judgeCard({ theoryBlank: false, dataBlank: false, words: ["data: none drawn in these years →"] }, "data: none drawn in these years →", { theory: null, data: "after" })?.kind === "line-drawn-against-oracle"],
     ["a blank data line the oracle says is drawn is a defect", judgeCard({ theoryBlank: false, dataBlank: true, words: [] }, null, { theory: null, data: null })?.kind === "line-blank-against-oracle"],
-    ["lines and word as the oracle says pass", judgeCard({ theoryBlank: true, dataBlank: true, words: ["theory and data: none drawn in these years →"] }, "theory and data: none drawn in these years →", { theory: "after", data: "after" }) === null],
+    ["lines and word as the oracle says pass", judgeCard({ theoryBlank: true, dataBlank: true, words: ["wave and data: none drawn in these years →"] }, "wave and data: none drawn in these years →", { theory: "after", data: "after" }) === null],
     ["a lone move draws no line", !drawsLine("M10,20Z") && !drawsLine("") && drawsLine("M10,20L30,40")],
     ["a non-finite coordinate draws no line (Codex r2)", !drawsLine("M10,NaNZ") && !drawsLine("M10,20L30,NaN") && !drawsLine("M0,0LInfinity,1")],
     ["ink-soft at 65% on paper fails 4.5:1", contrast(blend([0x4a, 0x4a, 0x48], [0xfa, 0xfa, 0xf6], 0.65), [0xfa, 0xfa, 0xf6]) < 4.5],

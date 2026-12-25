@@ -40,12 +40,12 @@ export function ogMainStandfirst(cycleCount: number): string {
 
 /** The poster's editorial standfirst. */
 export function posterStandfirst(cycleCount: number): string {
-  return `${countWord(cycleCount)} long-wave cycles of history, each calibrated to a single documented peak. Drawn together to ask whose curve fits whose century — and where every cycle's reach exceeds its grasp.`;
+  return `${countWord(cycleCount)} long-wave cycles of history, each drawn around a single peak year, some of those years chosen by this site. Drawn together to ask whose curve fits whose century — and where every cycle's reach exceeds its grasp.`;
 }
 
 /** The home page's desktop dek. */
 export function homeDek(cycleCount: number, pairedCount: number): string {
-  return `Khaldun, Kondratiev, Huntington, Schlesinger Jr., Perez, Turchin (twice), Dalio, Strauss-Howe, Modelski — on one 1600–2050 axis, each drawn as at most one period of a pure sinusoid around one documented peak, cut at today; ${countWordLower(pairedCount)} of the ${countWordLower(cycleCount)} carry a paired empirical series for stress-testing.`;
+  return `Khaldun, Kondratiev, Huntington, Schlesinger Jr., Perez, Turchin (twice), Dalio, Strauss-Howe, Modelski — on one 1600–2050 axis, each drawn as at most one period of a pure sinusoid around one peak year, cut at today; ${countWordLower(pairedCount)} of the ${countWordLower(cycleCount)} carry a paired empirical series for stress-testing.`;
 }
 
 /**

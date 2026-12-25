@@ -158,7 +158,7 @@ export default function CycleOverlay({
         // interpolates).
         aria-label={`Overlay of historical cycle theories and data series from ${startYear} to ${endYear}${
           outsideRows.length > 0
-            ? `. No theory curve drawn in these years: ${outsideRows.map((r) => cycleTheorist(r.cycle)).join(", ")}`
+            ? `. No curve drawn in these years: ${outsideRows.map((r) => cycleTheorist(r.cycle)).join(", ")}`
             : ""
         }`}
         width={width}

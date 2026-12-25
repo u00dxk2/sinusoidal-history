@@ -140,7 +140,7 @@ export function glanceCaption(verdictLine: string | null, moved: boolean): strin
   // caption is 33: 283.1px of the 288px box at 320 in this monospace face.
   // I-078 (Codex r2 on 885435a): with a changed period the caption, read first, would state a
   // verdict before the line below scopes it, so it drops the verdict like an empty line does.
-  if (!verdictLine || verdictLine === GLANCE_VERDICT_CALIBRATED) return "Theory shapes, not findings";
+  if (!verdictLine || verdictLine === GLANCE_VERDICT_CALIBRATED) return "Drawn shapes, not findings";
   return moved ? "Peaks chosen · no cycle confirmed" : "Site's peaks · no cycle confirmed";
 }
 
@@ -226,6 +226,13 @@ export function outsideWindowWords(side: "before" | "after"): string {
   return withArrow(NONE_DRAWN, side);
 }
 
+/**
+ * The facet legend's words for the sine curve. It read "theory" until 2026-12-25, and the curve is
+ * not one: the stored rationales say how this site built it (Dalio's joins two of his constructs,
+ * "this site's choice, not Dalio's"). True for a reader's moved peak too: the site still draws it.
+ */
+export const WAVE_LEGEND = "wave drawn by this site";
+
 const NONE_DRAWN = "none drawn in these years";
 
 function withArrow(words: string, side: "before" | "after"): string {
@@ -255,10 +262,10 @@ export function facetOutsideWords(
   });
   if (!paired) return theory ? arrowed(NONE_DRAWN, theory) : null;
   if (theory && data) {
-    const both = `theory and data: ${NONE_DRAWN}`;
+    const both = `wave and data: ${NONE_DRAWN}`;
     return theory === data ? arrowed(both, theory) : { words: both, side: null };
   }
-  if (theory) return arrowed(`theory: ${NONE_DRAWN}`, theory);
+  if (theory) return arrowed(`wave: ${NONE_DRAWN}`, theory);
   if (data) return arrowed(`data: ${NONE_DRAWN}`, data);
   return null;
 }
@@ -266,12 +273,12 @@ export function facetOutsideWords(
 /**
  * One line of the desktop overlay's I-074 list: the overlay draws every cycle
  * on one plot, so the word has to name which one is missing, and that it is
- * the theory curve: the cycle's paired data line can be drawn beside it
+ * the wave, not the data: the cycle's paired data line can be drawn beside it
  * (Perez's HATCH at 1801–1951; Codex r1 and round 0). The overlay's data lines
  * are toggled separately: their word sits on each one's Data chip (I-081),
  * where the chip already names the series, so it is the glance rows' own
  * `outsideWindowWords`.
  */
 export function namedOutsideWords(name: string, side: "before" | "after"): string {
-  return withArrow(`${name} theory: ${NONE_DRAWN}`, side);
+  return withArrow(`${name} curve: ${NONE_DRAWN}`, side);
 }
