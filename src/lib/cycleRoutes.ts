@@ -223,7 +223,7 @@ function extremaInRange(
  * discoverable as data (the "<theory> data" query class) and not just prose.
  */
 /** A claim page's question and its answer, in the words src/lib/claimQuestion.ts builds. */
-export type ClaimAnswer = { question: string; description: string; text: string };
+export type ClaimAnswer = { question: string; answer: string; description: string; text: string };
 
 export function cycleJsonLd(cycle: Cycle, claim?: ClaimAnswer | null): Record<string, unknown> {
   const url = `${SITE_URL}${cycleRoutePath(cycle)}`;

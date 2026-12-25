@@ -162,6 +162,13 @@ Turchin's secular cycles are set out in a quantitative literature (Turchin & Nef
 
 Treat this tool as a way of making those judgments visible and comparable, not as evidence that any one cycle is real. See [methods](https://sinusoidalhistory.com/methods) for the data-side caveats and [colophon](https://sinusoidalhistory.com/colophon) for how the site was built.
 
+## Go straight to a question
+
+- [Is the Kondratiev wave real?](https://sinusoidalhistory.com/cycles/kondratiev)
+- [Does Turchin's secular cycle hold up?](https://sinusoidalhistory.com/cycles/turchin)
+- [Is Ray Dalio's Big Cycle peaking?](https://sinusoidalhistory.com/cycles/dalio)
+- [Are we in the Fourth Turning?](https://sinusoidalhistory.com/cycles/strauss-howe)
+
 ---
 
-*Last updated: 2026-11-08*
+*Last updated: 2026-12-24*

@@ -138,7 +138,7 @@ provenance.
 | `confidence_level`          | `"narrative"`, `"empirical-contested"`, `"empirical"`, or `"quantitative"`. |
 | `color`                     | Hex color for the curve and legend swatch.                     |
 | `caveat`                    | Optional inline caveat surfaced in the focused-facet view.     |
-| `question`                  | Optional. Makes the cycle's page a claim page that answers this question (Turchin, Dalio and Strauss-Howe today). |
+| `question`                  | Optional. Makes the cycle's page a claim page that answers this question (Kondratiev, Turchin, Dalio and Strauss-Howe today). |
 
 ### Data series — `src/data/series.json` + `public/data/*.csv`
 

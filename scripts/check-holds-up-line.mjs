@@ -345,7 +345,19 @@ for (const [w, h] of [[1280, 900], [390, 664]]) {
 //        <theorist>'s cycle. It is not a forecast, and not evidence for or against the cycle."
 // and the FAQ answer is "<headline>. <why> <not-evidence>". The /api/v1/state oracle went with the
 // API (it answers 410 now), and so did the recomputed-height leg, which judged the position.
-const CLAIM_THEORIST = { dalio: "Ray Dalio", strauss_howe: "Strauss-Howe", turchin: "Peter Turchin" };
+// 2026-12-24: each claim page opens on an answer written for its question, so the box's first <p>,
+// the descriptions and the FAQ answer read that sentence instead of "<headline>. <why>", and
+// #not-evidence is one sentence pair for every claim page. The answers are written out here by hand,
+// sharing no code with claimQuestion.ts; <span> comes from verdicts.json. A claim cycle missing here
+// REFUSES.
+const CLAIM_ANSWER = {
+  dalio: (span) => `Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans ${span}.`,
+  strauss_howe: (span) => `Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans ${span}.`,
+  turchin: () => "Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
+  kondratiev: (span) => `Unsettled: studies disagree, and our US record spans ${span}.`,
+};
+const notEvidence =
+  "The wave on this page is this site's drawing. It is not a forecast, and not evidence for or against the cycle.";
 for (const c of cycles.filter((x) => x.question)) {
   const slug = c.id.replace(/_/g, "-");
   for (const [w, h] of [[390, 664], [320, 568]]) {
@@ -357,19 +369,14 @@ for (const c of cycles.filter((x) => x.question)) {
       console.log(`UNREAD ${tag} — no stated claim-page rule for this cycle's verdict row; refusing`);
       continue;
     }
-    const theorist = CLAIM_THEORIST[c.id];
-    if (!theorist) {
+    const write = CLAIM_ANSWER[c.id];
+    if (!write) {
       unread++;
-      console.log(`UNREAD ${tag} — no hand-written theorist for this claim cycle; refusing`);
+      console.log(`UNREAD ${tag} — no hand-written answer for this claim cycle; refusing`);
       continue;
     }
-    // I-065 (2026-10-29): a period that has not ended is cut at today, and the box says so.
-    // Recomputed here from the period and peak, sharing no code with cycleMath.
-    const halfP = c.period_years / 2;
-    const cutNow = c.reference_peak_year + halfP > new Date().getUTCFullYear();
-    const notEvidence = cutNow
-      ? `This page draws a wave around the peak year this site uses for ${theorist}'s cycle, up to today. It is not a forecast, and not evidence for or against the cycle.`
-      : `This page draws one period of a wave around the peak year this site uses for ${theorist}'s cycle. It is not a forecast, and not evidence for or against the cycle.`;
+    const row = primary.find((x) => x.cycle_id === c.id);
+    const claimText = write(`${row.cycles_covered.toFixed(1)} of the 3.0 cycles our test needs`);
     const reasons = expectedReasons(c.id);
     if (!reasons) {
       unread++;
@@ -484,7 +491,7 @@ for (const c of cycles.filter((x) => x.question)) {
           notEvBottom: notEv ? notEv.getBoundingClientRect().bottom + scrollY : null,
         };
       });
-      const description = `${c.question} ${expected}. ${why}`;
+      const description = `${c.question} ${claimText}`;
       const faq = r.faqs.length === 1 ? r.faqs[0] : null;
       const checks = {
         h1: r.h1 === c.question,
@@ -495,8 +502,8 @@ for (const c of cycles.filter((x) => x.question)) {
           faq.mainEntity?.["@type"] === "Question" &&
           faq.mainEntity?.name === c.question &&
           faq.mainEntity?.acceptedAnswer?.["@type"] === "Answer" &&
-          faq.mainEntity?.acceptedAnswer?.text === `${expected}. ${why} ${notEvidence}`,
-        answer: r.answer === `${expected} — and that is the finding, not a dodge.`,
+          faq.mainEntity?.acceptedAnswer?.text === `${claimText} ${notEvidence}`,
+        answer: r.answer === claimText,
         "not evidence": r.notEv === notEvidence,
         "no position sentence (I-061)": !r.whereExists && !r.positionText,
         "not-evidence in box": r.boxed,

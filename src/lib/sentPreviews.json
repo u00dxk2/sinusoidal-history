@@ -5,8 +5,8 @@
     "card": "Ibn Khaldun — dynastic cycle — period 120 years, reference peak 1789. Does it hold up? Not testable on its paired record. Its paired record covers 1.8 of the 3.0 full periods this site requires before testing."
   },
   "kondratiev": {
-    "title": "Kondratiev wave · 54-year period",
-    "description": "A 54-year sinusoid anchored to a 1973 peak, plotted against US TFP growth (annual, unsmoothed). The paired record is too short for this site's test.",
+    "title": "Is the Kondratiev wave real? The theory against the record",
+    "description": "Is the Kondratiev wave real? Unsettled: studies disagree, and our US record spans 1.4 of the 3.0 cycles our test needs.",
     "card": "Kondratiev wave — period 54 years, reference peak 1973. Does it hold up? Not testable on its paired record. Judged on US TFP growth (annual, unsmoothed): 1.4 of the 3.0 full periods this site requires before testing."
   },
   "huntington": {
@@ -26,17 +26,17 @@
   },
   "turchin": {
     "title": "Does Turchin's secular cycle hold up? The theory against the record",
-    "description": "Does Turchin's secular cycle hold up? Not testable on its paired record. Judged on US top 1% wealth share (1913 onward): 0.7 of the 3.0 full periods this site requires before testing.",
+    "description": "Does Turchin's secular cycle hold up? Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
     "card": "Peter Turchin — secular cycles — period 150 years, reference peak 2020. Does it hold up? Not testable on its paired record. Judged on US top 1% wealth share (1913 onward): 0.7 of the 3.0 full periods this site requires before testing."
   },
   "dalio": {
     "title": "Is Ray Dalio's Big Cycle peaking? The theory against the record",
-    "description": "Is Ray Dalio's Big Cycle peaking? Not testable on its paired record. Its paired record covers 2.0 of the 3.0 full periods this site requires before testing.",
+    "description": "Is Ray Dalio's Big Cycle peaking? Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans 2.0 of the 3.0 cycles our test needs.",
     "card": "Ray Dalio — Big Cycle — period 75 years, reference peak 1950. Does it hold up? Not testable on its paired record. Its paired record covers 2.0 of the 3.0 full periods this site requires before testing."
   },
   "strauss_howe": {
     "title": "Are we in the Fourth Turning? The theory against the record",
-    "description": "Are we in the Fourth Turning? Not testable on its paired record. Its paired record covers 2.8 of the 3.0 full periods this site requires before testing.",
+    "description": "Are we in the Fourth Turning? Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans 2.8 of the 3.0 cycles our test needs.",
     "card": "Strauss-Howe — saeculum — period 84 years, reference peak 1955. Does it hold up? Not testable on its paired record. Its paired record covers 2.8 of the 3.0 full periods this site requires before testing."
   },
   "modelski": {

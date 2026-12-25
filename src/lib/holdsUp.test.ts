@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import CyclePage, { generateMetadata } from "@/app/(app)/cycles/[id]/page";
 import { cycles } from "@/data/cycles";
+import { claimAnswer } from "@/lib/claimQuestion";
 import { cycleSlug, seriesForCycle } from "@/lib/cycleRoutes";
 import { metadata as cyclesMetadata } from "@/app/(app)/cycles/page";
 import {
@@ -55,7 +56,9 @@ describe("I-032: the share card carries the page's verdict", () => {
     // headline with a full stop under the design-pass flag (page.tsx dpEmpty), so either joint
     // passes there; the nine paired boxes keep the dash in both variants (I-078, 2026-11-19).
     // Whole sentences, not joints (Codex r2 on 885435a: a joint check passed any continuation).
-    if (row?.eligible) expect(box).toContain(`${card.headline}.`);
+    // A claim page opens on its own written answer instead (claimQuestion.ts, 2026-12-24).
+    if (cycle.question) expect(box).toContain(claimAnswer(cycle)!.answer);
+    else if (row?.eligible) expect(box).toContain(`${card.headline}.`);
     else if (row) expect(box).toContain(`${card.headline} — and that is the finding, not a dodge.`);
     else {
       const flagOff = "No paired data series — this site pairs no data series with this cycle, so it gives the cycle no verdict.";

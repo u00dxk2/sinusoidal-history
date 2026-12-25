@@ -22,6 +22,7 @@ import {
 } from "@/lib/spectral";
 import { judgedCut } from "@/lib/testedSeries";
 import type { Cycle, DataSeries } from "@/data/types";
+import ClaimLinks from "@/components/ClaimLinks";
 import VerdictTable from "@/components/VerdictTable";
 
 // The verdict list's rows with no record: the same rule as VerdictTable's UNPAIRED.
@@ -396,6 +397,8 @@ export default function CyclesIndex() {
           );
         })}
       </ul>
+
+      <ClaimLinks className="mt-14" />
 
       {/* The verdict table, below the roster rather than above it — see the note
           at the top of the page. Same component, same rows as

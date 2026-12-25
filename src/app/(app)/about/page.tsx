@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClaimLinks from "@/components/ClaimLinks";
 import { cycles } from "@/data/cycles";
 import { cycleRoutePath } from "@/lib/cycleRoutes";
 import { designVariant } from "@/lib/designPass";
@@ -254,8 +255,10 @@ export default function About() {
         </p>
       </section>
 
+      <ClaimLinks className="mt-10" />
+
       <footer className="mt-12 pt-4 border-t border-rule/30 text-[11px] tracking-[0.2em] uppercase text-ink-soft/70 font-mono">
-        Last updated: 2026-11-08
+        Last updated: 2026-12-24
       </footer>
     </article>
   );

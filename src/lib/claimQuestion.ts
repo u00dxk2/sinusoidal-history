@@ -3,52 +3,59 @@
 // (2026-10-15 night round): Search Console showed every Dalio query landing there, ranked 49-60,
 // and nothing on the page answered in the searcher's words.
 //
-// The answer is assembled from strings the page shows: the verdict (holdsUpCard, the share
-// card's words) FIRST, then what the drawing is (claimNotEvidence). Verdict first on every
-// lifted surface, because two cold walks read the curve's peak as confirmation when it came
-// before the verdict (I-047, I-048).
+// Since 2026-12-24 the answer is written for the question. Until then every claim page opened on
+// one shared line, "Not testable on its paired record", which speaks about this site's record and
+// not about what the reader asked. Each answer still leads with what cannot be shown (two cold
+// walks read the curve as confirmation when the drawing came first, I-047, I-048), and then gives
+// the most useful fact this site holds.
 //
-// No year's position is stated (I-061, David 2026-10-21: "one wave per cycle, stop at today").
-// Until then the answer went on to say where 2026 sat on the drawn wave, under a not-a-forecast
-// clause, and walks read that position as agreement wherever the clause stood (I-052).
+// Three limits on the words:
+//   - every figure is read from the frozen verdicts.json or is in the cycle's own
+//     `reference_peak_rationale` / `caveat` (claimQuestion.test.ts checks both);
+//   - no answer says where the present sits on a cycle (I-061, David 2026-10-21: "one wave per
+//     cycle, stop at today");
+//   - the cross-grid result is not used here. It sets a borrowed period against a record the
+//     theory is not paired with, so it is not a test of the theory (crossGridLine.ts).
 
 import type { Cycle } from "@/data/types";
-import { cycleTheorist, type ClaimAnswer } from "@/lib/cycleRoutes";
-import { periodCutAtToday } from "@/lib/cycleMath";
-import { holdsUpCard } from "@/lib/holdsUp";
+import type { ClaimAnswer } from "@/lib/cycleRoutes";
+import { spectralVerdictForCycle } from "@/lib/spectral";
+
+/** What a claim page's drawing is, in the verdict box and the answer text. */
+export const CLAIM_NOT_EVIDENCE =
+  "The wave on this page is this site's drawing. It is not a forecast, and not evidence for or against the cycle.";
+
+/** Each answer, given how much of the record there is ("2.0 of the 3.0 cycles our test needs"). */
+const ANSWERS: Record<string, (span: string) => string> = {
+  // "his own chart … 1950s": reference_peak_rationale, quoting Dalio's Ch. 5.
+  dalio: (span) =>
+    `Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans ${span}.`,
+  strauss_howe: (span) =>
+    `Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans ${span}.`,
+  // The gaps are the rationale's own arithmetic. The record's length follows in the next section.
+  turchin: () =>
+    "Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
+  // "Studies disagree": the caveat, which names them.
+  kondratiev: (span) =>
+    `Unsettled: studies disagree, and our US record spans ${span}.`,
+};
 
 /**
- * What a claim page's drawing is, in the verdict box and the answer text. A period that has
- * not ended is cut at today, so "one period" would be false for it (Turchin in 2026, I-065):
- * that branch says "a wave … up to today" instead. It is no longer than the whole-period
- * sentence on purpose: the whole verdict box must fit the 320x568 first screen
- * (check-holds-up-line), and a 70-character-longer first version pushed Turchin's box to
- * 605px on 10-29. It gives no count of years drawn, because with the peak at the period's
- * midpoint a count says where the present sits on the wave, which no page states (I-061).
+ * The question, the answer, the meta description and the answer text, or null for a cycle that is
+ * not a claim page. Null too once a verdict becomes eligible: every answer above says the record
+ * is too short, so a page with a real result must get new words, never these. The question rides
+ * in the description so a consumer lifting the description alone knows what the answer is to
+ * (Codex r1 on 5dd93d2, LOW).
  */
-export function claimNotEvidence(cycle: Cycle, currentYear = new Date().getUTCFullYear()): string {
-  const drawing = periodCutAtToday(cycle, currentYear)
-    ? `This page draws a wave around the peak year this site uses for ${cycleTheorist(cycle)}'s cycle, up to today.`
-    : `This page draws one period of a wave around the peak year this site uses for ${cycleTheorist(cycle)}'s cycle.`;
-  return `${drawing} It is not a forecast, and not evidence for or against the cycle.`;
-}
-
-/**
- * The question, the meta description and the answer text, or null for a cycle that is not a
- * claim page (or has no verdict card to lead with). The question rides in the description so a
- * consumer lifting the description alone knows what the verdict answers (Codex r1 on 5dd93d2, LOW).
- */
-export function claimAnswer(
-  cycle: Cycle,
-  currentYear = new Date().getUTCFullYear()
-): ClaimAnswer | null {
-  if (!cycle.question) return null;
-  const card = holdsUpCard(cycle);
-  if (!card) return null;
-  const verdict = `${card.headline}. ${card.detail}`;
+export function claimAnswer(cycle: Cycle): ClaimAnswer | null {
+  const verdict = spectralVerdictForCycle(cycle.id);
+  const write = ANSWERS[cycle.id];
+  if (!cycle.question || !write || !verdict || verdict.eligible) return null;
+  const answer = write(`${verdict.cycles_covered.toFixed(1)} of the 3.0 cycles our test needs`);
   return {
     question: cycle.question,
-    description: `${cycle.question} ${verdict}`,
-    text: `${verdict} ${claimNotEvidence(cycle, currentYear)}`,
+    answer,
+    description: `${cycle.question} ${answer}`,
+    text: `${answer} ${CLAIM_NOT_EVIDENCE}`,
   };
 }

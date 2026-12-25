@@ -26,6 +26,7 @@ import {
   troughYearsInRange,
 } from "@/lib/cycleRoutes";
 import { CopyAttribution, FigureDownloads } from "@/components/ReusePacket";
+import ClaimLinks from "@/components/ClaimLinks";
 import SendCycle from "@/components/SendCycle";
 import WorkedExample from "@/components/WorkedExample";
 import FigureScroller from "@/components/FigureScroller";
@@ -59,7 +60,7 @@ import {
   testedHeadline,
 } from "@/lib/holdsUp";
 import { figureTargetBandLine, protocolCaptionLead } from "@/lib/spectralFigureText";
-import { claimAnswer, claimNotEvidence } from "@/lib/claimQuestion";
+import { CLAIM_NOT_EVIDENCE, claimAnswer } from "@/lib/claimQuestion";
 import { designVariant } from "@/lib/designPass";
 import { DP_NO_SERIES_NEXT, DP_NO_SERIES_REASON } from "@/lib/designPassCopy";
 
@@ -164,7 +165,7 @@ export default async function CyclePage({ params }: Params) {
   // verdict (I-047, I-048). The other pages keep the I-033 order, curve first. No page says
   // where the present sits on the curve (I-061, David 2026-10-21); the "where this year
   // sits" sentence and its link to /state/<year> were here until then.
-  const claim = claimAnswer(cycle, year);
+  const claim = claimAnswer(cycle);
   const claimPage = Boolean(claim && verdict);
   const dp = designVariant() !== null;
   // The design pass's empty state names the reason the fathers-and-sons cycle's own caveat
@@ -328,9 +329,10 @@ export default async function CyclePage({ params }: Params) {
         >
           <BoxLabel name={cycleTheorist(cycle)} />
           <p className="mt-2 sm:mt-2.5 text-[16px] sm:text-[17px] leading-[1.5] text-ink">
-            {verdict.eligible
-              ? `${testedHeadline(verdict)}.`
-              : `${NOT_TESTABLE_HEADLINE} — and that is the finding, not a dodge.`}
+            {claim?.answer ??
+              (verdict.eligible
+                ? `${testedHeadline(verdict)}.`
+                : `${NOT_TESTABLE_HEADLINE} — and that is the finding, not a dodge.`)}
           </p>
           {/* A claim page says what the drawing is, and never where the present
               sits on it: walks read "2026 sits at a peak" as agreement wherever its
@@ -338,7 +340,7 @@ export default async function CyclePage({ params }: Params) {
               states it at all. */}
           {claimPage && (
             <p id="not-evidence" className="mt-2.5 text-[15px] leading-[1.6] text-ink/85">
-              {claimNotEvidence(cycle, year)}
+              {CLAIM_NOT_EVIDENCE}
             </p>
           )}
           {!claimPage && reasons}
@@ -842,6 +844,8 @@ export default async function CyclePage({ params }: Params) {
           </Link>
         </p>
       </section>
+
+      <ClaimLinks except={cycle.id} className="mt-10" />
 
       <footer className="mt-10 pt-4 border-t border-rule/30 space-y-3">
         <p className="text-[11px] leading-relaxed tracking-wide text-ink-soft/80 font-mono">
