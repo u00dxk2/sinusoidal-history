@@ -359,6 +359,29 @@ export default async function CyclePage({ params }: Params) {
         </section>
       )}
 
+      {/* Outside #why-not-tested, which holds the two reason paragraphs and nothing else
+          (check-holds-up-line and seriesOverlay.test.ts compare them whole). */}
+      {claimPage && ANSWER_SOURCES[cycle.id] && (
+        <p id="answer-source" className="mt-3 text-[13px] leading-relaxed text-ink-soft">
+          {ANSWER_SOURCES[cycle.id].lead}
+          {ANSWER_SOURCES[cycle.id].links.map((l, i) => (
+            <span key={l.label}>
+              {i ? ", " : " "}
+              {l.url ? (
+                <a
+                  href={l.url}
+                  className="inline-block py-[13px] -my-[13px] underline decoration-rule underline-offset-2 hover:text-ink"
+                >
+                  {l.label}
+                </a>
+              ) : (
+                l.label
+              )}
+            </span>
+          ))}
+        </p>
+      )}
+
       {/* On a claim page the reasons come BEFORE the curve. The whole box ends on a phone's
           first screen (I-053), and the reasons fill the rest of it, which keeps the curve below
           the fold. With the curve first (ada68f6), walks A4 and A5 read the "now" dot on the
@@ -366,22 +389,6 @@ export default async function CyclePage({ params }: Params) {
           because the curve sat below the fold. */}
       {claimPage && (
         <section id="why-not-tested" aria-label="The record behind this verdict" className="mt-1">
-          {ANSWER_SOURCES[cycle.id] && (
-            <p id="answer-source" className="mt-3 text-[13px] leading-relaxed text-ink-soft">
-              {ANSWER_SOURCES[cycle.id].lead}
-              {ANSWER_SOURCES[cycle.id].links.map((l, i) => (
-                <span key={l.url}>
-                  {i ? ", " : " "}
-                  <a
-                    href={l.url}
-                    className="inline-block py-[13px] -my-[13px] underline decoration-rule underline-offset-2 hover:text-ink"
-                  >
-                    {l.label}
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
           {reasons}
         </section>
       )}

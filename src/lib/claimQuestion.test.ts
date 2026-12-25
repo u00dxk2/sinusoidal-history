@@ -27,9 +27,9 @@ const REVIEWED: Record<string, string> = {
   kondratiev:
     "Unsettled: studies disagree, and our US record spans 1.4 of the 3.0 cycles our test needs.",
   turchin:
-    "He forecast a peak in US instability in the 2020s, but expects no strict period. Our US record is too short to test it.",
+    "He forecast peak US instability in the 2020s, but expects no strict period. Our wealth record is too short for our cycle test.",
   dalio:
-    "On his chart the US is long past its 1950s peak. Our US record can't test the cycle: it spans 2.0 of the 3.0 cycles our test needs.",
+    "On his chart US power is long past its 1950s peak. Our GDP record can't test a 75-year cycle: it spans 2.0 of the 3.0 needed.",
   strauss_howe:
     "Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans 2.8 of the 3.0 cycles our test needs.",
 };
@@ -78,6 +78,7 @@ describe("claim pages (cycles.json `question`)", () => {
     if (id === "dalio") {
       expect(c.reference_peak_rationale).toContain("reached their peaks in the 1950s");
       expect(c.reference_peak_rationale).toContain("shows US decline after 1950");
+      expect(c.period_years).toBe(75);
     }
     if (id === "kondratiev") expect(c.caveat).toContain("The periodicity claim is contested.");
   });
@@ -85,7 +86,7 @@ describe("claim pages (cycles.json `question`)", () => {
   it.each(Object.entries(ANSWER_SOURCES))("%s: links where the theorist says it, under the box", async (id, s) => {
     const html = markup(await CyclePage({ params: Promise.resolve({ id: cycleSlug(byId(id)) }) }));
     expect(html).toContain(s.lead);
-    for (const l of s.links) expect(html).toContain(`href="${l.url}"`);
+    for (const l of s.links) expect(html).toContain(l.url ? `href="${l.url}"` : l.label);
   });
 
   it("serves the FAQ question and answer in exactly those words (Codex r1, MED)", () => {

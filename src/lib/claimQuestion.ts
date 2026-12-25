@@ -29,24 +29,28 @@ export const CLAIM_NOT_EVIDENCE =
 /** Each answer, given how much of the record there is ("2.0 of the 3.0 cycles our test needs"). */
 const ANSWERS: Record<string, (span: string) => string> = {
   // reference_peak_rationale: his chart "shows US decline after 1950", peaks "in the 1950s" (Ch. 5).
+  // That chart is of US power and the 75 years are this site's pick from his debt-cycle range, so
+  // the two sentences name them apart (Codex r1, 2026-12-24).
   dalio: (span) =>
-    `On his chart the US is long past its 1950s peak. Our US record can't test the cycle: it spans ${span}.`,
+    `On his chart US power is long past its 1950s peak. Our GDP record can't test a 75-year cycle: it spans ${span.replace(" cycles our test needs", " needed")}.`,
   strauss_howe: (span) =>
     `Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans ${span}.`,
   // Never "he claims a 150-year beat": he writes "you cannot expect strict periodicity", and 150 is
-  // the period this site draws. The record's length follows in the next section.
+  // the period this site draws. Nor "too short to test it": a wealth record could not say whether
+  // his 2020s forecast came true at any length (Codex r1, 2026-12-24). The record's length follows in the next section.
   turchin: () =>
-    "He forecast a peak in US instability in the 2020s, but expects no strict period. Our US record is too short to test it.",
+    "He forecast peak US instability in the 2020s, but expects no strict period. Our wealth record is too short for our cycle test.",
   // "Studies disagree": the caveat, which names them.
   kondratiev: (span) =>
     `Unsettled: studies disagree, and our US record spans ${span}.`,
 };
 
 /** Where each theorist says what the answer reports, linked right under the verdict box. */
-export const ANSWER_SOURCES: Record<string, { lead: string; links: { label: string; url: string }[] }> = {
+export const ANSWER_SOURCES: Record<string, { lead: string; links: { label: string; url?: string }[] }> = {
   dalio: {
-    lead: "Dalio's chart is in chapter 5 of his book:",
-    links: [{ label: "Principles for Dealing with the Changing World Order", url: "https://www.economicprinciples.org/" }],
+    // A citation, not a link: no address for the chapter itself has been checked.
+    lead: "Dalio's chart is in chapter 5 of his book,",
+    links: [{ label: "Principles for Dealing with the Changing World Order (2021)" }],
   },
   strauss_howe: {
     lead: "In Howe's own words:",
