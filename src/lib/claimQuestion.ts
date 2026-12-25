@@ -28,11 +28,11 @@ export const CLAIM_NOT_EVIDENCE =
 
 /** Each answer, given how much of the record there is ("2.0 of the 3.0 cycles our test needs"). */
 const ANSWERS: Record<string, (span: string) => string> = {
-  // reference_peak_rationale: his chart "shows US decline after 1950", peaks "in the 1950s" (Ch. 5).
+  // reference_peak_rationale: his chart "shows US decline after 1950", peaks "in the 1950s" (link below).
   // That chart is of US power and the 75 years are this site's pick from his debt-cycle range, so
-  // the two sentences name them apart (Codex r1, 2026-12-24).
-  dalio: (span) =>
-    `On his chart US power is long past its 1950s peak. Our GDP record can't test a 75-year cycle: it spans ${span.replace(" cycles our test needs", " needed")}.`,
+  // the second sentence claims only our wave and no figure (Codex r1 and r2, 2026-12-24).
+  dalio: () =>
+    "On his chart US power is long past its 1950s peak. Our GDP record is too short to test the 75-year wave we drew.",
   strauss_howe: (span) =>
     `Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans ${span}.`,
   // Never "he claims a 150-year beat": he writes "you cannot expect strict periodicity", and 150 is
@@ -46,11 +46,17 @@ const ANSWERS: Record<string, (span: string) => string> = {
 };
 
 /** Where each theorist says what the answer reports, linked right under the verdict box. */
-export const ANSWER_SOURCES: Record<string, { lead: string; links: { label: string; url?: string }[] }> = {
+export const ANSWER_SOURCES: Record<string, { lead: string; links: { label: string; url: string }[] }> = {
   dalio: {
-    // A citation, not a link: no address for the chapter itself has been checked.
-    lead: "Dalio's chart is in chapter 5 of his book,",
-    links: [{ label: "Principles for Dealing with the Changing World Order (2021)" }],
+    // The 2020 online chapter carries the words our rationale quotes. The 2021 book numbers its
+    // chapters differently, so it is not cited for them.
+    lead: "In Dalio's own words:",
+    links: [
+      {
+        label: "The Big Cycles of the United States and the Dollar, Part 1",
+        url: "https://www.linkedin.com/pulse/chapter-4-big-cycle-united-states-dollar-part-1-ray-dalio",
+      },
+    ],
   },
   strauss_howe: {
     lead: "In Howe's own words:",

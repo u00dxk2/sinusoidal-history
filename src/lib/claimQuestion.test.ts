@@ -29,7 +29,7 @@ const REVIEWED: Record<string, string> = {
   turchin:
     "He forecast peak US instability in the 2020s, but expects no strict period. Our wealth record is too short for our cycle test.",
   dalio:
-    "On his chart US power is long past its 1950s peak. Our GDP record can't test a 75-year cycle: it spans 2.0 of the 3.0 needed.",
+    "On his chart US power is long past its 1950s peak. Our GDP record is too short to test the 75-year wave we drew.",
   strauss_howe:
     "Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans 2.8 of the 3.0 cycles our test needs.",
 };
@@ -70,10 +70,10 @@ describe("claim pages (cycles.json `question`)", () => {
     expect(row.eligible).toBe(false);
     const span = REVIEWED[id].match(/(\d\.\d) of the 3\.0/)?.[1];
     if (span) expect(span).toBe((row.span_years / row.period_years).toFixed(1));
-    else expect(id).toBe("turchin");
+    else expect(["turchin", "dalio"]).toContain(id);
     if (id === "turchin") {
       expect(row.span_years / row.period_years).toBeLessThan(3);
-      expect(c.reference_peak_rationale).toContain("forecast window for US instability peaking in the 2020s");
+      expect(c.reference_peak_rationale).toContain("the 2020s, the decade in which Turchin forecast that US instability would peak");
     }
     if (id === "dalio") {
       expect(c.reference_peak_rationale).toContain("reached their peaks in the 1950s");
@@ -86,7 +86,7 @@ describe("claim pages (cycles.json `question`)", () => {
   it.each(Object.entries(ANSWER_SOURCES))("%s: links where the theorist says it, under the box", async (id, s) => {
     const html = markup(await CyclePage({ params: Promise.resolve({ id: cycleSlug(byId(id)) }) }));
     expect(html).toContain(s.lead);
-    for (const l of s.links) expect(html).toContain(l.url ? `href="${l.url}"` : l.label);
+    for (const l of s.links) expect(html).toContain(`href="${l.url}"`);
   });
 
   it("serves the FAQ question and answer in exactly those words (Codex r1, MED)", () => {

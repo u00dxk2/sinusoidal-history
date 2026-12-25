@@ -351,7 +351,7 @@ for (const [w, h] of [[1280, 900], [390, 664]]) {
 // sharing no code with claimQuestion.ts; <span> comes from verdicts.json. A claim cycle missing here
 // REFUSES.
 const CLAIM_ANSWER = {
-  dalio: (span) => `On his chart US power is long past its 1950s peak. Our GDP record can't test a 75-year cycle: it spans ${span.replace(" cycles our test needs", " needed")}.`,
+  dalio: () => "On his chart US power is long past its 1950s peak. Our GDP record is too short to test the 75-year wave we drew.",
   strauss_howe: (span) => `Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans ${span}.`,
   turchin: () => "He forecast peak US instability in the 2020s, but expects no strict period. Our wealth record is too short for our cycle test.",
   kondratiev: (span) => `Unsettled: studies disagree, and our US record spans ${span}.`,

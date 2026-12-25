@@ -367,16 +367,12 @@ export default async function CyclePage({ params }: Params) {
           {ANSWER_SOURCES[cycle.id].links.map((l, i) => (
             <span key={l.label}>
               {i ? ", " : " "}
-              {l.url ? (
-                <a
-                  href={l.url}
-                  className="inline-block py-[13px] -my-[13px] underline decoration-rule underline-offset-2 hover:text-ink"
-                >
-                  {l.label}
-                </a>
-              ) : (
-                l.label
-              )}
+              <a
+                href={l.url}
+                className="inline-block py-[13px] -my-[13px] underline decoration-rule underline-offset-2 hover:text-ink"
+              >
+                {l.label}
+              </a>
             </span>
           ))}
         </p>
