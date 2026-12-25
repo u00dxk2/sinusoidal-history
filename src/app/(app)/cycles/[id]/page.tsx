@@ -60,7 +60,7 @@ import {
   testedHeadline,
 } from "@/lib/holdsUp";
 import { figureTargetBandLine, protocolCaptionLead } from "@/lib/spectralFigureText";
-import { CLAIM_NOT_EVIDENCE, claimAnswer } from "@/lib/claimQuestion";
+import { ANSWER_SOURCES, CLAIM_NOT_EVIDENCE, claimAnswer } from "@/lib/claimQuestion";
 import { designVariant } from "@/lib/designPass";
 import { DP_NO_SERIES_NEXT, DP_NO_SERIES_REASON } from "@/lib/designPassCopy";
 
@@ -366,6 +366,22 @@ export default async function CyclePage({ params }: Params) {
           because the curve sat below the fold. */}
       {claimPage && (
         <section id="why-not-tested" aria-label="The record behind this verdict" className="mt-1">
+          {ANSWER_SOURCES[cycle.id] && (
+            <p id="answer-source" className="mt-3 text-[13px] leading-relaxed text-ink-soft">
+              {ANSWER_SOURCES[cycle.id].lead}
+              {ANSWER_SOURCES[cycle.id].links.map((l, i) => (
+                <span key={l.url}>
+                  {i ? ", " : " "}
+                  <a
+                    href={l.url}
+                    className="inline-block py-[13px] -my-[13px] underline decoration-rule underline-offset-2 hover:text-ink"
+                  >
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
           {reasons}
         </section>
       )}

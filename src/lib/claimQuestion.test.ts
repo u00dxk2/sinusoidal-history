@@ -6,7 +6,7 @@ import About from "@/app/(app)/about/page";
 import CyclesIndex from "@/app/(app)/cycles/page";
 import CyclePage from "@/app/(app)/cycles/[id]/page";
 import { cycles } from "@/data/cycles";
-import { claimAnswer } from "@/lib/claimQuestion";
+import { ANSWER_SOURCES, claimAnswer } from "@/lib/claimQuestion";
 import { cycleJsonLd, cycleMetaTitle, cycleRoutePath, cycleSlug } from "@/lib/cycleRoutes";
 
 const byId = (id: string) => cycles.find((c) => c.id === id)!;
@@ -15,6 +15,8 @@ const claims = cycles.filter((c) => c.question);
 
 // The answer states no year's position (I-061, David 2026-10-21). Until then it went on
 // "… on that wave, 2026 sits at a peak (the curve tops out in 2025 …)".
+// "since 2008" is Howe's own date for his theory, named as his in the same sentence.
+const HOWES_DATE = "Co-author Neil Howe says yes, since 2008.";
 const NO_POSITION = /\b20[0-9]{2}\b|sits at|peaking|rising|falling|tops out/;
 
 const NOT_EVIDENCE =
@@ -25,11 +27,11 @@ const REVIEWED: Record<string, string> = {
   kondratiev:
     "Unsettled: studies disagree, and our US record spans 1.4 of the 3.0 cycles our test needs.",
   turchin:
-    "Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
+    "He forecast a peak in US instability in the 2020s, but expects no strict period. Our US record is too short to test it.",
   dalio:
-    "Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans 2.0 of the 3.0 cycles our test needs.",
+    "On his chart the US is long past its 1950s peak. Our US record can't test the cycle: it spans 2.0 of the 3.0 cycles our test needs.",
   strauss_howe:
-    "Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans 2.8 of the 3.0 cycles our test needs.",
+    "Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans 2.8 of the 3.0 cycles our test needs.",
 };
 
 type Row = { cycle_id: string; period_years: number; span_years: number; eligible: boolean };
@@ -59,7 +61,7 @@ describe("claim pages (cycles.json `question`)", () => {
     expect(a.description).toBe(`${c.question} ${REVIEWED[id]}`);
     expect(a.description.length).toBeLessThanOrEqual(165);
     expect(a.text).toBe(`${REVIEWED[id]} ${NOT_EVIDENCE}`);
-    expect(a.text).not.toMatch(NO_POSITION);
+    expect(a.text.replace(HOWES_DATE, "")).not.toMatch(NO_POSITION);
   });
 
   // The numbers, recomputed from the frozen file's raw years, not its rounded cycles_covered.
@@ -70,13 +72,20 @@ describe("claim pages (cycles.json `question`)", () => {
     if (span) expect(span).toBe((row.span_years / row.period_years).toFixed(1));
     else expect(id).toBe("turchin");
     if (id === "turchin") {
-      expect(c.period_years).toBe(150);
-      for (const s of ["(1780s, 1860s, 2020s)", "~80 years (1780s → 1860s)", "~160 years (1860s → 2020s)"])
-        expect(c.reference_peak_rationale).toContain(s);
+      expect(row.span_years / row.period_years).toBeLessThan(3);
+      expect(c.reference_peak_rationale).toContain("forecast window for US instability peaking in the 2020s");
     }
-    if (id === "dalio") expect(c.reference_peak_rationale).toContain("reached their peaks in the 1950s");
-    if (id === "strauss_howe") expect(c.period_years).toBe(84);
+    if (id === "dalio") {
+      expect(c.reference_peak_rationale).toContain("reached their peaks in the 1950s");
+      expect(c.reference_peak_rationale).toContain("shows US decline after 1950");
+    }
     if (id === "kondratiev") expect(c.caveat).toContain("The periodicity claim is contested.");
+  });
+
+  it.each(Object.entries(ANSWER_SOURCES))("%s: links where the theorist says it, under the box", async (id, s) => {
+    const html = markup(await CyclePage({ params: Promise.resolve({ id: cycleSlug(byId(id)) }) }));
+    expect(html).toContain(s.lead);
+    for (const l of s.links) expect(html).toContain(`href="${l.url}"`);
   });
 
   it("serves the FAQ question and answer in exactly those words (Codex r1, MED)", () => {

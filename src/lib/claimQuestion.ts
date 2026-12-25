@@ -5,15 +5,16 @@
 //
 // Since 2026-12-24 the answer is written for the question. Until then every claim page opened on
 // one shared line, "Not testable on its paired record", which speaks about this site's record and
-// not about what the reader asked. Each answer still leads with what cannot be shown (two cold
-// walks read the curve as confirmation when the drawing came first, I-047, I-048), and then gives
-// the most useful fact this site holds.
+// not about what the reader asked. Each answer now gives the theorist's own word first, named as
+// theirs and linked (ANSWER_SOURCES), and in the next breath what our record can and cannot show.
+// Two cold walks read the CURVE as confirmation (I-047, I-048): it stays below the answer.
 //
 // Three limits on the words:
-//   - every figure is read from the frozen verdicts.json or is in the cycle's own
-//     `reference_peak_rationale` / `caveat` (claimQuestion.test.ts checks both);
-//   - no answer says where the present sits on a cycle (I-061, David 2026-10-21: "one wave per
-//     cycle, stop at today");
+//   - every figure is read from the frozen verdicts.json, is in the cycle's own
+//     `reference_peak_rationale` / `caveat`, or is on the page linked in ANSWER_SOURCES;
+//   - this site never says where the present sits on a cycle (I-061, David 2026-10-21: "one wave
+//     per cycle, stop at today"). A theorist's own claim about now is reported as theirs, and never
+//     read off this site's wave;
 //   - the cross-grid result is not used here. It sets a borrowed period against a record the
 //     theory is not paired with, so it is not a test of the theory (crossGridLine.ts).
 
@@ -27,17 +28,42 @@ export const CLAIM_NOT_EVIDENCE =
 
 /** Each answer, given how much of the record there is ("2.0 of the 3.0 cycles our test needs"). */
 const ANSWERS: Record<string, (span: string) => string> = {
-  // "his own chart … 1950s": reference_peak_rationale, quoting Dalio's Ch. 5.
+  // reference_peak_rationale: his chart "shows US decline after 1950", peaks "in the 1950s" (Ch. 5).
   dalio: (span) =>
-    `Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans ${span}.`,
+    `On his chart the US is long past its 1950s peak. Our US record can't test the cycle: it spans ${span}.`,
   strauss_howe: (span) =>
-    `Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans ${span}.`,
-  // The gaps are the rationale's own arithmetic. The record's length follows in the next section.
+    `Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans ${span}.`,
+  // Never "he claims a 150-year beat": he writes "you cannot expect strict periodicity", and 150 is
+  // the period this site draws. The record's length follows in the next section.
   turchin: () =>
-    "Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
+    "He forecast a peak in US instability in the 2020s, but expects no strict period. Our US record is too short to test it.",
   // "Studies disagree": the caveat, which names them.
   kondratiev: (span) =>
     `Unsettled: studies disagree, and our US record spans ${span}.`,
+};
+
+/** Where each theorist says what the answer reports, linked right under the verdict box. */
+export const ANSWER_SOURCES: Record<string, { lead: string; links: { label: string; url: string }[] }> = {
+  dalio: {
+    lead: "Dalio's chart is in chapter 5 of his book:",
+    links: [{ label: "Principles for Dealing with the Changing World Order", url: "https://www.economicprinciples.org/" }],
+  },
+  strauss_howe: {
+    lead: "In Howe's own words:",
+    links: [
+      {
+        label: "Art of Manliness podcast 913",
+        url: "https://www.artofmanliness.com/culture/history/podcast-913-the-fourth-turning-how-historys-crisis-period-could-unfold/",
+      },
+    ],
+  },
+  turchin: {
+    lead: "In Turchin's own words:",
+    links: [
+      { label: "his 2016 forecast", url: "https://today.uconn.edu/2016/12/using-social-science-to-predict-the-future" },
+      { label: "why he expects no strict period", url: "https://peterturchin.com/does-history-cycle/" },
+    ],
+  },
 };
 
 /**

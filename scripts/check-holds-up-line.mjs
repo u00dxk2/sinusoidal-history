@@ -351,9 +351,9 @@ for (const [w, h] of [[1280, 900], [390, 664]]) {
 // sharing no code with claimQuestion.ts; <span> comes from verdicts.json. A claim cycle missing here
 // REFUSES.
 const CLAIM_ANSWER = {
-  dalio: (span) => `Our data can't say. Dalio's own chart puts the US peak in the 1950s, and our US record spans ${span}.`,
-  strauss_howe: (span) => `Our data can't say. One crisis doesn't prove an 84-year cycle, and our US record spans ${span}.`,
-  turchin: () => "Our data can't say. The US crises he names (1780s, 1860s, 2020s) fall about 80 and 160 years apart, not an even 150.",
+  dalio: (span) => `On his chart the US is long past its 1950s peak. Our US record can't test the cycle: it spans ${span}.`,
+  strauss_howe: (span) => `Co-author Neil Howe says yes, since 2008. Our US record can't test the cycle: it spans ${span}.`,
+  turchin: () => "He forecast a peak in US instability in the 2020s, but expects no strict period. Our US record is too short to test it.",
   kondratiev: (span) => `Unsettled: studies disagree, and our US record spans ${span}.`,
 };
 const notEvidence =
