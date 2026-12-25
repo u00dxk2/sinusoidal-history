@@ -12,6 +12,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import CycleFacet from "@/components/CycleFacet";
+import annotations from "@/data/annotations.json";
 import { cycles } from "@/data/cycles";
 import { dataSeries } from "@/data/series";
 import { posterStandfirst } from "@/lib/countWords";
@@ -90,6 +91,23 @@ describe("the peak years are not all documented", () => {
     ]) {
       expect(DOCUMENTED_PEAK.test(flat(s)), s).toBe(true);
     }
+  });
+});
+
+describe("the chart's year marks do not hand this site's choices to a theorist", () => {
+  const said = (id: string) => annotations.find((a) => a.id === id)!.description;
+
+  it("credits 1789 and 1968 to this site, and Dalio's peak to the 1950s", () => {
+    expect(said("french_revolution")).toContain("This site anchors its Khaldun curve here");
+    expect(said("1968")).toContain("This site anchors its Huntington curve here");
+    expect(said("wwii_end")).toContain("Dalio puts the peak of US power in the 1950s");
+    for (const a of annotations) {
+      expect(a.description, a.id).not.toMatch(/anchors his cycle|canonical US-empire peak|Huntington's creedal-passion peak/);
+    }
+  });
+
+  it("the Kondratiev caveat does not call the drawn wave a theory", () => {
+    expect(cycles.find((c) => c.id === "kondratiev")!.caveat).not.toMatch(/wave is shown here as a theory/);
   });
 });
 

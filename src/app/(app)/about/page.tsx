@@ -56,8 +56,8 @@ export default function About() {
         <p>
           Each curve is at most one period of a pure sinusoid, cut at today where that
           period has not ended yet, built from a period and a single reference
-          peak, each taken from the theory or, where it gives
-          none, chosen by this site and documented on the cycle&apos;s page. That
+          peak, each taken from the theory or chosen by this
+          site and documented on the cycle&apos;s page. That
           is a naïve choice on purpose. One fixed period and peak per cycle means that when two
           theories disagree on this chart, the difference reflects the
           theories and this site&apos;s documented choices - not us tuning

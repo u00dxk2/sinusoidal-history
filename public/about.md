@@ -8,7 +8,7 @@
 
 Sinusoidal History puts ten named long-wave theories of history on one shared time axis so you can see *where their predictions line up and where they disagree*. Nine of the ten are paired with a real long-run data series (Turchin's fathers-and-sons cycle has none this round), and a calibration panel lets you stress-test each fit instead of just admiring the curves side by side.
 
-Each curve is at most one period of a pure sinusoid, cut at today where that period has not ended yet, built from a period and a single reference peak, each taken from the theory or, where it gives none, chosen by this site and documented on the cycle's page. That is a naïve choice on purpose. One fixed period and peak per cycle means that when two theories disagree on this chart, the difference reflects the theories and this site's documented choices - not us tuning parameters until something looked profound.
+Each curve is at most one period of a pure sinusoid, cut at today where that period has not ended yet, built from a period and a single reference peak, each taken from the theory or chosen by this site and documented on the cycle's page. That is a naïve choice on purpose. One fixed period and peak per cycle means that when two theories disagree on this chart, the difference reflects the theories and this site's documented choices - not us tuning parameters until something looked profound.
 
 ## Why each cycle is drawn once, not as a repeating wave
 
@@ -48,7 +48,7 @@ Each has its own page with the full calibration rationale, sourcing, and paired-
 
 *Source:* Kondratiev, "Bol'shie tsikly kon'yunktury" (1925); abridged English: "The Long Waves in Economic Life," *Review of Economic Statistics* 17(6) (1935).
 
-*Caveat:* The periodicity claim is contested. Spectral analyses report some periodicity at weak significance (Metz 1992; Korotayev & Tsirel 2010), while other studies, among them Metz (2011) and Diebolt & Doliger, are skeptical. The wave is shown here as a theory, not as settled empirics.
+*Caveat:* The periodicity claim is contested. Spectral analyses report some periodicity at weak significance (Metz 1992; Korotayev & Tsirel 2010), while other studies, among them Metz (2011) and Diebolt & Doliger, are skeptical. The wave is drawn here to illustrate the theory, not as settled empirics.
 
 ### Huntington — creedal passion
 

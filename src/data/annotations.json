@@ -4,7 +4,7 @@
     "year": 1789,
     "label": "French Rev.",
     "type": "political",
-    "description": "Fall of the Bastille; collapse of the ancien régime. Khaldun anchors his cycle here; Strauss-Howe identifies the earlier saeculum crisis of 1773–1794.",
+    "description": "Fall of the Bastille; collapse of the ancien régime. This site anchors its Khaldun curve here; Strauss-Howe identifies the earlier saeculum crisis of 1773–1794.",
     "cycles_referenced": ["khaldun", "strauss_howe"]
   },
   {
@@ -60,7 +60,7 @@
     "year": 1945,
     "label": "WWII end",
     "type": "geopolitical",
-    "description": "End of WWII. Dalio's canonical US-empire peak; Kondratiev's post-war expansion begins; Strauss-Howe's high begins; Schlesinger Jr. dates the liberal→conservative turn here (New Deal era exhausting into Eisenhower era, ~1947).",
+    "description": "End of WWII. Dalio puts the peak of US power in the 1950s; Kondratiev's post-war expansion begins; Strauss-Howe's high begins; Schlesinger Jr. dates the liberal→conservative turn here (New Deal era exhausting into Eisenhower era, ~1947).",
     "cycles_referenced": ["dalio", "kondratiev", "strauss_howe", "schlesinger_jr"]
   },
   {
@@ -68,7 +68,7 @@
     "year": 1968,
     "label": "1968",
     "type": "cultural",
-    "description": "Global protest year; civil rights peak in the US. Huntington's creedal-passion peak; Strauss-Howe's 'awakening' phase; near the midpoint of Schlesinger Jr.'s 1962–1978 liberal era.",
+    "description": "Global protest year; civil rights peak in the US. This site anchors its Huntington curve here, about the midpoint of his 1960–1975 creedal-passion era; Strauss-Howe's 'awakening' phase; near the midpoint of Schlesinger Jr.'s 1962–1978 liberal era.",
     "cycles_referenced": ["huntington", "strauss_howe", "schlesinger_jr"]
   },
   {
