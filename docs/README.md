@@ -40,5 +40,5 @@ One line for every top-level file and folder in `docs/`. Dated files are records
 - `DESIGN.md`, `PRODUCT.md`: the design pass's direction and its checked product facts, as written on 2026-11-17 before it went live. Records; `SCREENS.md` is current.
 - `crawl-reads.jsonl`: series snapshotted by `scripts/crawl-read.mjs --snapshot`.
 - `design-canon-review-2026-08-14.md`: the design and usability canon review.
-- `journey-walk-2026-08-24.md`, `journey-walk-2026-10-14.md`, `journey-walk-2026-11-15.md`: whole-flow journey walks. The 10-14 walk was the evidence for I-049 (closed).
+- `journey-walk-2026-08-24.md`, `journey-walk-2026-10-14.md`, `journey-walk-2026-11-15.md`, `journey-walk-2026-12-25-flow-1.md`: whole-flow journey walks. The 10-14 walk was the evidence for I-049 (closed).
 - `fact-check-prompt*.md`, `fact-check-2026-*.md`: external fact-check prompts and reports, rounds 1 to 5. Round 4 is the Phase 11 reference state, and `public/llms.txt` links rounds 1 to 3 by URL.

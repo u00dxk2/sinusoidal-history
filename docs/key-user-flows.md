@@ -27,17 +27,25 @@ journey-walk); update when a surface is added or a flow's steps change.
    dek, then an "In brief" block (what the site is + See the chart →, and the
    spectral headline count, derived from `verdicts.json`) and an "On this page"
    jump list over the six sections.
-2. First viewport. **Phone (<640px):** masthead, H1, a one-line dek, then
+   **Or land on `/cycles` from search**, the most-shown page (42 of 141 impressions and the only
+   click, Search Console 2026-11-20..12-26). Order since 2026-12-25: H1, the "0 of the 9"
+   sentence, "Go straight to a question" (four links to the question pages, once; all on a
+   phone's first screen), then the ten entries by ascending period, mostly below it. The links sat below all ten entries before that.
+2. First viewport. **Phone (<640px):** masthead, H1, the yellow "Check a cycle against its
+   record" button to `/cycles` (since the 2026-11-17 design pass; no dek there), then
    the glance figure — ten 24px rows, one curve per cycle on the facets'
    shared axis, each drawn as one period around its reference peak and cut at
    today, with no mark on the current year (I-048, I-061), year labels, and a
    one-line caption that carries the verdict and says the peaks were chosen
    (`glanceCaption`, `CycleOverview.tsx`; it read "Every cycle, at a glance"
    until I-048). All ten curves clear a 390x664
-   screen (since 2026-09-22; 1 of 10 before, 6 of 10 at 360x560). The rows are
-   a figure, not controls — a 24px row cannot meet the 44px tap floor — which
-   is why the dek no longer says "tap a row". **Desktop (≥640px):** masthead,
-   H1, dek, the range strip (above the tabs since 2026-10-25, I-066), tabs
+   screen (since 2026-09-22; 1 of 10 before, 6 of 10 at 360x560). Each row
+   is a button that opens that cycle's card (read on production 2026-12-25; this map said the rows
+   were not controls). **Desktop (≥640px):** masthead,
+   H1, dek, the yellow button, a second link "Move a peak yourself" (opens the Calibrate tab;
+   since 2026-12-25 an ordinary click also scrolls to the panel and puts focus on the peak slider), and a
+   ten-row picture that is not clickable. Below it, on screen or not depending on the window's height:
+   the range strip (above the tabs since 2026-10-25, I-066), tabs
    (Facets default; Overlay; Calibrate), and the first facet charts. Until 2026-09-21 the summary panel (then "State of the cycles", now
    the verdict panel) and the editor's note came first, and the first curve sat at 1381px on a 390x664 phone and
    1113px on a 1440x900 desktop — below the fold at both.
@@ -53,16 +61,22 @@ journey-walk); update when a surface is added or a flow's steps change.
    track was invisible on production until 2026-09-26 (undefined shadcn
    colour tokens; journey-walk 2026-09-26 F1).
 5. `/cycles/<slug>`: header (confidence tier + gloss) → "Does it hold up?"
-   (on the three claim pages, Turchin, Dalio and Strauss-Howe, the H1 is the
-   cycle's `question` and the verdict box sits above the curve) → period/peak/
-   paired list → curve figure (one period, cut at today) → peak calibration →
+   (on the four claim pages, Turchin, Dalio, Strauss-Howe and, since 2026-12-24, Kondratiev, the
+   H1 is the cycle's `question` and the verdict box sits above the curve; on the other pages the curve
+   comes first) → curve figure (one period, cut at today) → "Send this cycle" (also on a
+   focused card, step 4) → period/peak/paired list → peak calibration →
    the extrema of the one drawn period ("Where this curve plots its
    extrema") → paired series (CSV ↓ / upstream /
    provenance) → spectral verdict (verdict line → plain-English → figure →
    downloads → protocol links) → Reuse this (copy attribution) → open-in-chart
    CTA → footer. Until I-061 (2026-10-21) a sentence here said where the
    curve puts the current year and linked to `/state/<year>`; both are gone.
-6. Exit paths: `/methods`, `/cycles` index, `/about`.
+6. Exit paths: `/methods`, `/cycles` index, `/about`. The question links also close each cycle
+   page and `/about`.
+
+Already ships (read 2026-12-25, `git grep -n "ClaimLinks\|dp-cta\|DP_SECONDARY\|SendCycle" -- src`):
+the two home actions, the question links on `/cycles`, `/about` and every cycle page, and
+"Send this cycle".
 
 ## 2. Cite/reuse — arriving scholar or writer
 
@@ -89,6 +103,15 @@ journey-walk); update when a surface is added or a flow's steps change.
    `scripts/check-embed-snippets.mjs`, which pastes the served snippets into
    a page on another origin. Before that the frames cut off half the panel,
    the whole Huntington curve and the overlay chart (I-037).
+
+## Rotation log
+
+| Date | Flow | File |
+|---|---|---|
+| 2026-12-25 | 1, from `/cycles`, a `?focus=` link, `/cycles/dalio` and `/`; phone and laptop | `docs/journey-walk-2026-12-25-flow-1.md` |
+| 2026-11-15 | 1, phone | `docs/journey-walk-2026-11-15.md` |
+| 2026-10-14 | 1, phone and desktop | `docs/journey-walk-2026-10-14.md` |
+| 2026-10-11 | 3 (embed), round 4 | flow 3, step 3 above |
 
 ## Known flow gaps (carried)
 
