@@ -97,7 +97,7 @@ try {
         console.log(`${w} ${name}: ${rows.length} entries, expected 10`);
       }
       const firstBottom = await page.evaluate(() =>
-        Math.round(document.querySelector("header + ul > li:first-child p").getBoundingClientRect().bottom + scrollY),
+        Math.round(document.querySelector("header ~ ul > li:first-child p").getBoundingClientRect().bottom + scrollY),
       );
       const beside = rows.filter((r) => r.tagBesideName).length;
       const alone = rows.filter((r) => r.barAlone).map((r) => r.name);

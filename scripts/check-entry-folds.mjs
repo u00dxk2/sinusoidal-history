@@ -37,11 +37,12 @@ export function roster(cycles) {
       selector: '[data-overview-id="turchin_fathers_sons"] svg',
     },
     {
-      question: "Does the first cycle in the index — its name and one-line description — reach the first screen?",
+      question: "Do all the question links, the way to the pages that answer, reach the first screen?",
       path: "/cycles",
-      // The first <p> in the entry is its description. Not `a > p`: since W-002
-      // (2026-09-27) the entry is a block with a stretched name link, not one <a>.
-      selector: "header + ul > li:first-child p",
+      // The last link of the block under the opening sentence. Until 2026-12-25 this leg read the
+      // first entry's description; the links moved above the entries that day (journey-walk), so
+      // on a phone that description now starts lower and is no longer judged here.
+      selector: "header + section #claim-links-heading + ul > li:last-child a",
     },
     {
       question: "Does the in-brief answer to 'is any of this real?' reach the first screen?",

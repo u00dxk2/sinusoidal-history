@@ -2,7 +2,7 @@
 // /cycles (flag a is on there, and production's globals.css already carries the
 // `[data-dp="prose"]` rules since a2cf3a12), switches the page root from data-dp="" to
 // data-dp="prose" the way the change would, and measures check-entry-folds' /cycles answer
-// (`header + ul > li:first-child p`) under candidate CSS applied below sm.
+// (`header ~ ul > li:first-child p`) under candidate CSS applied below sm.
 //
 // Controls, both must reproduce before any candidate row is read:
 //   served   data-dp="" untouched    -> 2026-11-28 live folds: 320x568 30px, 360x560 41px spare
@@ -18,7 +18,7 @@
 import { chromium } from "../../scripts/lib/no-analytics-playwright.mjs";
 
 const URL = "https://sinusoidalhistory.com/cycles";
-const ANSWER = "header + ul > li:first-child p";
+const ANSWER = "header ~ ul > li:first-child p";
 const LEDE = "header > p:nth-of-type(2)";
 const R = '[data-dp="prose"]';
 const PHONE = "@media (max-width: 639.98px)";

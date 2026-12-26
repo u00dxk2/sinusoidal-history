@@ -34,7 +34,12 @@ const seriesList = seriesRaw as unknown as RawSeries[];
 const cycleList = cyclesRaw as unknown as RawCycle[];
 
 const ROOT = process.cwd();
-const html = renderToStaticMarkup(createElement(CyclesIndex));
+const page = renderToStaticMarkup(createElement(CyclesIndex));
+// From the list of entries on: the question links above it (2026-12-25) point at four of the
+// same pages, and an entry is found below by its first link.
+const LIST = "</section><ul";
+if (!page.includes(LIST)) throw new Error("no entry list after the question links");
+const html = page.slice(page.indexOf(LIST));
 
 function decode(s: string): string {
   return s

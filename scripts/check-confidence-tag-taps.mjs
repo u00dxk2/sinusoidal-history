@@ -26,7 +26,7 @@ const page = await ctx.newPage();
 const results = [];
 const check = (name, ok, detail) => results.push(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`);
 
-const first = "header + ul > li:first-child";
+const first = "header ~ ul > li:first-child";
 
 // 1. Tap the tag.
 await page.goto(origin + "/cycles", { waitUntil: "load" });

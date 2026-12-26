@@ -206,9 +206,9 @@ export default function CyclesIndex() {
     // H1 and lede type), each value with an sm: twin, so the first entry clears a
     // 360x560 phone screen: it was 71px below on 2026-09-25. Tighter again below
     // sm since I-093 (2026-11-29): the root, header, h1, rule, lede and list
-    // margins, 24px in all, so the first entry's description keeps its fold in the
-    // pass's text face (390x490 read CUT 14px with this spacing below 390 only,
-    // Codex r1 on d22b68a). The header keeps a 12px bottom margin, not 8px: the
+    // margins, 24px in all, so the first entry's description kept its fold in the
+    // pass's text face, until the question links took that place on 2026-12-25
+    // (390x490 read CUT 14px with this spacing below 390 only, Codex r1 on d22b68a). The header keeps a 12px bottom margin, not 8px: the
     // header link's 13px tap padding reached 3px into the first entry's stretched
     // link at 8px (docs/claims/probe-cycles-fold.mjs, link edge).
     // Re-check with
@@ -230,8 +230,9 @@ export default function CyclesIndex() {
       {/* Order is load-bearing, 2026-09-20: a 390x664 production frame showed the
           header, both preamble paragraphs and ZERO of the ten entries — an index
           whose index was entirely below the fold. The verdict sentence leads
-          because it is the line a reader repeats to a friend; the entries follow
-          immediately. The table stays on the page but below the roster: its
+          because it is the line a reader repeats to a friend; the question links
+          (since 2026-12-25) and then the entries follow. The table stays on the page
+          but below the roster: its
           Verdict column is off-screen at 390 (min-width 36rem), so promoting it
           would refill the fold with a horizontally-clipped table.
 
@@ -274,7 +275,13 @@ export default function CyclesIndex() {
         </p>
       </header>
 
-      <ul className="mt-2 sm:mt-5">
+      {/* Above the entries since 2026-12-25 (journey-walk): the search result names Dalio,
+          Strauss-Howe and Turchin, and these links to their pages sat 4.2 phone screens down,
+          below all ten entries. The cost is a phone's first screen: check-entry-folds now judges
+          these links there, not the first entry's description. */}
+      <ClaimLinks />
+
+      <ul className="mt-6 sm:mt-8">
         {byPeriod.map((cycle) => {
           const series = seriesForCycle(cycle);
           const more = MORE[cycle.id];
@@ -397,8 +404,6 @@ export default function CyclesIndex() {
           );
         })}
       </ul>
-
-      <ClaimLinks className="mt-14" />
 
       {/* The verdict table, below the roster rather than above it — see the note
           at the top of the page. Same component, same rows as

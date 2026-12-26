@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import CalibrateLink from "@/components/CalibrateLink";
 import { cycles } from "@/data/cycles";
 import { dataSeries } from "@/data/series";
 import type { Cycle } from "@/data/types";
 import { sampleDrawnPeriod } from "@/lib/cycleMath";
-import { cycleTheorist } from "@/lib/cycleRoutes";
+import { cycleCalibratePath, cycleTheorist, seriesForCycle } from "@/lib/cycleRoutes";
 import {
   DP_CTA,
   DP_HOW_DRAWN,
@@ -55,6 +57,9 @@ export default function DesignPassMasthead() {
 }
 
 function Actions() {
+  // The cycle the Calibrate tab opens on by itself: the first with a paired series.
+  const first = cycles.find((c) => seriesForCycle(c));
+  const href = first ? cycleCalibratePath(first) : "/?tab=calibrate";
   return (
     <p className="flex flex-wrap items-center gap-x-6 gap-y-1">
       <Link href="/cycles" className="dp-cta">
@@ -64,9 +69,18 @@ function Actions() {
           `hidden` class on the link itself, and a second line here pushes the glance figure
           down the first phone screen. */}
       <span className="hidden sm:inline-flex">
-        <Link href="/?tab=calibrate" className="dp-link">
-          {DP_SECONDARY}
-        </Link>
+        {/* The fallback is what the static page serves: the same link, unenhanced. */}
+        <Suspense
+          fallback={
+            <a href={href} className="dp-link">
+              {DP_SECONDARY}
+            </a>
+          }
+        >
+          <CalibrateLink href={href} className="dp-link">
+            {DP_SECONDARY}
+          </CalibrateLink>
+        </Suspense>
       </span>
     </p>
   );

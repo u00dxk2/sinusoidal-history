@@ -23,6 +23,7 @@ import {
 } from "@/lib/urlState";
 import { DEFAULT_YEAR_RANGE } from "@/lib/siteConfig";
 import { glanceClusterLine, peaksMoved } from "@/lib/overviewReading";
+import { scrollToCalibration } from "@/lib/calibrateLanding";
 
 interface VizProps {
   cycles: Cycle[];
@@ -47,8 +48,9 @@ export default function Viz({
     useOverridesState(cycles);
   // A cycle page's "calibrate this cycle" link carries `arrive` (I-022).
   // THE RULE: a page load whose URL carries `arrive` lands on the Calibrate
-  // curve, once; every other way onto the chart never scrolls. A shared or
-  // copied `arrive` URL therefore lands its opener on the curve too, which is
+  // curve, once; every other way onto the chart never scrolls, except the
+  // home page's own "Move a peak yourself" (CalibrateLink.tsx), on each press.
+  // A shared or copied `arrive` URL therefore lands its opener on the curve too, which is
   // what that link is for. It is consumed at MOUNT, never on the scroll's
   // completion: the URL param is stripped at once (so a later reload or Back
   // reads no arrival), and the pending flag below is spent the moment the
@@ -283,9 +285,6 @@ export default function Viz({
   );
 }
 
-/** Height of the "full record START–END · n=N" line r gains once its CSV loads. */
-const R_LOAD_RESERVE = 20;
-
 function CalibrationPanelWithPicker({
   cycles,
   dataSeriesByCycle,
@@ -352,18 +351,7 @@ function CalibrationPanelWithPicker({
         const facet = document.querySelector<HTMLElement>(
           `[data-facet-id="${CSS.escape(arrivalId)}"]`,
         );
-        const chart = facet?.querySelector('svg[role="img"]');
-        const r = facet?.querySelector('[aria-live="polite"]');
-        if (facet && chart && r) {
-          const facetTop = facet.getBoundingClientRect().top;
-          const chartTop = chart.getBoundingClientRect().top;
-          // r grows by a line ("full record …") when its CSV arrives; reserve it.
-          const span = r.getBoundingClientRect().bottom - chartTop + R_LOAD_RESERVE;
-          // Show as much of the facet's header above the curve as still leaves
-          // r on screen; never push the curve's top off it.
-          const above = Math.max(0, Math.min(chartTop - facetTop, window.innerHeight - span - 8));
-          window.scrollTo({ top: window.scrollY + chartTop - above, behavior: "instant" });
-        }
+        if (facet) scrollToCalibration(facet);
       });
     });
     return () => cancelAnimationFrame(frame);
@@ -378,7 +366,8 @@ function CalibrationPanelWithPicker({
   }
 
   return (
-    <div className="space-y-4">
+    // data-calibrate-panel: what CalibrateLink waits for and lands on.
+    <div className="space-y-4" data-calibrate-panel="">
       <div className="flex flex-wrap gap-2 items-center">
         <span className="text-xs uppercase tracking-wide text-foreground/55 font-medium mr-1">
           Cycle
