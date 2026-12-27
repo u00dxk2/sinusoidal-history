@@ -122,18 +122,12 @@ Read every row alongside the rationale prose. The Strauss-Howe round-4 finding (
 Adding or refreshing a CSV in `public/data/`, adding a cycle, changing a pairing or a `period_years`: read `docs/data-pipeline.md` before you start. It holds two rules moved there whole on 2026-11-04: every derived series gets a committed `scripts/build_<slug>.py`, and **the spectral verdict is manifested** (`scripts/spectral_verdict.py` aborts on a manifest mismatch; never hand-edit `public/data/spectral/`). This is the "AGENTS.md invariant" that the script's abort message names; `testedSeries.test.ts` cites AGENTS.md for the same rule.
 <!-- END:data-pipeline-pointer -->
 
-# Changed a page's words? Stamp its date
+# Four theory pages carry a date in the sitemap
 
-`src/app/sitemap.ts` gives each page the day its words last changed, read from
-`src/data/pageChanges.json`. `src/lib/pageChanges.test.ts` renders every listed page and goes red
-when a page's words move and its date does not. Run `node scripts/stamp-page-dates.mjs` on the day
-you ship and commit the JSON with the change. Never edit the JSON by hand (the seal covers the
-date, so that goes red too), and never read the date from the clock or the build. A new page in
-the sitemap needs a line in that test's page list.
-
-**After a revert, name the pages it changed back:** `node scripts/stamp-page-dates.mjs /cycles/dalio`.
-The old words return with their old stamp, so the test stays green while the date is wrong. What
-else it cannot see is in the test's header.
+Dalio, Strauss-Howe, Turchin and Kondratiev: `src/data/pageChanges.json` holds the day the text each
+page shows on load last changed. Change that text and `src/lib/pageChanges.test.ts` goes red and
+prints the entry to paste; paste it on the day you ship. It does not catch a revert. What else it
+does not cover is in its header.
 
 # The design-pass flag: two builds of one site
 

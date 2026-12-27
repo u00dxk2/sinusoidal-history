@@ -267,12 +267,11 @@ describe("sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  // 2026-11-21 (search day): HTML pages only. Dates are checked in pageChanges.test.ts.
-  it("lists only HTML pages, and never the build time", () => {
+  // 2026-11-21 (search day): HTML pages only. The four dates are checked in pageChanges.test.ts.
+  it("lists only HTML pages", () => {
     const entries = sitemap();
     for (const entry of entries) {
       expect(entry.url, entry.url).not.toMatch(/\.(md|txt|csv|json|xml)$/);
-      expect(entry.lastModified, entry.url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 });

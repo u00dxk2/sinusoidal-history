@@ -3182,7 +3182,7 @@
     },
     {
       "id": "I-115",
-      "title": "Google last read the Dalio page on 10-30 and Strauss-Howe on 11-01, before both were rewritten; the sitemap now says when each page's words changed",
+      "title": "Google last read the Dalio page on 10-30 and Strauss-Howe on 11-01, before both were rewritten; the sitemap now dates the four rewritten theory pages",
       "status": "monitoring",
       "type": "improvement",
       "priority": "P2",
@@ -3190,8 +3190,8 @@
       "identified": "2026-12-26",
       "nextEvaluation": "2027-01-04",
       "closeWhen": "Search Console's URL inspection shows a Google visit to /cycles/dalio and /cycles/strauss-howe later than 2026-12-26, or on 2027-01-31 it still does not and that is recorded.",
-      "readCommand": "curl -s https://sinusoidalhistory.com/sitemap.xml (each of the 17 URLs carries a lastmod equal to its date in src/data/pageChanges.json), then Search Console URL inspection of the two pages, read only.",
-      "notes": "2026-12-26: src/data/pageChanges.json records, per page, the day its words last changed, and src/lib/pageChanges.test.ts goes red when words move and the date does not (node scripts/stamp-page-dates.mjs sets it). It cannot see a revert or shared text; its header lists what it misses. First dates came from rendering each page at every past main commit that touched src or public/data, newest first, until its words differed. HYPOTHESIS: whether Google comes back sooner because of the date is a guess; Google may ignore it, and a visit after 12-26 does not prove the date caused it. Goal it serves: 5 Google clicks in 28 days by 2027-03-31 (1 on 12-26)."
+      "readCommand": "curl -s https://sinusoidalhistory.com/sitemap.xml (four lastmod dates, equal to src/data/pageChanges.json), then Search Console URL inspection of the two pages, read only.",
+      "notes": "2026-12-26: Dalio, Strauss-Howe, Turchin and Kondratiev each carry the day the text they show on load last changed, 2026-12-25 for all four, found by rendering each page at past main commits. src/lib/pageChanges.test.ts goes red when that text changes and the date does not; it does not catch a revert. A wider version covering 17 pages was cut back after two review rounds (PR 4). HYPOTHESIS: whether Google comes back sooner because of the date is a guess; Google may ignore it, and a visit after 12-26 does not prove the date caused it. Goal it serves: 5 Google clicks in 28 days by 2027-03-31 (1 on 12-26)."
     }
   ],
   "knownPatterns": [

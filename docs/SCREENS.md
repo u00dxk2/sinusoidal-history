@@ -36,7 +36,7 @@ moves into the system, and when a NEXT date passes.
 | `llms.txt` | `/llms.txt` | agent | Site summary for LLM tools | — | 2026-11-15 | N/A (text) |
 | Data files | `/data/*` | agent, chart | CSVs and provenance notes | — | per file | N/A (data) |
 | API | `/api/v1/cycles`, `/api/v1/series`; `/api/v1/state` answers 410 | agent | JSON | — | 2026-08-18, 2026-10-29 | N/A (JSON) |
-| robots, sitemap | `/robots.txt`, `/sitemap.xml` (`robots.ts`, `sitemap.ts`) | crawler | Crawl rules, and the URL list with the day each page's words last changed (`src/data/pageChanges.json`) | — | 2026-12-26 | N/A (machine files) |
+| robots, sitemap | `/robots.txt`, `/sitemap.xml` (`robots.ts`, `sitemap.ts`) | crawler | Crawl rules and the URL list | — | — | N/A (machine files) |
 | Favicon | `/favicon.ico` | visitor | Tab icon | — | — | N/A for tonight; no design-pass icon exists |
 
 **Counts (2026-12-06, after the embed docs page, I-103):** 21 rows. DONE 13 · NEXT 1 (embed: it renders inside other sites and ships only with its own iframe check) · HOLD 0 · N/A 7 · UNREACHED 0.

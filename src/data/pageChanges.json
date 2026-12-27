@@ -1,70 +1,18 @@
 {
-  "/": {
-    "changed": "2026-12-25",
-    "seal": "ab769bd9a37a71b954919afb"
-  },
-  "/cycles": {
-    "changed": "2026-12-25",
-    "seal": "b6907dd509e66291e8b2e18a"
-  },
-  "/poster": {
-    "changed": "2026-12-25",
-    "seal": "51feeb60bd00f3897da05e6a"
-  },
-  "/methods": {
-    "changed": "2026-11-25",
-    "seal": "129cd372e4722ae981c2617d"
-  },
-  "/about": {
-    "changed": "2026-12-25",
-    "seal": "be5b85026230ec44d53a0676"
-  },
-  "/colophon": {
-    "changed": "2026-12-25",
-    "seal": "29c6db9560cb95c3525c860c"
-  },
-  "/embed/docs": {
-    "changed": "2026-12-08",
-    "seal": "660b1e4f2cfe46e70a056db0"
-  },
-  "/cycles/khaldun": {
-    "changed": "2026-12-25",
-    "seal": "a31dec7c437545cf97d8a530"
-  },
-  "/cycles/kondratiev": {
-    "changed": "2026-12-25",
-    "seal": "61711e70d65bb6de9ab0910e"
-  },
-  "/cycles/huntington": {
-    "changed": "2026-12-25",
-    "seal": "dd385efd2f9536446cdb6fc2"
-  },
-  "/cycles/schlesinger-jr": {
-    "changed": "2026-12-25",
-    "seal": "1e29a6bb10205e8b53adf034"
-  },
-  "/cycles/perez": {
-    "changed": "2026-12-25",
-    "seal": "3141a96b43538632a34d3084"
-  },
-  "/cycles/turchin": {
-    "changed": "2026-12-25",
-    "seal": "73dfe8ea615fa6d64f983b79"
-  },
   "/cycles/dalio": {
     "changed": "2026-12-25",
-    "seal": "16176744210922c10c9e8dcb"
+    "seal": "738fb0fce3ea581047ce40f9"
   },
   "/cycles/strauss-howe": {
     "changed": "2026-12-25",
-    "seal": "5e8561e8f497ad6c28d26ed4"
+    "seal": "633d96fa1bdb104360424737"
   },
-  "/cycles/modelski": {
+  "/cycles/turchin": {
     "changed": "2026-12-25",
-    "seal": "b8c87c42667fbc167698ef15"
+    "seal": "92927896c449edc0574b990b"
   },
-  "/cycles/turchin-fathers-sons": {
+  "/cycles/kondratiev": {
     "changed": "2026-12-25",
-    "seal": "9e54220afa8d513d4416e15c"
+    "seal": "9c451b704b377c901b22f755"
   }
 }
