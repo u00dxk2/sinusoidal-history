@@ -3179,6 +3179,19 @@
       "notes": "2026-12-13 (P3, found by the I-113 battery; not caused by it): production ae35bd36 read 86/93, the same 7 FAILs as the I-113 local build. 'picker switches the facet' khaldun -> khaldun at all three sizes (the check clicks button[aria-pressed].nth(1)); 'opening Calibrate by hand does not scroll' scrollY 706 -> 662 at 320x568 (schlesinger_jr, kondratiev, plus the stray-arrive and cancelled-arrival legs). Whether the product or the check moved is UNREAD; when this check last passed is UNREAD.\n\n | 2026-12-23 (cleanup): KEEP, half the cause found (STATIC). The picker FAIL at all three sizes is the check's fault: check-calibrate-tab.mjs:86 clicks button[aria-pressed].nth(1), and since I-066 (2026-10-25) moved the range strip above the tabs (Viz.tsx:173, before Tabs at :190), the first pressed-state buttons on the page are the strip's presets (TimeRangeBrush.tsx:267), so it clicks a range preset and the cycle never changes. Fix: click button[data-chip-id].nth(1). Not made here, because it needs a browser run with its red arm. That click also narrows the range. The 706 to 662 scroll at 320x568 is still UNREAD. Date unchanged (12-17, overdue).",
       "created": "2026-12-13",
       "updated": "2026-12-23"
+    },
+    {
+      "id": "I-115",
+      "title": "Google last read the Dalio page on 10-30 and Strauss-Howe on 11-01, before both were rewritten; the sitemap now says when each page's words changed",
+      "status": "monitoring",
+      "type": "improvement",
+      "priority": "P2",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-26",
+      "nextEvaluation": "2027-01-04",
+      "closeWhen": "Search Console's URL inspection shows a Google visit to /cycles/dalio and /cycles/strauss-howe later than 2026-12-26, or on 2027-01-31 it still does not and that is recorded.",
+      "readCommand": "curl -s https://sinusoidalhistory.com/sitemap.xml (each of the 17 URLs carries a lastmod equal to its date in src/data/pageChanges.json), then Search Console URL inspection of the two pages, read only.",
+      "notes": "2026-12-26: src/data/pageChanges.json records, per page, the day its words last changed, and src/lib/pageChanges.test.ts goes red when words move and the date does not (node scripts/stamp-page-dates.mjs sets it). First dates came from rendering each page at every past main commit that touched src or public/data, newest first, until its words differed. HYPOTHESIS: whether Google comes back sooner because of the date is a guess; Google may ignore it, and a visit after 12-26 does not prove the date caused it. Goal it serves: 5 Google clicks in 28 days by 2027-03-31 (1 on 12-26)."
     }
   ],
   "knownPatterns": [

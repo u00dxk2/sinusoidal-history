@@ -122,6 +122,15 @@ Read every row alongside the rationale prose. The Strauss-Howe round-4 finding (
 Adding or refreshing a CSV in `public/data/`, adding a cycle, changing a pairing or a `period_years`: read `docs/data-pipeline.md` before you start. It holds two rules moved there whole on 2026-11-04: every derived series gets a committed `scripts/build_<slug>.py`, and **the spectral verdict is manifested** (`scripts/spectral_verdict.py` aborts on a manifest mismatch; never hand-edit `public/data/spectral/`). This is the "AGENTS.md invariant" that the script's abort message names; `testedSeries.test.ts` cites AGENTS.md for the same rule.
 <!-- END:data-pipeline-pointer -->
 
+# Changed a page's words? Stamp its date
+
+`src/app/sitemap.ts` gives each page the day its words last changed, read from
+`src/data/pageChanges.json`. `src/lib/pageChanges.test.ts` renders every listed page and goes red
+when a page's words move and its date does not. Run `node scripts/stamp-page-dates.mjs` on the day
+you ship and commit the JSON with the change. Never edit the JSON by hand (the seal covers the
+date, so that goes red too), and never read the date from the clock or the build. A new page in
+the sitemap needs a line in that test's page list. What it cannot see is in the test's header.
+
 # The design-pass flag: two builds of one site
 
 `NEXT_PUBLIC_DESIGN_PASS_VARIANT=a` switches on the 2026-11-17 design pass (`src/lib/designPass.ts`): the self-hosted Plex faces, the recorder-sheet home screen, the restyled cycle pages, 404, error screen and poster. Unset, the site builds as it was before the pass. The value is inlined at build time, so changing it needs a rebuild. Production has it on (I-087: a signed-out GET of `/` carries `data-design-variant="a"`). CI builds with it OFF, so the flag-on build is checked only by a local flag-on build and the live reads. What the pass covers, and the rollback, are in `docs/SCREENS.md`. The faces check is `scripts/check-pass-faces.mjs`, and the per-surface runners live in `docs/design-pass-2026-11-17/` (e.g. `run-poster.mjs --origin <url>`).
