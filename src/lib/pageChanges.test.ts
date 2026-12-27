@@ -10,16 +10,22 @@ import { cycles } from "@/data/cycles";
 import { cycleRoutePath, cycleSlug } from "@/lib/cycleRoutes";
 import { SITE_URL } from "@/lib/siteConfig";
 
-// The gate behind the sitemap's `lastModified` (src/app/sitemap.ts, 2026-12-27).
+// The gate behind the sitemap's `lastModified` (src/app/sitemap.ts, 2026-12-26).
 //
 // src/data/pageChanges.json holds, per page, the day its words last changed and a seal over that
 // day AND the words. This test renders every page in the sitemap and recomputes the seal, so it
 // goes red when a page's words change and nobody stamped it, and when a date is edited by hand.
 // The fix is always the same: `node scripts/stamp-page-dates.mjs`, on the day you ship.
 //
-// "Words" = the page's title, its description, and the text its own component renders. It does
-// NOT see: the shared header and footer (a menu edit is not a change to every page), text a
-// browser adds after its CSV files load, attribute text (alt, aria-label), pictures, styling.
+// "Words" = the page's own title, its description, and the text its own component renders. It
+// does NOT see (Codex r1, 2026-12-26):
+//   - the shared header, footer and the site name after each title (one edit is not 17 changes);
+//   - text a browser adds after its CSV files load, and the "Loading" text shown before that;
+//   - attribute text (alt, aria-label), pictures, styling, and a space lost beside a tag;
+//   - turning the design pass off, or a rewrite that serves another page at this address.
+// And it cannot see history. A REVERT brings back the old words WITH their old, still valid
+// stamp, so this stays green while the date is wrong. After one, name the pages it changed back:
+// `node scripts/stamp-page-dates.mjs /cycles/dalio`.
 //
 // The clock and the design-pass flag are pinned. Without the pin every page that draws a curve
 // would go red on 1 January, when "cut at today" moves by a year and nobody changed a word.
@@ -90,11 +96,16 @@ describe("the sitemap's per-page dates", () => {
     words = await allPageWords();
     vi.useRealTimers();
 
-    // Write mode, set only by scripts/stamp-page-dates.mjs: pages whose words moved get today's
-    // date; every other entry is kept byte for byte.
+    // Write mode, set by scripts/stamp-page-dates.mjs: pages whose words moved, and pages named on
+    // its command line, get today's date; every other entry is kept as it was.
     const today = process.env.PAGE_DATES_STAMP;
     if (today) {
-      const moved = new Set(unstamped(record, words));
+      // In CI a stamp would turn this gate green on a file nobody committed.
+      if (process.env.CI) throw new Error("PAGE_DATES_STAMP is set in CI: stamp locally and commit");
+      const named = (process.env.PAGE_DATES_PAGES ?? "").split(" ").filter(Boolean);
+      const unknown = named.filter((p) => !(p in words));
+      if (unknown.length) throw new Error(`not a page in the sitemap: ${unknown.join(", ")}`);
+      const moved = new Set([...unstamped(record, words), ...named]);
       record = Object.fromEntries(
         Object.keys(words).map((p) => [
           p,

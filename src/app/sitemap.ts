@@ -20,14 +20,15 @@ function entry(
 }
 
 /**
- * HTML pages only, each with the day its words last changed (2026-12-27).
+ * HTML pages only, each with the day its words last changed (2026-12-26).
  *
  * The date is read from `src/data/pageChanges.json`, never from the clock: until 2026-11-21 every
  * URL carried `new Date()`, so all of them shared the build time and moved on every deploy, and a
  * lastmod that always says "just now" is one a search engine learns to ignore. From then until
  * this record existed the honest value was none. `src/lib/pageChanges.test.ts` renders each page
  * and goes red when its words change and its date does not; `node scripts/stamp-page-dates.mjs`
- * sets the date. What counts as "words", and what the check cannot see, is in that test's header.
+ * sets the date. What counts as "words", and what the check cannot see (a revert, for one), is in
+ * that test's header.
  *
  * The plain-text mirrors (`/llms.txt`, `/about.md`, `/methods.md`, `/colophon.md`) left the
  * sitemap on 2026-11-21. Each `.md` repeats an HTML page that is listed here, and carries a

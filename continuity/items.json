@@ -3191,7 +3191,7 @@
       "nextEvaluation": "2027-01-04",
       "closeWhen": "Search Console's URL inspection shows a Google visit to /cycles/dalio and /cycles/strauss-howe later than 2026-12-26, or on 2027-01-31 it still does not and that is recorded.",
       "readCommand": "curl -s https://sinusoidalhistory.com/sitemap.xml (each of the 17 URLs carries a lastmod equal to its date in src/data/pageChanges.json), then Search Console URL inspection of the two pages, read only.",
-      "notes": "2026-12-26: src/data/pageChanges.json records, per page, the day its words last changed, and src/lib/pageChanges.test.ts goes red when words move and the date does not (node scripts/stamp-page-dates.mjs sets it). First dates came from rendering each page at every past main commit that touched src or public/data, newest first, until its words differed. HYPOTHESIS: whether Google comes back sooner because of the date is a guess; Google may ignore it, and a visit after 12-26 does not prove the date caused it. Goal it serves: 5 Google clicks in 28 days by 2027-03-31 (1 on 12-26)."
+      "notes": "2026-12-26: src/data/pageChanges.json records, per page, the day its words last changed, and src/lib/pageChanges.test.ts goes red when words move and the date does not (node scripts/stamp-page-dates.mjs sets it). It cannot see a revert or shared text; its header lists what it misses. First dates came from rendering each page at every past main commit that touched src or public/data, newest first, until its words differed. HYPOTHESIS: whether Google comes back sooner because of the date is a guess; Google may ignore it, and a visit after 12-26 does not prove the date caused it. Goal it serves: 5 Google clicks in 28 days by 2027-03-31 (1 on 12-26)."
     }
   ],
   "knownPatterns": [

@@ -129,7 +129,11 @@ Adding or refreshing a CSV in `public/data/`, adding a cycle, changing a pairing
 when a page's words move and its date does not. Run `node scripts/stamp-page-dates.mjs` on the day
 you ship and commit the JSON with the change. Never edit the JSON by hand (the seal covers the
 date, so that goes red too), and never read the date from the clock or the build. A new page in
-the sitemap needs a line in that test's page list. What it cannot see is in the test's header.
+the sitemap needs a line in that test's page list.
+
+**After a revert, name the pages it changed back:** `node scripts/stamp-page-dates.mjs /cycles/dalio`.
+The old words return with their old stamp, so the test stays green while the date is wrong. What
+else it cannot see is in the test's header.
 
 # The design-pass flag: two builds of one site
 
