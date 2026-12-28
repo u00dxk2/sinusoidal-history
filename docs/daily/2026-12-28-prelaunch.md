@@ -77,3 +77,17 @@ node C:/dev/skylark/sinusoidal-cycles/scripts/crawl-read.mjs --selfcheck
 - Recs yesterday: none, no session on 12-27. The last report's choice, I-113, shipped on 12-13.
 - Due reads: 12 due on or before 2026-12-28, from the session's one `--snapshot`.
 - Prior-day retro: none on record for this lane.
+
+### Close
+
+ACTION: COMPLETED · item I-097 · P3 5bcef29b
+
+- **Acceptance met:** the self-check passes, and fails with the link-preview rule removed. The 14-day read ends `RESULT: READ`. Commit `f2e61c9` has green CI (run 52332466774) and is live. All 12 due rows carry a 12-28 result and a new date or a close.
+- **Changed since the P3 post:** I-113's stored command now goes through the shared queue with an 8 GB limit, date 2027-01-13 unchanged. Proved with `check-due-gates-dispositioned --run I-113`: admitted at once, exit 0 in 193 seconds. The script exits 0 only when every leg passes. The total itself is not visible on this route.
+- **Evidence saved:** the full I-097 output is in `continuity/read-outputs/I-097.txt`.
+- **Hygiene draft:** 0 lines, so 0 accepted, 0 amended, 0 rejected. READ-MUTATED: none.
+- **Checks re-run at the close:** `check-due-gates-dispositioned`: "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT. `check-wait-justification`: PASS, 35 of 124 rows, 0 warnings. `check-engineering-zero`: PASS, Dependabot 0 open. No Sentry project is registered for this site, so there is no Sentry count to read.
+- **Ledger today:** closed I-095, I-097, I-101, I-114. Re-dated I-042, I-086, I-087, I-094, I-107, I-110, I-111, I-113. Added I-116.
+- **Pending reads:** 2027-01-04 W-005 · 01-12 I-086, I-112 · 01-13 I-113 outcome · 01-31 I-087, I-107, I-110, I-111, I-115, I-116 · 02-01 I-042, I-094.
+- **Held until 2027-01-04:** the Dalio and Strauss-Howe pages, the sitemap and the `/cycles` title.
+- **Instruction lines that cost time:** none in this repo's files. The time went to two stored read limits of 180 seconds that were too short (I-113, I-114), now 600. Searched: this session's work only, not every instruction file.

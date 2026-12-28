@@ -1,0 +1,18 @@
+# saved by hand 2026-12-28 from the closing read (crawl-read.mjs --files --days 14, exit 0)
+
+sinusoidal-history — figure files and share cards, last 14d
+849 log lines matched /cycles/*/curve.svg and /og*
+
+curve.svg:
+    204  browser-ish: kondratiev 36, khaldun 34, huntington 33, schlesinger-jr 30, perez 22, turchin 19, dalio 18, strauss-howe 7, modelski 5
+     79  crawler: turchin 11, dalio 10, khaldun 10, huntington 10, modelski 9, perez 9, kondratiev 8, strauss-howe 7, schlesinger-jr 5
+      3  self / tooling: dalio 3
+
+og card:
+    498  browser-ish: (none in path) 56, (not a cycle id) 46, turchin 43, schlesinger_jr 41, strauss_howe 41, dalio 40, kondratiev 40, khaldun 39, huntington 39, modelski 39, perez 38, turchin_fathers_sons 36
+     41  crawler: (none in path) 17, huntington 4, modelski 4, kondratiev 4, strauss_howe 3, khaldun 2, dalio 2, turchin 2, turchin_fathers_sons 1, perez 1, schlesinger_jr 1
+      4  self / tooling: dalio 2, (not a cycle id) 1, (none in path) 1
+      1  link preview: perez 1
+
+8 matching request(s) were not a served GET and are left out.
+RESULT: READ (both kinds show a known tooling fetch)
