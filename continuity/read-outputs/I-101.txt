@@ -1,0 +1,8 @@
+# read-output sidecar for I-101 — written by check-due-gates-dispositioned --run
+# readCommand: git -C C:/dev/skylark/sinusoidal-cycles grep -n "og?cycle=" -- src/lib/cycleRoutes.ts src/app
+# ran: 2026-12-28T15:12:41.435Z · exit: 0
+# lines: 2 · sha256: ca390783e69d2982 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+src/app/(app)/cycles/[id]/page.tsx:93:  const ogImage = `/og?cycle=${cycle.id}`;
+src/app/og/routeFonts.test.ts:27:  await GET(new Request("https://sinusoidalhistory.com/og?cycle=kondratiev"));

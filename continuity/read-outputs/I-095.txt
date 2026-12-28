@@ -1,0 +1,66 @@
+# read-output sidecar for I-095 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/sinusoidal-cycles/docs/claims/probe-cycles-fold.mjs
+# ran: 2026-12-28T15:16:39.966Z · exit: 1
+# lines: 60 · sha256: 62034e956ef4acf9 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+320x568 served      answer bottom 781 -> CUT 213px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · CONTROL expected 30 -> MISSED (candidate rows UNREAD) · served data-dp="prose", expected "" · verdict bottom 849 (CUT 281px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@558+83 name@558+54 tag@624+17
+320x568 baseline    answer bottom 781 -> CUT 213px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · CONTROL expected 11 -> MISSED (candidate rows UNREAD) · verdict bottom 849 (CUT 281px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@558+83 name@558+54 tag@624+17
+320x568 spacing     answer bottom 761 -> CUT 193px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 829 (CUT 261px) · link edge -1:none,-3:none,-5:header
+320x568 ledeLead    answer bottom 773 -> CUT 205px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 841 (CUT 273px) · link edge -1:header,-3:header,-5:header
+320x568 h1          answer bottom 777 -> CUT 209px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 845 (CUT 277px) · link edge -1:header,-3:header,-5:header
+320x568 descLead    answer bottom 773 -> CUT 205px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 841 (CUT 273px) · link edge -1:header,-3:header,-5:header
+320x568 nameFlex    answer bottom 781 -> CUT 213px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 849 (CUT 281px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@558+83 name@558+54 tag@624+17
+320x568 nameFlexSpacing answer bottom 761 -> CUT 193px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 829 (CUT 261px) · link edge -1:none,-3:none,-5:header
+320x568 shipped     answer bottom 761 -> CUT 193px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 829 (CUT 261px) · link edge -1:none,-3:none,-5:header
+320x568 revised     answer bottom 765 -> CUT 197px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 833 (CUT 265px) · link edge -1:header,-3:header,-5:header
+320x568 all         answer bottom 742 -> CUT 174px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 810 (CUT 242px) · link edge -1:none,-3:none,-5:header
+320x568 spacingLede answer bottom 753 -> CUT 185px · lede 6 line(s) in dpDisplay · desc 7 line(s) in dpText · verdict bottom 821 (CUT 253px) · link edge -1:none,-3:none,-5:header
+360x560 served      answer bottom 766 -> CUT 206px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · CONTROL expected 41 -> MISSED (candidate rows UNREAD) · served data-dp="prose", expected "" · verdict bottom 834 (CUT 274px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@554+83 name@554+54 tag@620+17
+360x560 baseline    answer bottom 766 -> CUT 206px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · CONTROL expected -18 -> MISSED (candidate rows UNREAD) · verdict bottom 834 (CUT 274px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@554+83 name@554+54 tag@620+17
+360x560 spacing     answer bottom 746 -> CUT 186px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 814 (CUT 254px) · link edge -1:none,-3:none,-5:header
+360x560 ledeLead    answer bottom 758 -> CUT 198px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 826 (CUT 266px) · link edge -1:header,-3:header,-5:header
+360x560 h1          answer bottom 762 -> CUT 202px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 830 (CUT 270px) · link edge -1:header,-3:header,-5:header
+360x560 descLead    answer bottom 759 -> CUT 199px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 827 (CUT 267px) · link edge -1:header,-3:header,-5:header
+360x560 nameFlex    answer bottom 766 -> CUT 206px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 834 (CUT 274px) · link edge -1:header,-3:header,-5:header
+    h1@131+33 rule@172+1 lede@181+116 nameRow@554+83 name@554+54 tag@620+17
+360x560 nameFlexSpacing answer bottom 746 -> CUT 186px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 814 (CUT 254px) · link edge -1:none,-3:none,-5:header
+360x560 shipped     answer bottom 746 -> CUT 186px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 814 (CUT 254px) · link edge -1:none,-3:none,-5:header
+360x560 revised     answer bottom 750 -> CUT 190px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 818 (CUT 258px) · link edge -1:header,-3:header,-5:header
+360x560 all         answer bottom 728 -> CUT 168px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 796 (CUT 236px) · link edge -1:none,-3:none,-5:header
+360x560 spacingLede answer bottom 738 -> CUT 178px · lede 6 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 806 (CUT 246px) · link edge -1:none,-3:none,-5:header
+390x664 served      answer bottom 724 -> CUT 60px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · served data-dp="prose", expected "" · verdict bottom 772 (CUT 108px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x664 baseline    answer bottom 724 -> CUT 60px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 108px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x664 spacing     answer bottom 704 -> CUT 40px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 752 (CUT 88px) · link edge -1:none,-3:none,-5:header
+390x664 ledeLead    answer bottom 718 -> CUT 54px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 766 (CUT 102px) · link edge -1:header,-3:header,-5:header
+390x664 h1          answer bottom 720 -> CUT 56px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 768 (CUT 104px) · link edge -1:header,-3:header,-5:header
+390x664 descLead    answer bottom 717 -> CUT 53px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 766 (CUT 102px) · link edge -1:header,-3:header,-5:header
+390x664 nameFlex    answer bottom 724 -> CUT 60px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 108px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x664 nameFlexSpacing answer bottom 704 -> CUT 40px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 752 (CUT 88px) · link edge -1:none,-3:none,-5:header
+390x664 shipped     answer bottom 724 -> CUT 60px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 108px) · link edge -1:header,-3:header,-5:header
+390x664 revised     answer bottom 708 -> CUT 44px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 756 (CUT 92px) · link edge -1:header,-3:header,-5:header
+390x664 all         answer bottom 687 -> CUT 23px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 736 (CUT 72px) · link edge -1:none,-3:none,-5:header
+390x664 spacingLede answer bottom 698 -> CUT 34px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 746 (CUT 82px) · link edge -1:none,-3:none,-5:header
+390x490 served      answer bottom 724 -> CUT 234px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · served data-dp="prose", expected "" · verdict bottom 772 (CUT 282px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x490 baseline    answer bottom 724 -> CUT 234px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 282px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x490 spacing     answer bottom 704 -> CUT 214px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 752 (CUT 262px) · link edge -1:none,-3:none,-5:header
+390x490 ledeLead    answer bottom 718 -> CUT 228px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 766 (CUT 276px) · link edge -1:header,-3:header,-5:header
+390x490 h1          answer bottom 720 -> CUT 230px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 768 (CUT 278px) · link edge -1:header,-3:header,-5:header
+390x490 descLead    answer bottom 717 -> CUT 227px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 766 (CUT 276px) · link edge -1:header,-3:header,-5:header
+390x490 nameFlex    answer bottom 724 -> CUT 234px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 282px) · link edge -1:header,-3:header,-5:header
+    h1@139+33 rule@180+1 lede@189+93 nameRow@538+56 name@538+27 tag@577+17
+390x490 nameFlexSpacing answer bottom 704 -> CUT 214px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 752 (CUT 262px) · link edge -1:none,-3:none,-5:header
+390x490 shipped     answer bottom 724 -> CUT 234px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 772 (CUT 282px) · link edge -1:header,-3:header,-5:header
+390x490 revised     answer bottom 708 -> CUT 218px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 756 (CUT 266px) · link edge -1:header,-3:header,-5:header
+390x490 all         answer bottom 687 -> CUT 197px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 736 (CUT 246px) · link edge -1:none,-3:none,-5:header
+390x490 spacingLede answer bottom 698 -> CUT 208px · lede 5 line(s) in dpDisplay · desc 6 line(s) in dpText · verdict bottom 746 (CUT 256px) · link edge -1:none,-3:none,-5:header

@@ -1,0 +1,28 @@
+# read-output sidecar for I-111 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query "SELECT timestamp, event, distinct_id, properties.$current_url AS url, properties.$referring_domain AS ref, properties.is_synthetic AS syn FROM events WHERE properties.app = 'sinusoidal-cycles' AND properties.$os = 'iOS' AND timestamp > toDateTime('2026-12-11 11:05:00') ORDER BY timestamp ASC LIMIT 200"
+# ran: 2026-12-28T15:13:12.347Z · exit: 0
+# lines: 22 · sha256: 54b3f9d310e60920 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+timestamp	event	distinct_id	url	ref	syn
+2026-12-19T03:17:19.190000Z	$pageview	01a28c4d-cbc1-781d-b71c-4c9092a61b3a	https://sinusoidalhistory.com/?focus=huntington	$direct	false
+2026-12-19T04:25:42.357000Z	$pageview	01a28c8c-67f2-7f09-9eff-cbe855041824	https://sinusoidalhistory.com/?focus=huntington	$direct	false
+2026-12-19T05:34:03.643000Z	$pageview	01a28cca-fc79-799e-81c2-ff8fc49b54b3	https://sinusoidalhistory.com/?focus=huntington	$direct	false
+2026-12-19T09:00:03.182000Z	$pageview	01a28d87-93f7-73e0-901f-cbdc095b11fc	https://sinusoidalhistory.com/?focus=huntington	$direct	false
+2026-12-23T03:57:21.982000Z	$pageview	01a2a10b-de79-7de8-a04e-a478ca90eb83	https://sinusoidalhistory.com/	$direct	true
+2026-12-23T03:57:24.607000Z	$pageleave	01a2a10b-de79-7de8-a04e-a478ca90eb83	https://sinusoidalhistory.com/	$direct	true
+2026-12-23T03:57:24.993000Z	$pageview	01a2a10b-ead0-7b33-9220-dbc494097cda	https://sinusoidalhistory.com/cycles/turchin-fathers-sons	$direct	true
+2026-12-23T03:57:27.609000Z	$pageleave	01a2a10b-ead0-7b33-9220-dbc494097cda	https://sinusoidalhistory.com/cycles/turchin-fathers-sons	$direct	true
+2026-12-28T04:59:56.287000Z	$pageview	01a2bb04-f079-7db7-9451-45ae4fbdf5f7	https://sinusoidalhistory.com/	$direct	true
+2026-12-28T04:59:58.740000Z	$pageview	01a2bb04-faa1-7171-a0e8-c79e599f071d	https://sinusoidalhistory.com/embed/docs	$direct	true
+2026-12-28T05:00:36.692000Z	$pageview	01a2bb05-8ecd-747d-8f4d-1cd998cc606e	https://sinusoidalhistory.com/embed/docs	$direct	true
+2026-12-28T05:02:41.696000Z	$pageview	01a2bb07-7721-7b00-8c6e-a63a7d1fcbdd	https://sinusoidalhistory.com/cycles/dalio	sinusoidalhistory.com	false
+2026-12-28T05:02:43.679000Z	$pageleave	01a2bb07-7721-7b00-8c6e-a63a7d1fcbdd	https://sinusoidalhistory.com/cycles/dalio	sinusoidalhistory.com	false
+2026-12-28T05:02:46.280000Z	$pageview	01a2bb07-8913-79b1-9077-83ca2b7c7352	https://sinusoidalhistory.com/	sinusoidalhistory.com	false
+2026-12-28T05:02:48.247000Z	$pageleave	01a2bb07-8913-79b1-9077-83ca2b7c7352	https://sinusoidalhistory.com/	sinusoidalhistory.com	false
+2026-12-28T05:02:48.816000Z	$pageview	01a2bb07-92ed-7b1a-abd2-4ae315a32143	https://sinusoidalhistory.com/embed/docs	$direct	true
+2026-12-28T05:02:51.223000Z	$pageview	01a2bb07-9c73-7eb5-9634-79f2bc748abf	https://sinusoidalhistory.com/cycles/dalio	$direct	true
+2026-12-28T05:02:53.941000Z	$pageview	01a2bb07-a706-77c7-93a7-fa5f98cfcde1	https://sinusoidalhistory.com/cycles	$direct	true
+2026-12-28T05:02:55.801000Z	$pageview	01a2bb07-ae4c-7345-ad1c-d722a5bb4bb9	https://sinusoidalhistory.com/poster	$direct	true
+population: project 454749, query: SELECT timestamp, event, distinct_id, properties.$current_url AS url, properties.$referring_domain AS ref, properties.is_synthetic AS syn FROM events WHERE properties.app = 'sinusoidal-cycles' AND properties.$os = 'iOS' AND timestamp > toDateTime('2026-12-11 11:05:00') ORDER BY timestamp ASC LIMIT 2
+RESULT: 19 rows (exit 0)

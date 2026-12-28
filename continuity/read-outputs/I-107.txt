@@ -1,12 +1,31 @@
 # read-output sidecar for I-107 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/skylark-site/scripts/posthog-hogql-read.mjs --key-env POSTHOG_READ_API_KEY --project 454749 --query "SELECT properties.$pathname AS path, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND timestamp > toDateTime('2026-12-07 18:00:00') GROUP BY path, syn ORDER BY last DESC"
-# ran: 2026-12-11T16:12:31.435Z · exit: 0
-# lines: 6 · sha256: 19b134b5a47a8245 (first 16 hex of the output below)
+# ran: 2026-12-28T15:12:49.887Z · exit: 0
+# lines: 25 · sha256: 60639f901e01f9c7 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 path	syn	n	last
-/	false	13	2026-12-11T11:29:18.601000Z
-/cycles/schlesinger-jr	false	1	2026-12-11T09:48:36.102000Z
-/cycles/kondratiev	false	1	2026-12-11T09:47:27.058000Z
+/cycles	false	5	2026-12-28T15:00:17.971000Z
+/cycles/perez	false	2	2026-12-28T09:15:43.940000Z
+/cycles/schlesinger-jr	false	2	2026-12-28T07:45:48.323000Z
+/cycles/dalio	false	3	2026-12-28T07:45:19.696000Z
+/about	false	4	2026-12-28T07:45:15.952000Z
+/cycles/turchin	false	3	2026-12-28T07:44:37.099000Z
+/poster	true	1	2026-12-28T05:02:55.801000Z
+/cycles	true	1	2026-12-28T05:02:53.941000Z
+/cycles/dalio	true	1	2026-12-28T05:02:51.223000Z
+/embed/docs	true	3	2026-12-28T05:02:48.816000Z
+/	false	57	2026-12-28T05:02:46.280000Z
+/	true	3	2026-12-28T04:59:56.287000Z
+/:unmatched	false	10	2026-12-28T02:15:29.736000Z
+/cycles/strauss-howe	false	1	2026-12-27T08:06:33.983000Z
+/methods	false	3	2026-12-27T01:52:07.726000Z
+/cycles/turchin-fathers-sons	false	3	2026-12-26T00:08:33.768000Z
+/cycles/khaldun	false	2	2026-12-24T13:21:32.553000Z
+/poster	false	4	2026-12-23T08:36:47.462000Z
+/cycles/turchin-fathers-sons	true	2	2026-12-23T03:58:28.198000Z
+/cycles/modelski	false	1	2026-12-20T09:32:59.560000Z
+/cycles/huntington	false	1	2026-12-18T11:10:48.355000Z
+/cycles/kondratiev	false	2	2026-12-17T14:24:29.652000Z
 population: project 454749, query: SELECT properties.$pathname AS path, properties.is_synthetic AS syn, count() AS n, max(timestamp) AS last FROM events WHERE properties.app = 'sinusoidal-cycles' AND event = '$pageview' AND timestamp > toDateTime('2026-12-07 18:00:00') GROUP BY path, syn ORDER BY last DESC
-RESULT: 3 rows (exit 0)
+RESULT: 22 rows (exit 0)

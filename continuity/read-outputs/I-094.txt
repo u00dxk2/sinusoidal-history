@@ -1,0 +1,7 @@
+# read-output sidecar for I-094 — written by check-due-gates-dispositioned --run
+# readCommand: git -C C:/dev/skylark/sinusoidal-cycles grep -n "next/font/google" -- src
+# ran: 2026-12-28T15:12:38.167Z · exit: 0
+# lines: 1 · sha256: c37992c50591ca26 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+src/app/layout.tsx:2:import { Geist, Geist_Mono, Fraunces } from "next/font/google";

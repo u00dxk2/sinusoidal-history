@@ -143,8 +143,15 @@ const linkAbsent = (r) => r.links.length === 0 && r.line === "";
 
 console.log(`origin ${origin} · ${cycles.length} cycles`);
 const browser = await chromium.launch();
-for (const [w, h] of sizes) {
-  for (const { id, reference_peak_year: peak, period_years: period } of cycles) {
+// The sizes run side by side, two cycles at a time in each: one after another, the whole check ran
+// past the 10 minutes a due read may take (I-113, 2026-12-28). Every page is its own context, so
+// no two share stubs or focus. Up to 8 pages are open at once: about 6.5 GB, so queue it with
+// --mem 8 (heavy-gate). The output is interleaved; each line names its size and cycle.
+await Promise.all(sizes.map(async ([w, h]) => {
+  const queue = [...cycles];
+  const worker = async () => {
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const { id, reference_peak_year: peak, period_years: period } = next;
     const url = sentUrl(id);
     const open = async (path, mode) => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
@@ -252,7 +259,9 @@ for (const [w, h] of sizes) {
       }
     }
   }
-}
+  };
+  await Promise.all([worker(), worker()]);
+}));
 
 // The preview, parsed by the browser's own HTML parser, so entities are decoded.
 const reader = await browser.newPage();

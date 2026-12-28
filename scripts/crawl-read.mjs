@@ -27,6 +27,12 @@
  *   $env:RENDER_API_KEY = [System.Environment]::GetEnvironmentVariable('RENDER_API_KEY','User')
  *   node scripts/crawl-read.mjs
  *
+ * --files (I-097) asks a narrower question, fast: who fetched a cycle's figure file
+ * (/cycles/<slug>/curve.svg) or its share card (/og?cycle=<id>)? It asks Render for those paths
+ * only and reports aggregates. Fetch one of each with curl first: the read must show both under
+ * "self / tooling", or its zeros mean nothing. It cannot see a PNG save (made in the browser),
+ * and "browser-ish" is a user-agent shape, not proof of a person.
+ *
  * Self-check (no network, no key needed):
  *   node scripts/crawl-read.mjs --selfcheck
  */
@@ -83,6 +89,7 @@ export function parseEntry(entry) {
     ts: entry.timestamp,
     path: labels.path ?? "?",
     status: labels.statusCode ?? "?",
+    method: labels.method ?? "?",
     ua,
     who: classify(ua),
   };
@@ -114,7 +121,74 @@ export function assertUsableBody(body) {
   }
 }
 
-async function fetchRequestLogs(apiKey, startTime, endTime) {
+/** Bots that fetch a page because someone pasted its link: a share, not a reader. */
+const PREVIEW = /facebookexternalhit|Twitterbot|Slackbot|Discordbot|LinkedInBot|WhatsApp|TelegramBot|SkypeUriPreview/i;
+
+export const FILE_PATHS = ["/cycles/*/curve.svg", "/og*"];
+
+/** "curve.svg" or "og card" plus its cycle, or null for any other path. */
+export function fileOf(p) {
+  const svg = /^\/cycles\/([^/]+)\/curve\.svg$/.exec(routeOf(p));
+  if (svg) return { kind: "curve.svg", cycle: svg[1] };
+  if (routeOf(p) !== "/og") return null;
+  const cycle = new URLSearchParams(String(p).split("?")[1] ?? "").get("cycle");
+  if (cycle === null) return { kind: "og card", cycle: "(none in path)" };
+  return { kind: "og card", cycle: /^[a-z_]+$/.test(cycle) ? cycle : "(not a cycle id)" };
+}
+
+/** Who asked for a file. Preview bots first: WhatsApp's user agent does not say "bot". */
+export function fileAudience(ua) {
+  if (PREVIEW.test(ua ?? "")) return "link preview";
+  if (/HeadlessChrome/i.test(ua ?? "")) return "self / tooling";
+  const who = classify(ua);
+  return ["self / tooling", "browser-ish", "unknown (no UA)"].includes(who) ? who : "crawler";
+}
+
+/** kind -> audience -> cycle -> count, for GETs answered 2xx or 304. The rest are counted apart. */
+export function countFiles(rows) {
+  const counts = { "curve.svg": {}, "og card": {} };
+  let other = 0;
+  for (const r of rows) {
+    const file = fileOf(r.path);
+    if (!file) continue;
+    const served = statusClass(r.status) === "accepted" || String(r.status) === "304";
+    if (r.method !== "GET" || !served) {
+      other++;
+      continue;
+    }
+    const byCycle = (counts[file.kind][fileAudience(r.ua)] ??= {});
+    byCycle[file.cycle] = (byCycle[file.cycle] ?? 0) + 1;
+  }
+  return { counts, other };
+}
+
+function reportFiles(rows, days, truncated) {
+  const { counts, other } = countFiles(rows);
+  console.log(`\nsinusoidal-history — figure files and share cards, last ${days}d`);
+  console.log(`${rows.length} log lines matched ${FILE_PATHS.join(" and ")}`);
+  let controls = 0;
+  for (const [kind, audiences] of Object.entries(counts)) {
+    console.log(`\n${kind}:`);
+    if (audiences["self / tooling"]) controls++;
+    if (Object.keys(audiences).length === 0) console.log("      0");
+    for (const [who, byCycle] of Object.entries(audiences)) {
+      const total = Object.values(byCycle).reduce((a, b) => a + b, 0);
+      const list = Object.entries(byCycle).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} ${n}`);
+      console.log(`  ${String(total).padStart(5)}  ${who}: ${list.join(", ")}`);
+    }
+  }
+  console.log(`\n${other} matching request(s) were not a served GET and are left out.`);
+  if (truncated) console.log(`INCOMPLETE READ: hit the ${MAX_PAGES}-page cap; counts are a lower bound.`);
+  const ok = controls === 2 && !truncated;
+  console.log(
+    ok
+      ? "RESULT: READ (both kinds show a known tooling fetch)"
+      : "RESULT: UNREAD (a kind has no known tooling fetch, or the read was cut); a zero here proves nothing"
+  );
+  if (!ok) process.exitCode = 2;
+}
+
+async function fetchRequestLogs(apiKey, startTime, endTime, paths = []) {
   const rows = [];
   let cursorEnd = endTime;
   let truncated = false;
@@ -123,7 +197,8 @@ async function fetchRequestLogs(apiKey, startTime, endTime) {
     const url =
       `https://api.render.com/v1/logs?ownerId=${OWNER_ID}&resource=${SERVICE_ID}` +
       `&type=request&limit=100&direction=backward` +
-      `&startTime=${encodeURIComponent(startTime)}&endTime=${encodeURIComponent(cursorEnd)}`;
+      `&startTime=${encodeURIComponent(startTime)}&endTime=${encodeURIComponent(cursorEnd)}` +
+      paths.map((p) => `&path=${encodeURIComponent(p)}`).join("");
     const res = await fetch(url, { headers: { Authorization: `Bearer ${apiKey}` } });
     if (res.status === 429) {
       // Render's API allows 30 requests/min; a 14-day read paginates well past
@@ -448,6 +523,35 @@ async function selfcheck() {
   await rm(scratch, { force: true });
   assert(refused, "appendSnapshot refuses to append to a torn/corrupt JSONL");
 
+  // I-097 — the --files leg.
+  const chrome = "Mozilla/5.0 (Macintosh) Chrome/131 Safari/537.36";
+  const hit = (p, ua, status = "200", method = "GET") => ({ path: p, ua, status, method });
+  const files = countFiles([
+    hit("/cycles/dalio/curve.svg", chrome),
+    hit("/cycles/dalio/curve.svg", chrome, "304"),
+    hit("/cycles/dalio/curve.svg", "compatible; GPTBot/1.4"),
+    hit("/cycles/dalio/curve.svg", chrome, "404"),
+    hit("/cycles/dalio/curve.svg", chrome, "200", "HEAD"),
+    hit("/cycles/dalio", chrome),
+    hit("/og?cycle=turchin", "WhatsApp/2.23"),
+    hit("/og?cycle=turchin", "Twitterbot/1.0"),
+    hit("/og?cycle=perez", "curl/8.21.0"),
+    hit("/og?cycle=perez", "Mozilla/5.0 HeadlessChrome/131"),
+    hit("/og", chrome),
+    hit("/og?cycle=../../.env", chrome),
+    hit("/ogre", chrome),
+  ]);
+  const wanted = {
+    "curve.svg": { "browser-ish": { dalio: 2 }, crawler: { dalio: 1 } },
+    "og card": {
+      "link preview": { turchin: 2 },
+      "self / tooling": { perez: 2 },
+      "browser-ish": { "(none in path)": 1, "(not a cycle id)": 1 },
+    },
+  };
+  assert(JSON.stringify(files.counts) === JSON.stringify(wanted), "--files counts by kind, audience, cycle");
+  assert(files.other === 2, "a 404 and a HEAD are left out of the file counts, and counted apart");
+
   console.log("selfcheck ok");
 }
 
@@ -467,8 +571,10 @@ async function main() {
   const { rows, truncated } = await fetchRequestLogs(
     apiKey,
     start.toISOString(),
-    end.toISOString()
+    end.toISOString(),
+    argv.includes("--files") ? FILE_PATHS : []
   );
+  if (argv.includes("--files")) return reportFiles(rows, days, truncated);
   const totals = report(rows, days, truncated);
 
   if (argv.includes("--snapshot")) {

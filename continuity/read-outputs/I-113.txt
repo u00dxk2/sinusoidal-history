@@ -1,0 +1,415 @@
+# read-output sidecar for I-113 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-send-cycle.mjs https://sinusoidalhistory.com
+# ran: 2026-12-28T16:01:12.457Z · exit: 0
+# lines: 409 · sha256: 01ad81502dd57407 (first 16 hex of the output below)
+# truncated: true (cut at the 65536-byte sidecar cap)
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+origin https://sinusoidalhistory.com · 10 cycles
+PASS  256x600 card khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  256x600 card kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  256x600 card khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  1280x800 card kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  390x664 card khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  1280x800 card khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  320x568 card kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  320x568 card khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  390x664 card kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  256x600 card kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  256x600 moved khaldun: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved khaldun: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 card kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  1280x800 card khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  320x568 card kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  256x600 moved kondratiev: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved kondratiev: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  320x568 card khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  390x664 card khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  1280x800 card kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  320x568 card kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  256x600 moved khaldun: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  1280x800 card khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  256x600 moved kondratiev: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  390x664 card kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  390x664 card khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  320x568 card khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  1280x800 card kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  320x568 card kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  256x600 card schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  256x600 card huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  390x664 card kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  256x600 card schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  320x568 card khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  256x600 card huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  1280x800 card khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  1280x800 card kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  320x568 card kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  1280x800 card kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  320x568 card kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  256x600 moved schlesinger_jr: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  390x664 card khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  256x600 moved schlesinger_jr: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  390x664 card khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  320x568 card khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  390x664 card kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  256x600 moved huntington: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  320x568 card khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  256x600 moved huntington: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 card khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  1280x800 page kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  1280x800 page kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  320x568 page kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  256x600 moved schlesinger_jr: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  390x664 page kondratiev: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page kondratiev: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line=""
+PASS  390x664 page khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  1280x800 page khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page khaldun: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 page khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  320x568 page khaldun: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line=""
+PASS  256x600 moved huntington: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  256x600 card perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  1280x800 page kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  256x600 card perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  390x664 page kondratiev: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  256x600 card turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  1280x800 page khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  320x568 page kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  256x600 card turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  1280x800 page kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  320x568 page khaldun: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  256x600 moved perez: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved perez: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 page kondratiev: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/kondratiev"}] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  390x664 page khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  1280x800 page khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  256x600 moved turchin: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  320x568 page kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  256x600 moved turchin: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 page kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  320x568 page khaldun: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/khaldun"}] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  1280x800 page khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  390x664 page kondratiev: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="Link copied." line=""
+PASS  390x664 page khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  256x600 moved perez: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  320x568 page kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  256x600 moved turchin: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  320x568 page kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  1280x800 page kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  1280x800 page kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  390x664 page khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  320x568 page khaldun: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="Link copied." line=""
+PASS  390x664 page kondratiev: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/kondratiev"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  1280x800 page khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  256x600 card dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  390x664 page kondratiev: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev" byRole=1
+PASS  1280x800 page khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  256x600 card dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  256x600 card strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 moved kondratiev: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  390x664 moved khaldun: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,64] described=true height=44 plain=44
+PASS  256x600 card strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  320x568 moved kondratiev: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 page khaldun: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/khaldun"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  390x664 moved khaldun: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 moved khaldun: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  320x568 page khaldun: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun" byRole=1
+PASS  390x664 moved kondratiev: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,63.1] described=true height=44 plain=44
+PASS  1280x800 moved kondratiev: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  1280x800 moved khaldun: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 moved kondratiev: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 moved kondratiev: copy  — copied="Published cycle link copied." note=null line=""
+PASS  256x600 moved dalio: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved strauss_howe: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved dalio: copy  — copied="Published cycle link copied." note=null line=""
+PASS  256x600 moved strauss_howe: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 moved kondratiev: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  320x568 moved khaldun: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  390x664 moved khaldun: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  320x568 moved khaldun: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 moved khaldun: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  390x664 moved kondratiev: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  256x600 moved dalio: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  1280x800 moved kondratiev: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/kondratiev"
+PASS  390x664 card huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  256x600 moved strauss_howe: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  320x568 moved khaldun: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/khaldun"
+PASS  390x664 card huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  1280x800 card huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  320x568 card huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  390x664 card schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  256x600 card turchin_fathers_sons: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  256x600 card turchin_fathers_sons: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin-fathers-sons"}] writes=[] copied="" line=""
+PASS  1280x800 card schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  256x600 card modelski: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  256x600 card modelski: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/modelski"}] writes=[] copied="" line=""
+PASS  320x568 card schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  320x568 card huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 card schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 card huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  390x664 card huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  256x600 moved turchin_fathers_sons: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved turchin_fathers_sons: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  256x600 moved modelski: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[1,1,119.8,0] described=true height=44 plain=44
+PASS  256x600 moved modelski: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 card schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  320x568 card huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  1280x800 card schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  1280x800 card huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  390x664 card huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  256x600 moved turchin_fathers_sons: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/turchin-fathers-sons"
+PASS  390x664 card schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  1280x800 card schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  320x568 card huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  320x568 card schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  256x600 moved modelski: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/modelski"
+PASS  390x664 card schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  390x664 card huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 card huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  390x664 card huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  320x568 card schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  320x568 card huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 card schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  320x568 card huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  390x664 page huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  390x664 page huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  390x664 card schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 card huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  320x568 page huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 card schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  1280x800 card huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  1280x800 page schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  1280x800 page schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  320x568 card schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  320x568 card schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  390x664 page huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 page huntington: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 page huntington: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line=""
+PASS  390x664 page schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  320x568 page huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 page schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  320x568 page schlesinger_jr: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  320x568 page schlesinger_jr: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line=""
+PASS  390x664 page schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 page huntington: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  390x664 page huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  1280x800 page schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  320x568 page huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  390x664 page schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  390x664 page huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  320x568 page schlesinger_jr: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 page huntington: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/huntington"}] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  1280x800 page schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  320x568 page huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  390x664 page huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  390x664 page schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  390x664 page huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  320x568 page huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  1280x800 page huntington: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="Link copied." line=""
+PASS  320x568 page schlesinger_jr: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/schlesinger-jr"}] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  320x568 moved huntington: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  390x664 moved huntington: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,63.1] described=true height=44 plain=44
+PASS  320x568 moved huntington: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 page schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  390x664 moved huntington: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 page schlesinger_jr: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="Link copied." line=""
+PASS  1280x800 page schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  1280x800 page huntington: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/huntington"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  390x664 page schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 page huntington: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/huntington" byRole=1
+PASS  390x664 page schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  320x568 moved huntington: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  1280x800 moved schlesinger_jr: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  1280x800 moved schlesinger_jr: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 moved huntington: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  320x568 page schlesinger_jr: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/schlesinger-jr"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  390x664 moved schlesinger_jr: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,64] described=true height=44 plain=44
+PASS  1280x800 moved huntington: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  320x568 page schlesinger_jr: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr" byRole=1
+PASS  390x664 moved schlesinger_jr: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 moved huntington: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 moved schlesinger_jr: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  390x664 card perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  320x568 card perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  1280x800 moved schlesinger_jr: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  320x568 moved schlesinger_jr: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 moved schlesinger_jr: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  1280x800 moved huntington: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/huntington"
+PASS  320x568 card perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 card perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  1280x800 card perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 moved schlesinger_jr: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/schlesinger-jr"
+PASS  390x664 card turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  1280x800 card turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  390x664 card turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  320x568 card perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  390x664 card perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  320x568 card turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  320x568 card turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  390x664 card perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  390x664 card turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  1280x800 card turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  320x568 card perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  1280x800 card perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  320x568 card turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 card perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 card turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  390x664 card perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  1280x800 card turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  320x568 card perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  320x568 card perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  390x664 page perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  320x568 card turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  390x664 page perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  390x664 card turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  1280x800 card turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  320x568 page perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  1280x800 card perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 page perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  1280x800 card perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  320x568 card turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  390x664 card turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  1280x800 card turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 card turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  1280x800 card turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  320x568 page perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  1280x800 page perez: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  1280x800 page perez: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line=""
+PASS  320x568 card turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 page turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  1280x800 page turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  320x568 page perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  1280x800 page turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  320x568 page turchin: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 page turchin: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line=""
+PASS  390x664 page turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  1280x800 page perez: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 page perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  320x568 page perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  1280x800 page turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  320x568 page turchin: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 page turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  1280x800 page turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  390x664 page turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  1280x800 page perez: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/perez"}] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  390x664 page perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  320x568 page perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 page perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  320x568 page perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  1280x800 page perez: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="Link copied." line=""
+PASS  390x664 page turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  320x568 page turchin: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/turchin"}] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  1280x800 page turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  390x664 moved perez: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,64] described=true height=44 plain=44
+PASS  390x664 page turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  390x664 moved perez: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 moved perez: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  320x568 moved perez: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 page perez: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/perez"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 moved turchin: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,64] described=true height=44 plain=44
+PASS  320x568 page turchin: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="Link copied." line=""
+PASS  1280x800 page perez: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/perez" byRole=1
+PASS  390x664 moved turchin: copy  — copied="Published cycle link copied." note=null line=""
+PASS  1280x800 page turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 moved perez: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  1280x800 page turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  1280x800 moved perez: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  1280x800 moved perez: copy  — copied="Published cycle link copied." note=null line=""
+PASS  320x568 page turchin: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/turchin"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  320x568 page turchin: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/turchin" byRole=1
+PASS  320x568 moved perez: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  390x664 moved turchin: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  1280x800 moved turchin: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[15,15,119.8,785.1] described=true height=44 plain=44
+PASS  390x664 card dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 moved turchin: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  320x568 card dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 moved turchin: the note shows, fits its row, describes the button and adds no height  — note="Sends the published cycle." fits=true margins(top,bottom,left,right)=[8,8,119.8,0] described=true height=44 plain=44
+PASS  390x664 card strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  320x568 moved turchin: copy  — copied="Published cycle link copied." note=null line=""
+PASS  390x664 card strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  1280x800 moved turchin: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 card dalio: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  1280x800 moved perez: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/perez"
+PASS  1280x800 card strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 moved turchin: blocked  — copied="" note="Sends the published cycle." line="Here is the link: https://sinusoidalhistory.com/cycles/turchin"
+PASS  390x664 card dalio: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  1280x800 card strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  390x664 card strauss_howe: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  1280x800 card dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 card dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  320x568 card dalio: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  390x664 card dalio: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  320x568 card strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  320x568 card strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  390x664 card strauss_howe: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  1280x800 card dalio: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  320x568 card dalio: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  390x664 card dalio: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  390x664 card dalio: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/dalio" byRole=1
+PASS  1280x800 card strauss_howe: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  390x664 card strauss_howe: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  320x568 card strauss_howe: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  390x664 page dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  1280x800 card strauss_howe: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  320x568 card dalio: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  390x664 card strauss_howe: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  320x568 card strauss_howe: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  390x664 card strauss_howe: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe" byRole=1
+PASS  390x664 page strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page dalio: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  320x568 card strauss_howe: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  390x664 page strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  1280x800 card strauss_howe: copy  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  320x568 card dalio: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/dalio"
+PASS  320x568 card dalio: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/dalio" byRole=1
+PASS  1280x800 card strauss_howe: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  1280x800 card strauss_howe: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe" byRole=1
+PASS  390x664 page strauss_howe: abort  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  1280x800 card dalio: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  320x568 card strauss_howe: blocked  — shares=[] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="" line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe"
+PASS  320x568 page dalio: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  390x664 page dalio: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=["https://sinusoidalhistory.com/cycles/dalio"] copied="Link copied." line=""
+PASS  320x568 card strauss_howe: a second, unanswered press leaves the link  — writes=2 line="Here is the link: https://sinusoidalhistory.com/cycles/strauss-howe" byRole=1
+PASS  320x568 page dalio: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/dalio"}] writes=[] copied="" line=""
+PASS  1280x800 page strauss_howe: one visible control, >= 44px tall, inside the page, no note  — count=1 height=44
+PASS  1280x800 page strauss_howe: share  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=[] copied="" line=""
+PASS  390x664 page strauss_howe: refused  — shares=[{"url":"https://sinusoidalhistory.com/cycles/strauss-howe"}] writes=["https://sinusoidalhistory.com/cycles/strauss-howe"] copied="Link copied." line=""
+PASS  1280x800 car

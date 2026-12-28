@@ -123,6 +123,10 @@ window, so an un-snapshotted finding stops being checkable once the window rolls
 past it; `docs/crawl-reads.jsonl` is the series that survives, and it is what the
 next read diffs against.
 
+**`--files`** (since 2026-12-28) reads only the figure files (`/cycles/<slug>/curve.svg`) and share
+cards (`/og?cycle=<id>`) and splits them by who asked, in under a minute. Fetch one of each with
+curl first: `RESULT: READ` needs both. It writes no snapshot.
+
 Two standing cautions on its output:
 
 - `browser-ish` and `unknown (no UA)` are **UA-shape buckets, not humans.** Never

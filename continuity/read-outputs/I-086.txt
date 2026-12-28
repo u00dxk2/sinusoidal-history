@@ -1,89 +1,251 @@
 # read-output sidecar for I-086 — written by check-due-gates-dispositioned --run
-# readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com
-# ran: 2026-12-09T15:38:29.933Z · exit: 0
-# lines: 83 · sha256: c1dba2bdeb4280d9 (first 16 hex of the output below)
+# readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-focused-calibrate.mjs https://sinusoidalhistory.com --size 320x568 --size 256x600 --size 240x600
+# ran: 2026-12-28T15:22:24.037Z · exit: 0
+# lines: 245 · sha256: 104406834455391d (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 origin https://sinusoidalhistory.com
-PASS  390x664 khaldun: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 khaldun: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 khaldun: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 kondratiev: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 kondratiev: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 kondratiev: mid-drag, the curve is on screen and has moved  — chart top 0.41, slider bottom 324 of 664, curve moved
-PASS  390x664 huntington: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 huntington: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 huntington: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 schlesinger_jr: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 schlesinger_jr: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 schlesinger_jr: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 perez: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 perez: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 perez: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 turchin: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 turchin: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 turchin: mid-drag, the curve is on screen and has moved  — chart top 0.41, slider bottom 324 of 664, curve moved
-PASS  390x664 dalio: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 dalio: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 dalio: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 strauss_howe: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 strauss_howe: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
-PASS  390x664 modelski: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  390x664 modelski: chart top + peak slider fit one screen  — span=323px of 664
-PASS  390x664 modelski: mid-drag, the curve is on screen and has moved  — chart top -0.47, slider bottom 323 of 664, curve moved
 PASS  320x568 khaldun: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 khaldun: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 khaldun: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 khaldun: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 khaldun: the peak slider says the published 1789 after a drag, and nothing extra before it (I-112)  — before: now 1789 "1789" · after: now 1807 "1807, 18 years after the published 1789" (want "1807, 18 years after the published 1789")
+PASS  320x568 khaldun: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 khaldun: the period drag changed the period  — aria-valuenow 120 → 102
+PASS  320x568 khaldun: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 khaldun: the period slider says the published 120 after a drag, and nothing extra before it (I-112)  — before: now 120 "120 years" · after: now 102 "102 years, 18 fewer than the published 120" (want "102 years, 18 fewer than the published 120")
+PASS  320x568 khaldun: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 kondratiev: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 kondratiev: chart top + peak slider fit one screen  — span=323px of 568
+PASS  320x568 kondratiev: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.1 → 312.6 → 312.6, max shift 0.5px
+PASS  320x568 kondratiev: the peak slider says the published 1973 after a drag, and nothing extra before it (I-112)  — before: now 1973 "1973" · after: now 1991 "1991, 18 years after the published 1973" (want "1991, 18 years after the published 1973")
+PASS  320x568 kondratiev: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.5 → 384.0
+PASS  320x568 kondratiev: the period drag changed the period  — aria-valuenow 54 → 46
+PASS  320x568 kondratiev: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.0 → 383.5 → 383.5, max shift 0.5px
+PASS  320x568 kondratiev: the period slider says the published 54 after a drag, and nothing extra before it (I-112)  — before: now 54 "54 years" · after: now 46 "46 years, 8 fewer than the published 54" (want "46 years, 8 fewer than the published 54")
 PASS  320x568 kondratiev: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
 PASS  320x568 huntington: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 huntington: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 huntington: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 huntington: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 huntington: the peak slider says the published 1968 after a drag, and nothing extra before it (I-112)  — before: now 1968 "1968" · after: now 1986 "1986, 18 years after the published 1968" (want "1986, 18 years after the published 1968")
+PASS  320x568 huntington: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 huntington: the period drag changed the period  — aria-valuenow 60 → 51
+PASS  320x568 huntington: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 huntington: the period slider says the published 60 after a drag, and nothing extra before it (I-112)  — before: now 60 "60 years" · after: now 51 "51 years, 9 fewer than the published 60" (want "51 years, 9 fewer than the published 60")
+PASS  320x568 huntington: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 schlesinger_jr: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 schlesinger_jr: chart top + peak slider fit one screen  — span=323px of 568
+PASS  320x568 schlesinger_jr: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.1 → 312.6 → 312.6, max shift 0.5px
+PASS  320x568 schlesinger_jr: the peak slider says the published 1970 after a drag, and nothing extra before it (I-112)  — before: now 1970 "1970" · after: now 1988 "1988, 18 years after the published 1970" (want "1988, 18 years after the published 1970")
+PASS  320x568 schlesinger_jr: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.5 → 384.0
+PASS  320x568 schlesinger_jr: the period drag changed the period  — aria-valuenow 30 → 26
+PASS  320x568 schlesinger_jr: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.0 → 383.6 → 383.6, max shift 0.4px
+PASS  320x568 schlesinger_jr: the period slider says the published 30 after a drag, and nothing extra before it (I-112)  — before: now 30 "30 years" · after: now 26 "26 years, 4 fewer than the published 30" (want "26 years, 4 fewer than the published 30")
 PASS  320x568 schlesinger_jr: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
 PASS  320x568 perez: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 perez: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 perez: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 perez: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 perez: the peak slider says the published 2000 after a drag, and nothing extra before it (I-112)  — before: now 2000 "2000" · after: now 2018 "2018, 18 years after the published 2000" (want "2018, 18 years after the published 2000")
+PASS  320x568 perez: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 perez: the period drag changed the period  — aria-valuenow 55 → 47
+PASS  320x568 perez: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 perez: the period slider says the published 55 after a drag, and nothing extra before it (I-112)  — before: now 55 "55 years" · after: now 47 "47 years, 8 fewer than the published 55" (want "47 years, 8 fewer than the published 55")
+PASS  320x568 perez: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 turchin: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 turchin: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 turchin: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 turchin: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 turchin: the peak slider says the published 2020 after a drag, and nothing extra before it (I-112)  — before: now 2020 "2020" · after: now 2038 "2038, 18 years after the published 2020" (want "2038, 18 years after the published 2020")
+PASS  320x568 turchin: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 turchin: the period drag changed the period  — aria-valuenow 150 → 128
+PASS  320x568 turchin: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.0 → 384.0, max shift 0.5px
+PASS  320x568 turchin: the period slider says the published 150 after a drag, and nothing extra before it (I-112)  — before: now 150 "150 years" · after: now 128 "128 years, 22 fewer than the published 150" (want "128 years, 22 fewer than the published 150")
+PASS  320x568 turchin: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 dalio: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 dalio: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 dalio: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 dalio: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 dalio: the peak slider says the published 1950 after a drag, and nothing extra before it (I-112)  — before: now 1950 "1950" · after: now 1968 "1968, 18 years after the published 1950" (want "1968, 18 years after the published 1950")
+PASS  320x568 dalio: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 dalio: the period drag changed the period  — aria-valuenow 75 → 64
+PASS  320x568 dalio: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 dalio: the period slider says the published 75 after a drag, and nothing extra before it (I-112)  — before: now 75 "75 years" · after: now 64 "64 years, 11 fewer than the published 75" (want "64 years, 11 fewer than the published 75")
+PASS  320x568 dalio: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 strauss_howe: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 strauss_howe: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
+PASS  320x568 strauss_howe: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 strauss_howe: the peak slider says the published 1955 after a drag, and nothing extra before it (I-112)  — before: now 1955 "1955" · after: now 1973 "1973, 18 years after the published 1955" (want "1973, 18 years after the published 1955")
+PASS  320x568 strauss_howe: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 strauss_howe: the period drag changed the period  — aria-valuenow 84 → 71
+PASS  320x568 strauss_howe: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 strauss_howe: the period slider says the published 84 after a drag, and nothing extra before it (I-112)  — before: now 84 "84 years" · after: now 71 "71 years, 13 fewer than the published 84" (want "71 years, 13 fewer than the published 84")
+PASS  320x568 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
 PASS  320x568 modelski: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
 PASS  320x568 modelski: chart top + peak slider fit one screen  — span=323px of 568
-PASS  320x568 modelski: mid-drag, the curve is on screen and has moved  — chart top 0.16, slider bottom 324 of 568, curve moved
-PASS  1280x800 khaldun: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 khaldun: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 khaldun: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 kondratiev: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 kondratiev: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 kondratiev: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 huntington: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 huntington: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 huntington: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 schlesinger_jr: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 schlesinger_jr: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 schlesinger_jr: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 perez: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 perez: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 perez: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 turchin: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 turchin: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 turchin: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 dalio: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 dalio: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 dalio: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 strauss_howe: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 strauss_howe: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-PASS  1280x800 modelski: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
-PASS  1280x800 modelski: chart top + peak slider fit one screen  — span=323px of 800
-PASS  1280x800 modelski: mid-drag, the curve is on screen and has moved  — chart top -0.22, slider bottom 323 of 800, curve moved
-81/81 PASS (9 paired cycles)
+PASS  320x568 modelski: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.1 → 312.1, max shift 0.5px
+PASS  320x568 modelski: the peak slider says the published 1945 after a drag, and nothing extra before it (I-112)  — before: now 1945 "1945" · after: now 1963 "1963, 18 years after the published 1945" (want "1963, 18 years after the published 1945")
+PASS  320x568 modelski: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.5
+PASS  320x568 modelski: the period drag changed the period  — aria-valuenow 110 → 94
+PASS  320x568 modelski: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.5 → 384.1 → 384.1, max shift 0.6px
+PASS  320x568 modelski: the period slider says the published 110 after a drag, and nothing extra before it (I-112)  — before: now 110 "110 years" · after: now 94 "94 years, 16 fewer than the published 110" (want "94 years, 16 fewer than the published 110")
+PASS  320x568 modelski: mid-drag, the curve is on screen and has moved  — chart top -0.34, slider bottom 323 of 568, curve moved
+PASS  256x600 khaldun: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 khaldun: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 khaldun: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 khaldun: the peak slider says the published 1789 after a drag, and nothing extra before it (I-112)  — before: now 1789 "1789" · after: now 1807 "1807, 18 years after the published 1789" (want "1807, 18 years after the published 1789")
+PASS  256x600 khaldun: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 khaldun: the period drag changed the period  — aria-valuenow 120 → 102
+PASS  256x600 khaldun: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 khaldun: the period slider says the published 120 after a drag, and nothing extra before it (I-112)  — before: now 120 "120 years" · after: now 102 "102 years, 18 fewer than the published 120" (want "102 years, 18 fewer than the published 120")
+PASS  256x600 khaldun: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 kondratiev: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 kondratiev: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 kondratiev: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.3 → 312.3, max shift 0.4px
+PASS  256x600 kondratiev: the peak slider says the published 1973 after a drag, and nothing extra before it (I-112)  — before: now 1973 "1973" · after: now 1991 "1991, 18 years after the published 1973" (want "1991, 18 years after the published 1973")
+PASS  256x600 kondratiev: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.7
+PASS  256x600 kondratiev: the period drag changed the period  — aria-valuenow 54 → 46
+PASS  256x600 kondratiev: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.7 → 384.3 → 384.3, max shift 0.6px
+PASS  256x600 kondratiev: the period slider says the published 54 after a drag, and nothing extra before it (I-112)  — before: now 54 "54 years" · after: now 46 "46 years, 8 fewer than the published 54" (want "46 years, 8 fewer than the published 54")
+PASS  256x600 kondratiev: mid-drag, the curve is on screen and has moved  — chart top -0.14, slider bottom 323 of 600, curve moved
+PASS  256x600 huntington: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 huntington: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 huntington: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 huntington: the peak slider says the published 1968 after a drag, and nothing extra before it (I-112)  — before: now 1968 "1968" · after: now 1986 "1986, 18 years after the published 1968" (want "1986, 18 years after the published 1968")
+PASS  256x600 huntington: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 huntington: the period drag changed the period  — aria-valuenow 60 → 51
+PASS  256x600 huntington: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 huntington: the period slider says the published 60 after a drag, and nothing extra before it (I-112)  — before: now 60 "60 years" · after: now 51 "51 years, 9 fewer than the published 60" (want "51 years, 9 fewer than the published 60")
+PASS  256x600 huntington: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 schlesinger_jr: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 schlesinger_jr: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 schlesinger_jr: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 schlesinger_jr: the peak slider says the published 1970 after a drag, and nothing extra before it (I-112)  — before: now 1970 "1970" · after: now 1988 "1988, 18 years after the published 1970" (want "1988, 18 years after the published 1970")
+PASS  256x600 schlesinger_jr: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 schlesinger_jr: the period drag changed the period  — aria-valuenow 30 → 26
+PASS  256x600 schlesinger_jr: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 schlesinger_jr: the period slider says the published 30 after a drag, and nothing extra before it (I-112)  — before: now 30 "30 years" · after: now 26 "26 years, 4 fewer than the published 30" (want "26 years, 4 fewer than the published 30")
+PASS  256x600 schlesinger_jr: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 perez: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 perez: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 perez: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 perez: the peak slider says the published 2000 after a drag, and nothing extra before it (I-112)  — before: now 2000 "2000" · after: now 2018 "2018, 18 years after the published 2000" (want "2018, 18 years after the published 2000")
+PASS  256x600 perez: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 perez: the period drag changed the period  — aria-valuenow 55 → 47
+PASS  256x600 perez: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 perez: the period slider says the published 55 after a drag, and nothing extra before it (I-112)  — before: now 55 "55 years" · after: now 47 "47 years, 8 fewer than the published 55" (want "47 years, 8 fewer than the published 55")
+PASS  256x600 perez: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 turchin: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 turchin: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 turchin: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.6 → 312.3 → 312.3, max shift 0.4px
+PASS  256x600 turchin: the peak slider says the published 2020 after a drag, and nothing extra before it (I-112)  — before: now 2020 "2020" · after: now 2038 "2038, 18 years after the published 2020" (want "2038, 18 years after the published 2020")
+PASS  256x600 turchin: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.0 → 383.7
+PASS  256x600 turchin: the period drag changed the period  — aria-valuenow 150 → 128
+PASS  256x600 turchin: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.7 → 384.3 → 384.3, max shift 0.6px
+PASS  256x600 turchin: the period slider says the published 150 after a drag, and nothing extra before it (I-112)  — before: now 150 "150 years" · after: now 128 "128 years, 22 fewer than the published 150" (want "128 years, 22 fewer than the published 150")
+PASS  256x600 turchin: mid-drag, the curve is on screen and has moved  — chart top -0.14, slider bottom 323 of 600, curve moved
+PASS  256x600 dalio: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 dalio: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 dalio: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 dalio: the peak slider says the published 1950 after a drag, and nothing extra before it (I-112)  — before: now 1950 "1950" · after: now 1968 "1968, 18 years after the published 1950" (want "1968, 18 years after the published 1950")
+PASS  256x600 dalio: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 dalio: the period drag changed the period  — aria-valuenow 75 → 64
+PASS  256x600 dalio: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 dalio: the period slider says the published 75 after a drag, and nothing extra before it (I-112)  — before: now 75 "75 years" · after: now 64 "64 years, 11 fewer than the published 75" (want "64 years, 11 fewer than the published 75")
+PASS  256x600 dalio: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 strauss_howe: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 strauss_howe: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 strauss_howe: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 strauss_howe: the peak slider says the published 1955 after a drag, and nothing extra before it (I-112)  — before: now 1955 "1955" · after: now 1973 "1973, 18 years after the published 1955" (want "1973, 18 years after the published 1955")
+PASS  256x600 strauss_howe: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 strauss_howe: the period drag changed the period  — aria-valuenow 84 → 71
+PASS  256x600 strauss_howe: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 strauss_howe: the period slider says the published 84 after a drag, and nothing extra before it (I-112)  — before: now 84 "84 years" · after: now 71 "71 years, 13 fewer than the published 84" (want "71 years, 13 fewer than the published 84")
+PASS  256x600 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  256x600 modelski: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  256x600 modelski: chart top + peak slider fit one screen  — span=323px of 600
+PASS  256x600 modelski: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.8 → 312.4 → 312.4, max shift 0.4px
+PASS  256x600 modelski: the peak slider says the published 1945 after a drag, and nothing extra before it (I-112)  — before: now 1945 "1945" · after: now 1963 "1963, 18 years after the published 1945" (want "1963, 18 years after the published 1945")
+PASS  256x600 modelski: the period slider holds still while the peak is dragged (I-086)  — period slider top 384.2 → 383.8
+PASS  256x600 modelski: the period drag changed the period  — aria-valuenow 110 → 94
+PASS  256x600 modelski: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 383.8 → 383.4 → 383.4, max shift 0.4px
+PASS  256x600 modelski: the period slider says the published 110 after a drag, and nothing extra before it (I-112)  — before: now 110 "110 years" · after: now 94 "94 years, 16 fewer than the published 110" (want "94 years, 16 fewer than the published 110")
+PASS  256x600 modelski: mid-drag, the curve is on screen and has moved  — chart top -0.02, slider bottom 323 of 600, curve moved
+PASS  240x600 khaldun: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 khaldun: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 khaldun: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 khaldun: the peak slider says the published 1789 after a drag, and nothing extra before it (I-112)  — before: now 1789 "1789" · after: now 1807 "1807, 18 years after the published 1789" (want "1807, 18 years after the published 1789")
+PASS  240x600 khaldun: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 khaldun: the period drag changed the period  — aria-valuenow 120 → 102
+PASS  240x600 khaldun: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 khaldun: the period slider says the published 120 after a drag, and nothing extra before it (I-112)  — before: now 120 "120 years" · after: now 102 "102 years, 18 fewer than the published 120" (want "102 years, 18 fewer than the published 120")
+PASS  240x600 khaldun: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 kondratiev: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 kondratiev: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 kondratiev: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.1 → 312.8 → 312.8, max shift 0.6px
+PASS  240x600 kondratiev: the peak slider says the published 1973 after a drag, and nothing extra before it (I-112)  — before: now 1973 "1973" · after: now 1991 "1991, 18 years after the published 1973" (want "1991, 18 years after the published 1973")
+PASS  240x600 kondratiev: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.5 → 384.2
+PASS  240x600 kondratiev: the period drag changed the period  — aria-valuenow 54 → 46
+PASS  240x600 kondratiev: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.2 → 383.7 → 383.7, max shift 0.5px
+PASS  240x600 kondratiev: the period slider says the published 54 after a drag, and nothing extra before it (I-112)  — before: now 54 "54 years" · after: now 46 "46 years, 8 fewer than the published 54" (want "46 years, 8 fewer than the published 54")
+PASS  240x600 kondratiev: mid-drag, the curve is on screen and has moved  — chart top 0.36, slider bottom 324 of 600, curve moved
+PASS  240x600 huntington: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 huntington: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 huntington: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 huntington: the peak slider says the published 1968 after a drag, and nothing extra before it (I-112)  — before: now 1968 "1968" · after: now 1986 "1986, 18 years after the published 1968" (want "1986, 18 years after the published 1968")
+PASS  240x600 huntington: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 huntington: the period drag changed the period  — aria-valuenow 60 → 51
+PASS  240x600 huntington: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 huntington: the period slider says the published 60 after a drag, and nothing extra before it (I-112)  — before: now 60 "60 years" · after: now 51 "51 years, 9 fewer than the published 60" (want "51 years, 9 fewer than the published 60")
+PASS  240x600 huntington: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 schlesinger_jr: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 schlesinger_jr: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 schlesinger_jr: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 schlesinger_jr: the peak slider says the published 1970 after a drag, and nothing extra before it (I-112)  — before: now 1970 "1970" · after: now 1988 "1988, 18 years after the published 1970" (want "1988, 18 years after the published 1970")
+PASS  240x600 schlesinger_jr: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 schlesinger_jr: the period drag changed the period  — aria-valuenow 30 → 26
+PASS  240x600 schlesinger_jr: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 schlesinger_jr: the period slider says the published 30 after a drag, and nothing extra before it (I-112)  — before: now 30 "30 years" · after: now 26 "26 years, 4 fewer than the published 30" (want "26 years, 4 fewer than the published 30")
+PASS  240x600 schlesinger_jr: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 perez: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 perez: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 perez: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 perez: the peak slider says the published 2000 after a drag, and nothing extra before it (I-112)  — before: now 2000 "2000" · after: now 2018 "2018, 18 years after the published 2000" (want "2018, 18 years after the published 2000")
+PASS  240x600 perez: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 perez: the period drag changed the period  — aria-valuenow 55 → 47
+PASS  240x600 perez: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 perez: the period slider says the published 55 after a drag, and nothing extra before it (I-112)  — before: now 55 "55 years" · after: now 47 "47 years, 8 fewer than the published 55" (want "47 years, 8 fewer than the published 55")
+PASS  240x600 perez: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 turchin: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 turchin: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 turchin: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.1 → 312.8 → 312.8, max shift 0.6px
+PASS  240x600 turchin: the peak slider says the published 2020 after a drag, and nothing extra before it (I-112)  — before: now 2020 "2020" · after: now 2038 "2038, 18 years after the published 2020" (want "2038, 18 years after the published 2020")
+PASS  240x600 turchin: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.5 → 384.2
+PASS  240x600 turchin: the period drag changed the period  — aria-valuenow 150 → 128
+PASS  240x600 turchin: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.2 → 383.7 → 383.7, max shift 0.5px
+PASS  240x600 turchin: the period slider says the published 150 after a drag, and nothing extra before it (I-112)  — before: now 150 "150 years" · after: now 128 "128 years, 22 fewer than the published 150" (want "128 years, 22 fewer than the published 150")
+PASS  240x600 turchin: mid-drag, the curve is on screen and has moved  — chart top 0.36, slider bottom 324 of 600, curve moved
+PASS  240x600 dalio: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 dalio: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 dalio: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 dalio: the peak slider says the published 1950 after a drag, and nothing extra before it (I-112)  — before: now 1950 "1950" · after: now 1968 "1968, 18 years after the published 1950" (want "1968, 18 years after the published 1950")
+PASS  240x600 dalio: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 dalio: the period drag changed the period  — aria-valuenow 75 → 64
+PASS  240x600 dalio: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 dalio: the period slider says the published 75 after a drag, and nothing extra before it (I-112)  — before: now 75 "75 years" · after: now 64 "64 years, 11 fewer than the published 75" (want "64 years, 11 fewer than the published 75")
+PASS  240x600 dalio: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 strauss_howe: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 strauss_howe: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 strauss_howe: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 strauss_howe: the peak slider says the published 1955 after a drag, and nothing extra before it (I-112)  — before: now 1955 "1955" · after: now 1973 "1973, 18 years after the published 1955" (want "1973, 18 years after the published 1955")
+PASS  240x600 strauss_howe: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 strauss_howe: the period drag changed the period  — aria-valuenow 84 → 71
+PASS  240x600 strauss_howe: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 strauss_howe: the period slider says the published 84 after a drag, and nothing extra before it (I-112)  — before: now 84 "84 years" · after: now 71 "71 years, 13 fewer than the published 84" (want "71 years, 13 fewer than the published 84")
+PASS  240x600 strauss_howe: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+PASS  240x600 modelski: both sliders precede the description and peak-calibration text in the DOM  — sliders-first
+PASS  240x600 modelski: chart top + peak slider fit one screen  — span=323px of 600
+PASS  240x600 modelski: the peak slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 312.3 → 312.9 → 312.9, max shift 0.6px
+PASS  240x600 modelski: the peak slider says the published 1945 after a drag, and nothing extra before it (I-112)  — before: now 1945 "1945" · after: now 1963 "1963, 18 years after the published 1945" (want "1963, 18 years after the published 1945")
+PASS  240x600 modelski: the period slider holds still while the peak is dragged (I-086)  — period slider top 383.7 → 384.3
+PASS  240x600 modelski: the period drag changed the period  — aria-valuenow 110 → 94
+PASS  240x600 modelski: the period slider holds still under the drag (I-086)  — label lines 1/1/1 (before/mid/after), slider top 384.3 → 383.8 → 383.8, max shift 0.5px
+PASS  240x600 modelski: the period slider says the published 110 after a drag, and nothing extra before it (I-112)  — before: now 110 "110 years" · after: now 94 "94 years, 16 fewer than the published 110" (want "94 years, 16 fewer than the published 110")
+PASS  240x600 modelski: mid-drag, the curve is on screen and has moved  — chart top 0.48, slider bottom 324 of 600, curve moved
+243/243 PASS (9 paired cycles)

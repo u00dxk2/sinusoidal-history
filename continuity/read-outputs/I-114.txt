@@ -1,0 +1,100 @@
+# read-output sidecar for I-114 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/sinusoidal-cycles/scripts/check-calibrate-tab.mjs https://sinusoidalhistory.com
+# ran: 2026-12-28T15:57:37.208Z · exit: 0
+# lines: 94 · sha256: 4bf7391b2a5d2036 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+PASS  390x664 exactly one facet mounted in Calibrate tab  — count=1
+PASS  390x664 chart svg present
+PASS  390x664 r states its scope  — full record 1800–2011 · n=212
+PASS  390x664 year axis inside the facet  — labels=6
+PASS  390x664 chart top + peak slider fit one screen  — span=351px of 664
+PASS  390x664 peak drag moves the drawn curve
+PASS  390x664 r changes with it
+PASS  390x664 reset restores the curve
+PASS  390x664 picker switches the facet  — khaldun -> kondratiev
+PASS  390x664 header opens Facets on that cycle  — focus=kondratiev
+PASS  390x664 Calibrate opens on the focused cycle (schlesinger_jr)  — facet=schlesinger_jr · chip pressed: schlesinger_jr
+PASS  390x664 opening Calibrate by hand does not scroll (schlesinger_jr)  — scrollY 619 -> 619 (max 4188) · tab on screen 310 -> 285
+PASS  390x664 Calibrate opens on the focused cycle (kondratiev)  — facet=kondratiev · chip pressed: kondratiev
+PASS  390x664 opening Calibrate by hand does not scroll (kondratiev)  — scrollY 619 -> 619 (max 3794) · tab on screen 310 -> 285
+PASS  390x664 schlesinger-jr: a Calibrate link within 3 screens  — at 1273px (1.9 screens)
+PASS  390x664 schlesinger-jr: one tap lands on its Calibrate chip  — chip pressed: schlesinger_jr
+PASS  390x664 schlesinger-jr: curve and a loaded r on one screen after the tap  — curve top 121, r bottom 656 of 664, r=0.123
+PASS  390x664 schlesinger-jr: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=schlesinger_jr
+PASS  390x664 schlesinger-jr: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1324)
+PASS  390x664 schlesinger-jr: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1324)
+PASS  390x664 schlesinger-jr: reopening Calibrate by hand after the arrival does not scroll  — scrollY 554 -> 554 (max 4122) · tab on screen 310 -> 284
+PASS  390x664 kondratiev: a Calibrate link within 3 screens  — at 1327px (2.0 screens)
+PASS  390x664 kondratiev: one tap lands on its Calibrate chip  — chip pressed: kondratiev
+PASS  390x664 kondratiev: curve and a loaded r on one screen after the tap  — curve top 121, r bottom 656 of 664, r=-0.168
+PASS  390x664 kondratiev: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=kondratiev
+PASS  390x664 kondratiev: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1342)
+PASS  390x664 kondratiev: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1342)
+PASS  390x664 kondratiev: reopening Calibrate by hand after the arrival does not scroll  — scrollY 554 -> 554 (max 3728) · tab on screen 310 -> 284
+PASS  390x664 a stray arrive=1 on Facets never scrolls a hand-opened Calibrate  — scrollY 619 -> 619 (max 3794) · tab on screen 310 -> 285 · ?tab=calibrate&focus=kondratiev
+PASS  390x664 the race harness cancelled the arrival before its scroll  — observer fired=true · selected tab=Facets
+PASS  390x664 a cancelled arrival never scrolls a hand-opened Calibrate later  — scrollY 619 -> 619 (max 3794) · tab on screen 310 -> 285 · ?focus=kondratiev&tab=calibrate
+PASS  1440x900 exactly one facet mounted in Calibrate tab  — count=1
+PASS  1440x900 chart svg present
+PASS  1440x900 r states its scope  — full record 1800–2011 · n=212
+PASS  1440x900 year axis inside the facet  — labels=10
+PASS  1440x900 chart top + peak slider fit one screen  — span=351px of 900
+PASS  1440x900 peak drag moves the drawn curve
+PASS  1440x900 r changes with it
+PASS  1440x900 reset restores the curve
+PASS  1440x900 picker switches the facet  — khaldun -> kondratiev
+PASS  1440x900 header opens Facets on that cycle  — focus=kondratiev
+PASS  1440x900 Calibrate opens on the focused cycle (schlesinger_jr)  — facet=schlesinger_jr · chip pressed: schlesinger_jr
+PASS  1440x900 opening Calibrate by hand does not scroll (schlesinger_jr)  — scrollY 577 -> 577 (max 2696) · tab on screen 428 -> 428
+PASS  1440x900 Calibrate opens on the focused cycle (kondratiev)  — facet=kondratiev · chip pressed: kondratiev
+PASS  1440x900 opening Calibrate by hand does not scroll (kondratiev)  — scrollY 577 -> 577 (max 2421) · tab on screen 428 -> 428
+PASS  1440x900 schlesinger-jr: a Calibrate link within 3 screens  — at 1239px (1.4 screens)
+PASS  1440x900 schlesinger-jr: one tap lands on its Calibrate chip  — chip pressed: schlesinger_jr
+PASS  1440x900 schlesinger-jr: curve and a loaded r on one screen after the tap  — curve top 186, r bottom 720 of 900, r=0.123
+PASS  1440x900 schlesinger-jr: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=schlesinger_jr
+PASS  1440x900 schlesinger-jr: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1195)
+PASS  1440x900 schlesinger-jr: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1195)
+PASS  1440x900 schlesinger-jr: reopening Calibrate by hand after the arrival does not scroll  — scrollY 577 -> 577 (max 2696) · tab on screen 428 -> 428
+PASS  1440x900 kondratiev: a Calibrate link within 3 screens  — at 1296px (1.4 screens)
+PASS  1440x900 kondratiev: one tap lands on its Calibrate chip  — chip pressed: kondratiev
+PASS  1440x900 kondratiev: curve and a loaded r on one screen after the tap  — curve top 186, r bottom 720 of 900, r=-0.168
+PASS  1440x900 kondratiev: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=kondratiev
+PASS  1440x900 kondratiev: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1195)
+PASS  1440x900 kondratiev: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1195)
+PASS  1440x900 kondratiev: reopening Calibrate by hand after the arrival does not scroll  — scrollY 577 -> 577 (max 2421) · tab on screen 428 -> 428
+PASS  1440x900 a stray arrive=1 on Facets never scrolls a hand-opened Calibrate  — scrollY 577 -> 577 (max 2421) · tab on screen 428 -> 428 · ?tab=calibrate&focus=kondratiev
+PASS  1440x900 the race harness cancelled the arrival before its scroll  — observer fired=true · selected tab=Facets
+PASS  1440x900 a cancelled arrival never scrolls a hand-opened Calibrate later  — scrollY 577 -> 577 (max 2421) · tab on screen 428 -> 428 · ?focus=kondratiev&tab=calibrate
+PASS  320x568 exactly one facet mounted in Calibrate tab  — count=1
+PASS  320x568 chart svg present
+PASS  320x568 r states its scope  — full record 1800–2011 · n=212
+PASS  320x568 year axis inside the facet  — labels=6
+PASS  320x568 chart top + peak slider fit one screen  — span=351px of 568
+PASS  320x568 peak drag moves the drawn curve
+PASS  320x568 r changes with it
+PASS  320x568 reset restores the curve
+PASS  320x568 picker switches the facet  — khaldun -> kondratiev
+PASS  320x568 header opens Facets on that cycle  — focus=kondratiev
+PASS  320x568 Calibrate opens on the focused cycle (schlesinger_jr)  — facet=schlesinger_jr · chip pressed: schlesinger_jr
+PASS  320x568 opening Calibrate by hand does not scroll (schlesinger_jr)  — scrollY 706 -> 662 (max 4816) · tab on screen 262 -> 262
+PASS  320x568 Calibrate opens on the focused cycle (kondratiev)  — facet=kondratiev · chip pressed: kondratiev
+PASS  320x568 opening Calibrate by hand does not scroll (kondratiev)  — scrollY 706 -> 662 (max 4249) · tab on screen 262 -> 262
+PASS  320x568 schlesinger-jr: a Calibrate link within 3 screens  — at 1405px (2.5 screens)
+PASS  320x568 schlesinger-jr: one tap lands on its Calibrate chip  — chip pressed: schlesinger_jr
+PASS  320x568 schlesinger-jr: curve and a loaded r on one screen after the tap  — curve top 25, r bottom 559 of 568, r=0.123
+PASS  320x568 schlesinger-jr: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=schlesinger_jr
+PASS  320x568 schlesinger-jr: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1551)
+PASS  320x568 schlesinger-jr: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1551)
+PASS  320x568 schlesinger-jr: reopening Calibrate by hand after the arrival does not scroll  — scrollY 622 -> 622 (max 4733) · tab on screen 262 -> 218
+PASS  320x568 kondratiev: a Calibrate link within 3 screens  — at 1443px (2.5 screens)
+PASS  320x568 kondratiev: one tap lands on its Calibrate chip  — chip pressed: kondratiev
+PASS  320x568 kondratiev: curve and a loaded r on one screen after the tap  — curve top 25, r bottom 559 of 568, r=-0.168
+PASS  320x568 kondratiev: the one-shot arrive param is gone after the tap  — /?tab=calibrate&focus=kondratiev
+PASS  320x568 kondratiev: a reload after a slider move does not scroll again  — parked at 200, after reload 200 (the landing was 1551)
+PASS  320x568 kondratiev: Back to the chart does not scroll again  — parked at 200, after Back 200 (the landing was 1551)
+PASS  320x568 kondratiev: reopening Calibrate by hand after the arrival does not scroll  — scrollY 622 -> 622 (max 4166) · tab on screen 262 -> 218
+PASS  320x568 a stray arrive=1 on Facets never scrolls a hand-opened Calibrate  — scrollY 706 -> 662 (max 4249) · tab on screen 262 -> 262 · ?tab=calibrate&focus=kondratiev
+PASS  320x568 the race harness cancelled the arrival before its scroll  — observer fired=true · selected tab=Facets
+PASS  320x568 a cancelled arrival never scrolls a hand-opened Calibrate later  — scrollY 706 -> 662 (max 4249) · tab on screen 262 -> 262 · ?focus=kondratiev&tab=calibrate
+93/93 PASS

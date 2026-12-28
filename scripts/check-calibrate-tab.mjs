@@ -34,6 +34,27 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`);
 };
 
+// Where the page is, and where the Calibrate tab sits in the document.
+const place = (p) =>
+  p.evaluate(() => {
+    const t = [...document.querySelectorAll('[role="tab"]')].find((e) => e.textContent.trim() === "Calibrate");
+    return {
+      y: Math.round(window.scrollY),
+      tab: Math.round(t.getBoundingClientRect().top + window.scrollY),
+      max: Math.max(0, Math.round(document.documentElement.scrollHeight - window.innerHeight)),
+    };
+  });
+// "Does not scroll" means nothing moved the page to the curve. Leaving Facets on a phone removes a
+// line above the tabs (CycleOverview's detailBelow), 25px at 390 wide and 44px at 320. The browser
+// then either keeps scrollY, and the tab shifts up by that much, or takes the same amount off
+// scrollY, and the tab holds still; both are "no scroll". The legs read scrollY alone until
+// 2026-12-28 and failed on the second (I-114). A scroll of the page's own moves both, and fails.
+// The shift itself is printed, not judged. The page's end still clamps scrollY.
+const stayed = (before, after) =>
+  [before.y, before.y + (after.tab - before.tab)].some((y) => Math.abs(after.y - Math.min(y, after.max)) <= 2);
+const moved = (before, after) =>
+  `scrollY ${before.y} -> ${after.y} (max ${after.max}) · tab on screen ${before.tab - before.y} -> ${after.tab - after.y}`;
+
 const browser = await chromium.launch();
 for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
   const tag = `${w}x${h}`;
@@ -83,7 +104,9 @@ for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
   await page.waitForTimeout(300);
   check(`${tag} reset restores the curve`, (await paths()) === d0);
 
-  await page.locator("button[aria-pressed]").nth(1).click();
+  // By chip id, not aria-pressed: the range strip's presets are pressed-state buttons too, and
+  // they come first on the page since I-066, so nth(1) clicked a preset (I-114).
+  await page.locator("button[data-chip-id]").nth(1).click();
   await page.waitForTimeout(300);
   const secondId = await facets.first().getAttribute("data-facet-id");
   check(`${tag} picker switches the facet`, secondId !== firstId, `${firstId} -> ${secondId}`);
@@ -112,7 +135,7 @@ for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
     // first run of that leg). Bring the tab into view first, then take the before reading.
     await tab.scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);
-    const yBeforeTab = await page.evaluate(() => Math.round(window.scrollY));
+    const beforeTab = await place(page);
     await tab.click();
     await svg.first().waitFor({ timeout: 10000 }).catch(() => {});
     const opened = (await facets.count()) === 1 ? await facets.first().getAttribute("data-facet-id") : null;
@@ -126,18 +149,13 @@ for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
       `facet=${opened} · chip pressed: ${pressed.join(", ") || "none"}`,
     );
     // I-022: the arrival scroll is for a page that ARRIVES on Calibrate. Opening the tab by hand
-    // must not scroll, beyond any clamp the browser applies if the shorter Calibrate content
-    // leaves the page shorter than the reading. So the expected scrollY is min(before, new max).
+    // must not scroll (stayed above).
     await page.waitForTimeout(600);
-    const after = await page.evaluate(() => ({
-      y: Math.round(window.scrollY),
-      max: Math.max(0, Math.round(document.documentElement.scrollHeight - window.innerHeight)),
-    }));
-    const expectedY = Math.min(yBeforeTab, after.max);
+    const after = await place(page);
     check(
       `${tag} opening Calibrate by hand does not scroll (${id})`,
-      Math.abs(after.y - expectedY) <= 2,
-      `scrollY ${yBeforeTab} -> ${after.y} (clamp ${after.max}, expected ${expectedY})`,
+      stayed(beforeTab, after),
+      moved(beforeTab, after),
     );
   }
 
@@ -237,18 +255,14 @@ for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
     const calTab = page.getByRole("tab", { name: "Calibrate" });
     await calTab.scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);
-    const yHand = await page.evaluate(() => Math.round(window.scrollY));
+    const hand = await place(page);
     await calTab.click();
     await page.waitForTimeout(800);
-    const afterHand = await page.evaluate(() => ({
-      y: Math.round(window.scrollY),
-      max: Math.max(0, Math.round(document.documentElement.scrollHeight - window.innerHeight)),
-    }));
-    const expectedHand = Math.min(yHand, afterHand.max);
+    const afterHand = await place(page);
     check(
       `${tag} ${slug}: reopening Calibrate by hand after the arrival does not scroll`,
-      Math.abs(afterHand.y - expectedHand) <= 2,
-      `scrollY ${yHand} -> ${afterHand.y} (expected ${expectedHand})`,
+      stayed(hand, afterHand),
+      moved(hand, afterHand),
     );
   }
 
@@ -263,16 +277,11 @@ for (const [w, h] of [[390, 664], [1440, 900], [320, 568]]) {
     await p.waitForTimeout(800);
     await calTab.scrollIntoViewIfNeeded();
     await p.waitForTimeout(200);
-    const y0 = await p.evaluate(() => Math.round(window.scrollY));
+    const before = await place(p);
     await calTab.click();
     await p.waitForTimeout(1000);
-    const a = await p.evaluate(() => ({
-      y: Math.round(window.scrollY),
-      max: Math.max(0, Math.round(document.documentElement.scrollHeight - window.innerHeight)),
-      url: location.search,
-    }));
-    const want = Math.min(y0, a.max);
-    check(`${tag} ${label}`, Math.abs(a.y - want) <= 2, `scrollY ${y0} -> ${a.y} (expected ${want}) · ${a.url}`);
+    const a = await place(p);
+    check(`${tag} ${label}`, stayed(before, a), `${moved(before, a)} · ${new URL(p.url()).search}`);
   };
   await page.goto(`${origin}/?tab=facets&focus=kondratiev&arrive=1`, { waitUntil: "load" });
   await handOpenAfter(page, "a stray arrive=1 on Facets never scrolls a hand-opened Calibrate");
