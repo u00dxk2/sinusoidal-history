@@ -91,3 +91,12 @@ ACTION: COMPLETED · item I-097 · P3 5bcef29b
 - **Pending reads:** 2027-01-04 W-005 · 01-12 I-086, I-112 · 01-13 I-113 outcome · 01-31 I-087, I-107, I-110, I-111, I-115, I-116 · 02-01 I-042, I-094.
 - **Held until 2027-01-04:** the Dalio and Strauss-Howe pages, the sitemap and the `/cycles` title.
 - **Instruction lines that cost time:** none in this repo's files. The time went to two stored read limits of 180 seconds that were too short (I-113, I-114), now 600. Searched: this session's work only, not every instruction file.
+
+### Session record
+
+- **Shipped live today:** `f2e61c9`, internal scripts and ledger. A visitor can do nothing new. Proof: CI run 52332466774 green, and `check-deployed-sha-drift` read the live commit as the branch head. `0c7e8ec` is docs and ledger only, CI green.
+- **Held:** nothing waits for release. Branch `held/search-day-build` (030d293) was released to production on 2026-11-25 and is kept only until David says it may be deleted. New public words: no.
+- **Codex:** no runs today, and no saved prompt is owed.
+- **Cards:** none of this lane's cards is open or was answered today.
+- **JSX whitespace probe:** run on Next 16.5.3, same result as on 16.4.5 (`docs/rendered-text-gate.md`). The local install was stale, so `npm ci` ran first.
+- **Engineering zero, re-read after the last code push:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive".
