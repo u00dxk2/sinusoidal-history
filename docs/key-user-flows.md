@@ -89,7 +89,8 @@ the two home actions, the question links on `/cycles`, `/about` and every cycle 
 ## 3. Embed — a writer placing the chart in their own page
 
 1. Footer "Embed" → `/embed/docs` (query params, copy-paste snippets,
-   cross-origin notes).
+   cross-origin notes). Each snippet has a Copy button that copies the code
+   shown and says "Copied.".
 2. `/embed?view=…` variants (state-only / facets / overlay / single-cycle).
    NowSummaryPanel renders non-interactive in embeds by design, and so do the
    facet headers (labels, not buttons; since 2026-10-11). A single-cycle
@@ -103,11 +104,18 @@ the two home actions, the question links on `/cycles`, `/about` and every cycle 
    `scripts/check-embed-snippets.mjs`, which pastes the served snippets into
    a page on another origin. Before that the frames cut off half the panel,
    the whole Huntington curve and the overlay chart (I-037).
+4. The way back, each link in a new tab: a single-cycle embed's verdict line
+   opens `/cycles/<slug>`; every embed's foot links "Sinusoidal History"
+   (home) and "methods & sources".
+5. Empty state (a fault, I-115): a `cycles=` value that matches no id, such
+   as the hyphenated address name `strauss-howe` (the id is `strauss_howe`),
+   draws no curve and shows no error.
 
 ## Rotation log
 
 | Date | Flow | File |
 |---|---|---|
+| 2026-12-28 (UTC) | 3 (embed), signed out, phone and desktop | `docs/journey-walk-2026-12-28-flow-3.md` |
 | 2026-12-25 | 1, from `/cycles`, a `?focus=` link, `/cycles/dalio` and `/`; phone and laptop | `docs/journey-walk-2026-12-25-flow-1.md` |
 | 2026-11-15 | 1, phone | `docs/journey-walk-2026-11-15.md` |
 | 2026-10-14 | 1, phone and desktop | `docs/journey-walk-2026-10-14.md` |

@@ -3179,6 +3179,21 @@
       "notes": "2026-12-13 (P3, found by the I-113 battery; not caused by it): production ae35bd36 read 86/93, the same 7 FAILs as the I-113 local build. 'picker switches the facet' khaldun -> khaldun at all three sizes (the check clicks button[aria-pressed].nth(1)); 'opening Calibrate by hand does not scroll' scrollY 706 -> 662 at 320x568 (schlesinger_jr, kondratiev, plus the stray-arrive and cancelled-arrival legs). Whether the product or the check moved is UNREAD; when this check last passed is UNREAD.\n\n | 2026-12-23 (cleanup): KEEP, half the cause found (STATIC). The picker FAIL at all three sizes is the check's fault: check-calibrate-tab.mjs:86 clicks button[aria-pressed].nth(1), and since I-066 (2026-10-25) moved the range strip above the tabs (Viz.tsx:173, before Tabs at :190), the first pressed-state buttons on the page are the strip's presets (TimeRangeBrush.tsx:267), so it clicks a range preset and the cycle never changes. Fix: click button[data-chip-id].nth(1). Not made here, because it needs a browser run with its red arm. That click also narrows the range. The 706 to 662 scroll at 320x568 is still UNREAD. Date unchanged (12-17, overdue).",
       "created": "2026-12-13",
       "updated": "2026-12-23"
+    },
+    {
+      "id": "I-115",
+      "title": "An embed given a cycle's hyphenated address name (strauss-howe) shows an empty chart and no error",
+      "status": "open",
+      "type": "issue",
+      "priority": "P3",
+      "owner": "sinusoidal-cycles",
+      "identified": "2026-12-27",
+      "nextEvaluation": "2027-01-31",
+      "closeWhen": "On production, /embed?cycles=strauss-howe draws the Strauss-Howe curve, or shows a line naming the unknown id.",
+      "readCommand": "Open https://sinusoidalhistory.com/embed?cycles=strauss-howe in a browser: a curve or a named error, not a bare time axis.",
+      "notes": "Parked 2026-12-27 (MT) from docs/journey-walk-2026-12-28-flow-3.md, finding 1: reproduced 3 of 3, desktop and 390px. Reach: 0 people seen. Smallest fix: src/components/EmbedView.tsx, the filteredCycles memo (trim each name, turn hyphens into underscores, say when nothing matches). Also from that walk: the page views /cycles/dalio 2026-12-28T05:02:41Z and / 05:02:46Z were ours.",
+      "created": "2026-12-28",
+      "updated": "2026-12-28"
     }
   ],
   "knownPatterns": [
