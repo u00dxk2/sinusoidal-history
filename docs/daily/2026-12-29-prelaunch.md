@@ -69,3 +69,11 @@ ACTION: NEVER-DISPATCHED · item W-005 · P1 496cd0be
 - **Held until 2027-01-04:** the Dalio and Strauss-Howe pages, the sitemap and the `/cycles` title.
 - **Codex:** no runs today.
 - **Instruction lines that cost time:** none in this repo's files. Searched: this session's work only.
+
+### Session record
+
+- **Live today:** `f3e3b74`, an internal script, ledger rows and docs. A visitor can do nothing new. `7b38155` is docs only. CI is green on both.
+- **Held:** nothing waits for release. Branch `held/search-day-build` (030d293) is kept only until David says it may be deleted. New public words: no.
+- **Codex:** no runs today, and no saved prompt is owed.
+- **Cards:** none of this lane's cards is open or was answered today.
+- **Engineering zero, re-read after the last code push:** "lane sinusoidal-cycles: 0 finding(s), 0 unreadable, nothing to waive".
