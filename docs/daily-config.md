@@ -108,6 +108,10 @@ doppler run --project skylark-site --config dev_personal -- node ../skylark-site
 Search Console lags **~3 days**, so a read today cannot see the last 2-3 days. Its days
 are Pacific time, so label ship dates in MT and say which bucket a ship day fell in.
 
+**When did Google last fetch a page?** `scripts/read-google-last-crawl.mjs` (since 2026-12-29, W-008;
+run it under the same `doppler run` prefix) asks Search Console for the five pages rewritten in
+December 2026 and says whether the last crawl is later than each page's live time.
+
 **Tier-2, monthly coverage check: `scripts/crawl-read.mjs`.** It reads Render's HTTP
 request logs and answers who *crawls* the site; it can never see impressions, queries,
 position or clicks. It does not see page loads by people as such; that is the
